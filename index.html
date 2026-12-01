@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>EVANS — 作品集排版</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#EDEBE8; --mut:#8B8783; --dim:#5C5854;
+    --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.07);
+    --red:#FF3A2E; --bg:#060606;
+  }
+  html,body{background:#141414;}
+  body{font-family:"Noto Sans CJK SC","Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);
+       -webkit-font-smoothing:antialiased;}
+  .page{width:297mm;height:210mm;background:var(--bg);position:relative;overflow:hidden;
+        margin:0 auto 6mm;page-break-after:always;break-after:page;}
+  .page:last-child{page-break-after:auto}
+  /* ---------- shared ---------- */
+  .pad{position:absolute;inset:13mm 16mm 11mm 16mm;}
+  .head{display:flex;align-items:flex-start;gap:9px}
+  .head .bar{width:2px;height:17mm;background:var(--ink);margin-top:1px}
+  .head h2{font-size:4.9mm;font-weight:700;letter-spacing:.06em;line-height:1}
+  .head .en{font-size:2.3mm;letter-spacing:.22em;color:var(--dim);margin-top:2.2mm;text-transform:uppercase}
+  .head .no{margin-left:auto;font-size:2.4mm;letter-spacing:.2em;color:var(--dim);padding-top:1mm}
+  .foot{position:absolute;left:16mm;right:16mm;bottom:5mm;display:flex;justify-content:space-between;
+        font-size:2.2mm;letter-spacing:.16em;color:#4A4744}
+  .hr{height:1px;background:var(--line);width:100%}
+  .k{font-size:2.2mm;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .t{font-size:3.6mm;font-weight:600;letter-spacing:.03em}
+  p{font-size:2.9mm;line-height:1.75;color:#C9C5C1;font-weight:300}
+  .sm{font-size:2.5mm;line-height:1.7;color:#9A9691;font-weight:300}
+  .num{font-variant-numeric:tabular-nums}
+  .red{color:var(--red)}
+  .tag{display:inline-block;font-size:2.3mm;letter-spacing:.06em;color:#C9C5C1;
+       border:1px solid var(--line);padding:1.1mm 2.2mm;border-radius:1mm;margin:0 1.2mm 1.4mm 0}
+  /* ---------- cover ---------- */
+  .cover-right{position:absolute;top:0;right:0;width:57%;height:100%;overflow:hidden}
+  .cover-right img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) brightness(.95)}
+  .cover-right:after{content:"";position:absolute;inset:0;
+      background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 26%,rgba(6,6,6,.72) 40%,rgba(6,6,6,.12) 58%,rgba(6,6,6,0) 72%);}
+  .cover-left{position:absolute;left:16mm;top:13mm;width:40%;height:184mm;z-index:2}
+  .eyebrow{display:flex;align-items:center;gap:3mm;font-size:2.4mm;letter-spacing:.3em;color:var(--dim)}
+  .eyebrow i{display:block;width:9mm;height:1px;background:var(--red)}
+  .logo{font-size:19mm;font-weight:200;letter-spacing:.16em;line-height:1;margin-top:14mm}
+  .logo b{font-weight:600}
+  .zh{font-size:5.4mm;font-weight:300;letter-spacing:.42em;margin-top:5mm;color:#DAD6D1}
+  .tagline{font-size:2.9mm;letter-spacing:.12em;color:#8B8783;margin-top:3mm}
+  .cover-mid{margin-top:12mm;padding-top:5mm;border-top:1px solid var(--line)}
+  .cover-mid .k{margin-bottom:2.4mm}
+  .role{display:flex;gap:3mm;font-size:2.5mm;line-height:1.5;color:#BDB9B4;padding:1.5mm 0;border-bottom:1px solid var(--line2)}
+  .role span{color:var(--dim);letter-spacing:.1em;width:9mm;flex:none;font-variant-numeric:tabular-nums}
+  .cover-foot{position:absolute;left:16mm;bottom:11mm;font-size:2.4mm;line-height:1.9;color:#7C7873;letter-spacing:.05em}
+  .cover-foot b{color:#C9C5C1;font-weight:500;letter-spacing:.12em}
+  /* ---------- grids ---------- */
+  .cols{display:grid;gap:9mm}
+  .c3{grid-template-columns:1.06fr 1fr 1fr}
+  .c2{grid-template-columns:1fr 1fr}
+  /* ---------- p2 ---------- */
+  .lead{font-size:3.5mm;line-height:1.85;color:#DCD8D3;font-weight:300;letter-spacing:.01em}
+  .lead em{font-style:normal;color:#fff;font-weight:500}
+  .quote{border-left:1px solid var(--line);padding:0 0 0 3.4mm;margin-bottom:6mm}
+  .quote .who{font-size:2.2mm;letter-spacing:.16em;color:var(--dim);margin-bottom:1.6mm}
+  .quote .say{font-size:2.9mm;line-height:1.7;color:#DAD6D1;font-weight:300}
+  .stat{display:flex;gap:6mm;margin-top:6mm;padding-top:3.4mm;border-top:1px solid var(--line)}
+  .stat div b{display:block;font-size:5.4mm;font-weight:300;letter-spacing:.02em;color:#EDEBE8}
+  .stat div span{font-size:2.1mm;letter-spacing:.14em;color:var(--dim)}
+  table.dim{width:100%;border-collapse:collapse}
+  table.dim th{font-size:2.1mm;letter-spacing:.16em;color:var(--dim);font-weight:400;text-align:left;
+     padding:0 0 2.2mm;border-bottom:1px solid var(--line)}
+  table.dim td{font-size:2.5mm;line-height:1.55;color:#BDB9B4;padding:2.6mm 3mm 2.6mm 0;vertical-align:top;border-bottom:1px solid var(--line2);font-weight:300}
+  table.dim td b{color:#EDEBE8;font-weight:500;display:block;font-size:2.7mm;margin-bottom:.8mm}
+  .principle{display:flex;gap:3mm;align-items:baseline;padding:2.2mm 0;border-bottom:1px solid var(--line2);font-size:2.5mm;color:#C9C5C1}
+  .principle:last-of-type{border-bottom:none}
+  .principle i{font-style:normal;color:var(--red);font-size:2mm;letter-spacing:.1em;width:5mm;flex:none}
+  .flow{display:flex;flex-direction:column;justify-content:space-between}
+  .flow .tail{flex:none}
+  .steps.s4{grid-template-columns:repeat(4,1fr);gap:6mm}
+  .statement{margin-top:4mm;font-size:3.3mm;line-height:1.8;color:#E6E2DD;font-weight:300;letter-spacing:.02em}
+  /* ---------- p3 ---------- */
+  .chain{display:grid;grid-template-columns:repeat(7,1fr);gap:0;align-items:start;margin-top:2mm}
+  .lay{position:relative;padding-right:3mm}
+  .lay img{width:15mm;height:15mm;object-fit:contain;display:block;margin-bottom:2mm;opacity:.95}
+  .lay .n{font-size:2mm;letter-spacing:.2em;color:var(--red)}
+  .lay .nm{font-size:2.9mm;font-weight:500;margin-top:.8mm}
+  .lay .en2{font-size:1.9mm;letter-spacing:.14em;color:var(--dim);margin-top:.6mm;text-transform:uppercase}
+  .lay .mod{font-size:2mm;line-height:1.6;color:#7F7B76;margin-top:1.8mm}
+  .chain-line{height:1px;background:linear-gradient(90deg,rgba(255,58,46,.7),rgba(255,255,255,.18));margin:7mm 0 4mm}
+  .nest{margin-top:3mm}
+  .nest div{padding:2.6mm 0;border-top:1px solid var(--line2);display:flex;gap:4mm;align-items:baseline}
+  .nest div:first-child{border-top:1px solid var(--line)}
+  .nest b{font-size:2.6mm;font-weight:500;width:24mm;flex:none;color:#EDEBE8}
+  .nest span{font-size:2.3mm;line-height:1.6;color:#9A9691}
+  table.mem{width:100%;border-collapse:collapse;margin-top:1mm}
+  table.mem th{font-size:2mm;letter-spacing:.14em;color:var(--dim);text-align:left;padding-bottom:2mm;border-bottom:1px solid var(--line);font-weight:400}
+  table.mem td{font-size:2.3mm;line-height:1.55;color:#B4B0AB;padding:2.2mm 2mm 2.2mm 0;border-bottom:1px solid var(--line2);font-weight:300;vertical-align:top}
+  table.mem td:first-child{color:#EDEBE8}
+  .gauge{margin-top:4mm;border:1px solid var(--line);padding:4mm;display:flex;gap:5mm;align-items:center}
+  .gauge .big{font-size:12mm;font-weight:200;letter-spacing:.02em;line-height:1}
+  .gauge .big small{font-size:3mm;letter-spacing:.16em;color:var(--dim);display:block;margin-top:1.6mm;font-weight:400}
+  .gauge .bars{flex:1}
+  .gauge .bars div{height:2.2mm;background:rgba(255,255,255,.09);margin-bottom:1.8mm;position:relative}
+  .gauge .bars div i{position:absolute;left:0;top:0;bottom:0;background:var(--red);opacity:.85}
+  .gauge .verdict{font-size:2.2mm;line-height:1.6;color:#9A9691;width:44mm}
+  .gauge .verdict b{display:block;color:#EDEBE8;font-size:2.7mm;font-weight:500;letter-spacing:.14em;margin-bottom:1.2mm}
+  .def{border-left:2px solid var(--red);padding-left:4mm}
+  .def h4{font-size:3.2mm;font-weight:600;letter-spacing:.2em;margin-bottom:2mm}
+  .def p{font-size:2.6mm;line-height:1.8}
+  /* ---------- p4 ---------- */
+  .shot{position:relative;overflow:hidden;background:#000;border:1px solid var(--line2)}
+  .shot img{width:100%;display:block}
+  .callout{display:flex;gap:2.6mm;margin-bottom:4mm}
+  .callout i{font-style:normal;font-size:1.9mm;letter-spacing:.1em;color:var(--red);width:4mm;flex:none;padding-top:.6mm}
+  .callout div b{display:block;font-size:2.5mm;font-weight:500;color:#EDEBE8;margin-bottom:1mm}
+  .callout div span{font-size:2.2mm;line-height:1.6;color:#8F8B86}
+  .mini{border-top:1px solid var(--line);padding-top:2.6mm}
+  .mini h5{font-size:2.3mm;letter-spacing:.14em;color:#DAD6D1;font-weight:500;margin-bottom:1.8mm}
+  .mini p{font-size:2.2mm;line-height:1.65;color:#8F8B86}
+  /* ---------- p5 ---------- */
+  .bigshot{overflow:hidden;position:relative}
+  .bigshot img{width:100%;display:block}
+  .bigshot .cap{position:absolute;left:3mm;bottom:2.6mm;font-size:1.9mm;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm 5mm}
+  .spec h5{font-size:2.2mm;letter-spacing:.16em;color:var(--dim);font-weight:400;margin-bottom:1.4mm}
+  .spec p{font-size:2.3mm;line-height:1.6;color:#B4B0AB}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+  .thumbs figure img{width:100%;aspect-ratio:1/.73;object-fit:cover;display:block;border:1px solid var(--line2)}
+  .thumbs figure figcaption{font-size:1.9mm;letter-spacing:.1em;color:#7C7873;margin-top:1.4mm;line-height:1.5}
+  /* ---------- p6 ---------- */
+  .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm 3mm}
+  .cards img{width:100%;display:block;border:1px solid var(--line2);opacity:.92}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4mm}
+  .photos figure img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+  .photos figure figcaption{font-size:1.9mm;letter-spacing:.08em;color:#7C7873;margin-top:1.4mm}
+  .vec div{display:flex;align-items:center;gap:2.4mm;margin-bottom:1.5mm}
+  .vec span{font-size:2.1mm;color:#8F8B86;width:15mm;flex:none;letter-spacing:.04em}
+  .vec .bar{flex:1;height:1.5mm;background:rgba(255,255,255,.08);position:relative}
+  .vec .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,58,46,.55),rgba(255,58,46,.95))}
+  .vec .bar i.alt{background:rgba(255,255,255,.38)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4mm;margin-top:3mm}
+  .steps div{position:relative;padding-top:3.4mm;border-top:1px solid var(--line)}
+  .steps div:before{content:"";position:absolute;top:-1.7px;left:0;width:1.2mm;height:1.2mm;background:var(--red)}
+  .steps b{font-size:2.1mm;letter-spacing:.14em;color:var(--dim);display:block;margin-bottom:1.4mm}
+  .steps span{font-size:2.1mm;line-height:1.6;color:#9A9691}
+  /* ---------- p7 ---------- */
+  .tech{border:1px solid var(--line2);padding:3.8mm}
+  .tech h5{font-size:2.2mm;letter-spacing:.14em;color:#DAD6D1;font-weight:500;margin-bottom:1.8mm}
+  .tech p{font-size:2.1mm;line-height:1.6;color:#8F8B86}
+  .facts{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:2mm}
+  .facts div{border-top:1px solid var(--line);padding-top:2mm}
+  .facts b{display:block;font-size:7.6mm;font-weight:200;letter-spacing:.02em}
+  .facts span{font-size:1.9mm;letter-spacing:.12em;color:var(--dim)}
+  .list li{list-style:none;font-size:2.45mm;line-height:1.95;color:#B4B0AB;padding-left:4mm;position:relative;margin-bottom:3mm}
+  .list li:before{content:"";position:absolute;left:0;top:1.5mm;width:1.6mm;height:1px;background:var(--red)}
+  .closing{font-size:2.8mm;line-height:1.9;color:#DAD6D1;font-weight:300;border-top:1px solid var(--line);padding-top:4mm}
+  .closing em{font-style:normal;color:#fff}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 COVER ============ -->
+<section class="page">
+  <div class="cover-right">
+    <img src="assets/hw_front_black.jpg" alt="">
+  </div>
+  <div class="cover-left">
+    <div class="eyebrow"><i></i>作品 02 / 2026</div>
+    <div class="logo">E<b>VANS</b></div>
+    <div class="zh">你的随身助理</div>
+    <div class="tagline">A COMPANION THAT KNOWS WHEN TO STAY SILENT</div>
+
+    <div class="cover-mid">
+      <div class="k">简介 / INTRO</div>
+      <p>Evans 是一枚可佩戴的随身 AI 助手。它用七层认知架构把「感知—记忆—判断—行动」连成一个闭环，用三层记忆理解你是谁，并在不该说话的时刻主动选择沉默。它要解决的不是回答得更好，而是能否长年陪在一个人身边。</p>
+    </div>
+
+    <div style="margin-top:7mm">
+      <div class="k" style="margin-bottom:1.6mm">职责 / ROLE</div>
+      <div class="role"><span>01</span>研究框架：用户访谈、文献综述、三维分析框架</div>
+      <div class="role"><span>02</span>系统设计：七层架构、三层记忆、分寸感引擎</div>
+      <div class="role"><span>03</span>硬件与界面：外观设计、实物原型、双屏界面</div>
+      <div class="role"><span>04</span>开发与展演：前端交互、后端服务、概念验证装置</div>
+    </div>
+
+    <div style="margin-top:6mm">
+      <span class="tag">陪伴型 AI</span><span class="tag">个人认知架构</span><span class="tag">得体卸载</span><span class="tag">多设备协同</span><span class="tag">概念验证装置</span>
+    </div>
+  </div>
+  <div class="cover-foot">
+    <b>张一文</b>　2026 届<br>
+    清华大学美术学院　信息艺术设计系　艺术与科技<br>
+    指导教师：付志勇　｜　综合论文训练 · 毕业设计
+  </div>
+</section>
+
+<!-- ============ 02 OVERVIEW ============ -->
+<section class="page">
+  <div class="pad flow">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>项目概述</h2><div class="en">Overview · Problem &amp; Framework</div></div>
+      <div class="no">02 / 07</div>
+    </div>
+
+    <div style="margin-top:8mm;width:74%">
+      <p class="lead">陪伴型 AI 的瓶颈不在「能不能回答」，而在<em>能不能长期陪</em>：记不住、爱打扰、不敢把生活交出去。Evans 把这件事拆成认知、叙事、关系三个维度，重新组织成一套可以长期运行的个人系统。</p>
+    </div>
+
+    <div class="cols c3" style="margin-top:9mm">
+      <!-- quotes -->
+      <div>
+        <div class="k" style="margin-bottom:3.4mm">问题 / 来自 8 位用户</div>
+        <div class="quote">
+          <div class="who">Y2 · 32 岁 · 算法工程师</div>
+          <div class="say">「每次都得从头解释我是谁。」</div>
+        </div>
+        <div class="quote">
+          <div class="who">Y3 · 29 岁 · 产品经理</div>
+          <div class="say">「我想要一个记得我的助手，但不想要一个什么都知道的监视者。」</div>
+        </div>
+        <div class="quote">
+          <div class="who">Y5 · 34 岁 · 有独居母亲</div>
+          <div class="say">「我不想要监控我妈的摄像头，我想知道她今天开不开心。」</div>
+        </div>
+        <p class="sm">8 位受访者，线上与线下深访 32—58 分钟，主题分析识别出 5 项核心发现：被了解的渴望与警惕并存；主动性存在代际差异；青年最看重「不被打扰」；伦理边界代际分化；子女需要叙事化关怀而非数据监控。</p>
+      </div>
+
+      <!-- framework -->
+      <div>
+        <div class="k" style="margin-bottom:3.4mm">框架 / 三个维度</div>
+        <table class="dim">
+          <tr><th>维度</th><th>追问与回应</th></tr>
+          <tr>
+            <td><b>认知</b>COGNITION</td>
+            <td>AI 替你记住，会不会让你不再记得？<br><span style="color:#8F8B86">三层记忆 + 记忆巩固：辅助记忆而非替代记忆</span></td>
+          </tr>
+          <tr>
+            <td><b>叙事</b>NARRATIVE</td>
+            <td>谁来讲述你的一生？<br><span style="color:#8F8B86">共生人格 + 人生回忆录：系统建档，用户确认</span></td>
+          </tr>
+          <tr>
+            <td><b>关系</b>RELATION</td>
+            <td>一个主动的 AI，凭什么克制？<br><span style="color:#8F8B86">分寸感引擎：默认不介入，介入需要论证</span></td>
+          </tr>
+        </table>
+        <div class="stat">
+          <div><b class="num">3</b><span>设计维度</span></div>
+          <div><b class="num">5</b><span>核心发现</span></div>
+          <div><b class="num">5</b><span>设计机会</span></div>
+        </div>
+      </div>
+
+      <!-- principles -->
+      <div>
+        <div class="k" style="margin-bottom:3.4mm">设计取向 / 四条底线</div>
+        <div class="principle"><i>01</i>整体优化优于局部能力</div>
+        <div class="principle"><i>02</i>支撑优于替代</div>
+        <div class="principle"><i>03</i>克制优于主动</div>
+        <div class="principle"><i>04</i>主权归用户</div>
+        <div style="margin-top:6mm">
+          <div class="k" style="margin-bottom:2.4mm">设计机会</div>
+          <p class="sm">跨时间尺度的记忆型 AI　·　主动性与克制性并重　·　千人千面的群体差异　·　叙事化的代际关怀　·　尊重主权的伦理克制</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps s4" style="margin-top:12mm">
+      <div><b>01 · 文献综述</b><span>延展心智、叙事认同、智能代理——三组资源构成研究底色</span></div>
+      <div><b>02 · 深度访谈</b><span>8 位受访者，线上与线下，单次 32—58 分钟</span></div>
+      <div><b>03 · 主题分析</b><span>识别出 5 项核心发现：渴望与警惕并存、主动性代际差异</span></div>
+      <div><b>04 · 框架建构</b><span>收敛为认知、叙事、关系三个维度与四条设计底线</span></div>
+    </div>
+
+    <div class="tail">
+      <div class="hr" style="margin-top:9mm"></div>
+      <p class="statement" style="margin-top:4mm">真正稀缺的不是更聪明的回答，<span style="color:#fff">而是一个记得你、又不打扰你的人。</span></p>
+    </div>
+  </div>
+  <div class="foot"><span>EVANS · 你的随身助理</span><span>02</span></div>
+</section>
+
+<!-- ============ 03 ARCHITECTURE ============ -->
+<section class="page">
+  <div class="pad flow">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>系统架构</h2><div class="en">Seven Layers · Memory · Tact Engine</div></div>
+      <div class="no">03 / 07</div>
+    </div>
+
+    <p class="lead" style="margin-top:6mm;width:78%;font-size:3mm">主体不是一枚硬件，而是一套七层的个人认知系统：可穿戴设备只做入口，认知层负责理解，协同网络负责行动，用户始终保留确认、修改、删除与关闭的权利。</p>
+
+    <div>
+    <div class="chain">
+      <div class="lay"><img src="assets/ic1.jpg"><div class="n">01</div><div class="nm">感知层</div><div class="en2">Perception</div><div class="mod">Vision / Audio<br>Sensor</div></div>
+      <div class="lay"><img src="assets/ic1.jpg" style="filter:grayscale(1) brightness(1.6)"><div class="n">02</div><div class="nm">融合层</div><div class="en2">Fusion</div><div class="mod">Multimodal<br>TemporalAlign</div></div>
+      <div class="lay"><img src="assets/ic2.jpg"><div class="n">03</div><div class="nm">记忆层</div><div class="en2">Memory</div><div class="mod">Episodic / Semantic<br>Persona</div></div>
+      <div class="lay"><img src="assets/ic3.jpg"><div class="n">04</div><div class="nm">认知层</div><div class="en2">Cognition</div><div class="mod">Intent / Context<br>WorldModel</div></div>
+      <div class="lay"><img src="assets/ic4.jpg"><div class="n">05</div><div class="nm">决策层</div><div class="en2">Decision</div><div class="mod">ToM / Tact<br>TaskPlanner</div></div>
+      <div class="lay"><img src="assets/ic5.jpg"><div class="n">06</div><div class="nm">调度层</div><div class="en2">Dispatch</div><div class="mod">Scheduler<br>DeviceOrchestrator</div></div>
+      <div class="lay"><img src="assets/ic6.jpg"><div class="n">07</div><div class="nm">执行层</div><div class="en2">Execution</div><div class="mod">Controller<br>ActionExecutor</div></div>
+    </div>
+    <div class="chain-line"></div>
+    </div>
+
+    <div class="cols" style="grid-template-columns:1.02fr .98fr 1fr;gap:8mm">
+      <div>
+        <div class="k" style="margin-bottom:2mm">三层嵌套 / 系统在哪</div>
+        <div class="nest">
+          <div><b>硬件入口</b><span>贴身、低打扰地获得情境信号</span></div>
+          <div><b>认知核心</b><span>长期记忆、用户画像、共生人格、心智理论、分寸感</span></div>
+          <div><b>协同外延</b><span>把判断转成对家居、机器人、手机、车辆的实际调度</span></div>
+        </div>
+        <p class="sm" style="margin-top:4mm">运行过程是一条闭环：感知 → 理解 → 记忆 → 判断 → 行动／沉默。</p>
+      </div>
+
+      <div>
+        <div class="k" style="margin-bottom:2mm">三层记忆 / 记什么，记多久</div>
+        <table class="mem">
+          <tr><th>层级</th><th>内容</th><th>保留</th></tr>
+          <tr><td>情景记忆</td><td>对话、事件细节、日常流水</td><td>15 天滚动</td></tr>
+          <tr><td>语义记忆</td><td>偏好、习惯、关系模式</td><td>永久</td></tr>
+          <tr><td>人格记忆</td><td>性格、价值观、人生节点</td><td>永久加密</td></tr>
+        </table>
+        <p class="sm" style="margin-top:3mm">情景记忆经重要度评估被提炼为语义与人格记忆，模拟睡眠期记忆固化——既不膨胀，也不丢失关键。</p>
+      </div>
+
+      <div>
+        <div class="k" style="margin-bottom:2mm">分寸感引擎 / 该不该说话</div>
+        <div class="gauge">
+          <div class="big num">0.31<small>介入分数</small></div>
+          <div class="bars">
+            <div><i style="width:26%"></i></div>
+            <div><i style="width:18%;opacity:.6"></i></div>
+            <div><i style="width:34%;opacity:.45"></i></div>
+          </div>
+          <div class="verdict"><b>阈值 0.50</b>场景 · 情绪 · 关系三维加权，低于阈值 → 不介入</div>
+        </div>
+        <p class="sm" style="margin-top:3mm">场景（私密度／紧张度）、情绪（基线／波动）、关系（身边是谁／互动密度）三维加权得出介入分数，再按用户偏好（保守／平衡／积极）取动态阈值。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:7mm;display:flex;gap:8mm;align-items:flex-start">
+      <div class="def" style="width:56%">
+        <h4>得体卸载 / GRACEFUL OFFLOADING</h4>
+        <p>传统认知卸载交出的是「任务」；Evans 交出的是「此刻是否该介入」这一判断本身。它把沉默从被动的失败，升格为一次主动的克制选择——让用户不必再管理 AI 的分寸，也不必时刻提防被打扰。</p>
+      </div>
+      <div style="width:44%;border-left:1px solid var(--line);padding-left:6mm">
+        <div class="k" style="margin-bottom:2mm">DOA 设备抽象协议</div>
+        <p class="sm">把家居、机器人、车辆抽象成统一的资源池：一句「递杯水」被翻译成底盘与机械臂的协作，「准备出门」被翻译成空调、门锁、车辆的联动序列——Evans 做协调者与翻译者。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>EVANS · 系统架构</span><span>03</span></div>
+</section>
+
+<!-- ============ 04 INTERFACE ============ -->
+<section class="page">
+  <div class="pad flow">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>界面与思维可视化</h2><div class="en">Interface · Making the Invisible Agent Visible</div></div>
+      <div class="no">04 / 07</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 60mm;gap:7mm;margin-top:6mm">
+      <div class="shot"><img src="assets/ui_silence.jpg" alt=""></div>
+      <div style="padding-top:1mm">
+        <div class="callout"><i>01</i><div><b>场景与人</b><span>S15「该不该说话」：29 岁李明在书房，独处、情绪低落、无求助意图。</span></div></div>
+        <div class="callout"><i>02</i><div><b>记忆索引</b><span>人格记忆「李明 vs 母亲」、被劝次数 23 次、接受劝告比例 12%——判断依据全部可见。</span></div></div>
+        <div class="callout"><i>03</i><div><b>关键判断</b><span>0.31 &lt; 阈值 0.50，结论：不主动回应。唯一执行的动作，是「不执行」。</span></div></div>
+        <div style="border-top:1px solid var(--line);padding-top:3mm;margin-top:1mm">
+          <p class="sm">界面把代理的判断过程摊开在观众面前：这不是一个「它很聪明」的演示，而是一个可以被追问「你凭什么这样判断」的界面。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:8mm">
+      <div class="mini">
+        <h5>双屏分工</h5>
+        <p>屏幕 1 暴露内部思考：场景识别 → 意图与情绪 → 心智理论 → 分寸感 → 决策；屏幕 2 呈现外部结果：对话回应、设备调度，以及明确的不介入。</p>
+      </div>
+      <div class="mini">
+        <h5>15 个场景 × 多条 query</h5>
+        <p>独居老人、互联网青年、家人来访、身体不适、出门准备、情绪低落……每个场景配若干典型 query，观众不必现场输入，选场景—点 query 即可在 3—5 分钟内看完一整套判断。</p>
+      </div>
+      <div class="mini">
+        <h5>沉默是可被观察的输出</h5>
+        <p>在部分场景中，Evans 会显式给出「此刻不介入」的理由与分数。「克制」因此成为设计产物，而不是系统故障或演示缺省。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>EVANS · 界面与思维可视化</span><span>04</span></div>
+</section>
+
+<!-- ============ 05 HARDWARE ============ -->
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>硬件设计</h2><div class="en">Hardware · Wearable Entry</div></div>
+      <div class="no">05 / 07</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:8mm;margin-top:6mm">
+      <div class="bigshot">
+        <img src="assets/hw_front_silver.jpg" alt="">
+        <div class="cap">外观渲染 · 银色版 / 前面板：广角摄像头 + 状态屏 + 磁吸佩戴夹</div>
+      </div>
+      <div>
+        <div class="k" style="margin-bottom:2.4mm">形态 / FORM</div>
+        <p style="font-size:2.5mm">圆角小体量机身，可夹在衣襟作胸针，也可挂于颈间作坠饰；主体重量控制在 25 g 以内。它被设计成一件「在身上但不抢眼」的东西——快速取用、低存在感，让持续在场以温和的物理形式进入日常。</p>
+        <div style="margin-top:5mm">
+          <div class="specs">
+            <div class="spec"><h5>传感器阵列</h5><p>六轴 IMU、麦克风阵列、心率、温度、视觉模块</p></div>
+            <div class="spec"><h5>端侧能力</h5><p>多模态信号接入、端侧推理、电源管理、无线通信</p></div>
+            <div class="spec"><h5>交互</h5><p>状态灯与状态屏呈现「正在听／正在想／不介入」</p></div>
+            <div class="spec"><h5>原型工艺</h5><p>3D 打印外壳 + 手工装配电路板，验证最小闭环</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="thumbs" style="margin-top:5mm">
+      <figure><img src="assets/hw_macro_silver.jpg"><figcaption>机身细节 · 摄像头与转轴</figcaption></figure>
+      <figure><img src="assets/hw_side_clip.jpg"><figcaption>侧面 · 磁吸夹与厚度控制</figcaption></figure>
+      <figure><img src="assets/proto_shell.jpg"><figcaption>实物原型 · 3D 打印外壳与屏幕</figcaption></figure>
+      <figure><img src="assets/proto_pcb.jpg"><figcaption>内部结构 · 主控板与传感器走线</figcaption></figure>
+    </div>
+
+    <div class="hr" style="margin-top:4mm"></div>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8mm;margin-top:3mm">
+      <p class="sm">硬件的意义不在参数，而在「入口」：只有贴身，才能拿到低打扰的情境信号；只有低存在感，长期佩戴才不会变成负担。</p>
+      <p class="sm">原型验证了多模态传感器接入、端侧推理、电源管理与无线通信四件事，构成硬件层的最小验证闭环。</p>
+      <p class="sm">它同时是展演现场的锚点——观众可以摸到、戴上、对它说一句话，从而相信这个系统真的存在。</p>
+    </div>
+  </div>
+  <div class="foot"><span>EVANS · 硬件设计</span><span>05</span></div>
+</section>
+
+<!-- ============ 06 SCENARIOS ============ -->
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>场景矩阵与展演装置</h2><div class="en">Scenarios · Persona · Installation</div></div>
+      <div class="no">06 / 07</div>
+    </div>
+
+    <div class="cards" style="margin-top:7mm">
+      <img src="assets/card01.jpg"><img src="assets/card02.jpg"><img src="assets/card05.jpg"><img src="assets/card03.jpg"><img src="assets/card06.jpg"><img src="assets/card07.jpg"><img src="assets/card04.jpg"><img src="assets/card08.jpg"><img src="assets/card09.jpg"><img src="assets/card10.jpg"><img src="assets/card11.jpg"><img src="assets/card12.jpg">
+    </div>
+    <p class="sm" style="margin-top:3.6mm">十二张场景卡不是功能列表，而是一组设计命题：归家、一杯水、深夜、收手、沉默、讲故事、传承、来电、跌倒、陈兰、138 → 5、第三条路。每个命题都对应一次「该不该介入」的判断。</p>
+
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8mm;margin-top:10mm">
+      <div class="photos">
+        <figure><img src="assets/scene1.jpg"><figcaption>园艺独处 · 陪伴但不评论</figcaption></figure>
+        <figure><img src="assets/scene6.jpg"><figcaption>旧相册 · 叙事补全与回忆确认</figcaption></figure>
+        <figure style="grid-column:span 1"><img src="assets/scene8.jpg"><figcaption>公园下棋 · 关系图谱与社交分寸</figcaption></figure>
+      </div>
+      <div>
+        <div class="k" style="margin-bottom:2.6mm">千人千面 / 8 维交互人格向量</div>
+        <div class="vec">
+          <div><span>主动性</span><div class="bar"><i style="width:38%"></i></div></div>
+          <div><span>节奏</span><div class="bar"><i style="width:62%"></i></div></div>
+          <div><span>话语密度</span><div class="bar"><i style="width:44%"></i></div></div>
+          <div><span>结构性</span><div class="bar"><i style="width:70%"></i></div></div>
+          <div><span>温暖度</span><div class="bar"><i style="width:78%;opacity:.6"></i></div></div>
+          <div><span>共情深度</span><div class="bar"><i style="width:84%;opacity:.45"></i></div></div>
+          <div><span>正式度</span><div class="bar"><i style="width:30%"></i></div></div>
+          <div><span>俏皮度</span><div class="bar"><i style="width:24%"></i></div></div>
+        </div>
+        <p class="sm" style="margin-top:2.4mm">内向用户的 Evans 更安静，焦虑用户节奏更舒缓，孤独用户共情更深。换硬件时用户迁移的是数据，和一个被自己养成的 AI 人格。</p>
+      </div>
+    </div>
+
+    <div class="hr" style="margin-top:10mm"></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4mm">
+      <div class="k">交互式概念验证装置 / 四个模块 · 五分钟动线</div>
+      <div class="sm">场景选择端（电脑）· 思维可视化屏（屏 1）· 对话调度屏（屏 2）· 实体 Evans（原型机）</div>
+    </div>
+    <div class="steps">
+      <div><b>STEP 01</b><span>愿景片建立情绪铺垫</span></div>
+      <div><b>STEP 02</b><span>选场景、点一条典型 query</span></div>
+      <div><b>STEP 03</b><span>看屏 1：它怎么想</span></div>
+      <div><b>STEP 04</b><span>看屏 2：它怎么做，或不做什么</span></div>
+      <div><b>STEP 05</b><span>对实体 Evans 说一句话</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>EVANS · 场景与展演</span><span>06</span></div>
+</section>
+
+<!-- ============ 07 IMPLEMENTATION ============ -->
+<section class="page">
+  <div class="pad flow">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>工程实现 · 反思与后续</h2><div class="en">Implementation · Reflection</div></div>
+      <div class="no">07 / 07</div>
+    </div>
+
+    <div class="facts">
+      <div><b class="num">7</b><span>层认知架构</span></div>
+      <div><b class="num">15</b><span>个体验场景</span></div>
+      <div><b class="num">8</b><span>位深度访谈</span></div>
+      <div><b class="num">5</b><span>章论文 / 12 篇文献</span></div>
+      <div><b class="num">&lt;25<span style="font-size:3mm">g</span></b><span>可佩戴主体</span></div>
+    </div>
+
+    <div style="margin-top:8mm">
+      <div class="k" style="margin-bottom:2.8mm">技术实现</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5mm">
+        <div class="tech"><h5>双屏交互前端</h5><p>React 19 + three.js / React Three Fiber，为 15 个场景搭建可切换的三维居家、办公、公园与通勤空间，思维链节点与对话面板叠加在同一套黑红视觉系统中。</p></div>
+        <div class="tech"><h5>后端服务</h5><p>Python 服务层：记忆管理、调度器、设备抽象与模拟设备，接入多模态大模型，实时抽帧完成「分析—推理—决策」并回传执行结果。</p></div>
+        <div class="tech"><h5>展演装置</h5><p>场景选择端 + 思维链屏 + 对话调度屏 + 实体原型机 + 愿景片小屏，四块屏与一台原型机组成一条五分钟动线。</p></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.08fr 1fr;gap:10mm;margin-top:11mm">
+      <div>
+        <div class="k" style="margin-bottom:2.8mm">贡献</div>
+        <ul class="list">
+          <li>提出陪伴型 AI 的三维设计分析框架（认知 / 叙事 / 关系），整合延展心智、叙事认同与智能代理三组资源。</li>
+          <li>完成 Evans 系统建构：三层记忆、共生人格演化、分寸感引擎、多设备调度，并把「得体卸载」落地为可被讨论的概念。</li>
+          <li>以交互式概念验证装置完成从框架到体验的验证，让「沉默」成为可被观察、可被追问的设计输出。</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="k" style="margin-bottom:2.8mm">局限与后续</div>
+        <ul class="list">
+          <li>长期陪伴的价值难以在短期体验中验证——记忆退化等命题需要纵向研究。</li>
+          <li>访谈 8 位，结论用于发现机会，不作统计推断。</li>
+          <li>后续：纵向用户研究、共生人格的可观测与可控、决策透明度与人机信任，并把机制从老年场景拓展到更多人生阶段。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tail">
+      <div class="hr" style="margin-top:10mm"></div>
+      <p class="closing" style="margin-top:5mm">从一位 68 岁的独居老人开始，从一位 29 岁的产品经理开始，从一块芯片、一段代码、一次对话开始——<em>当 AI 已经如此强大，它与人之间的关系，究竟应该是什么？</em></p>
+    </div>
+  </div>
+  <div class="foot"><span>EVANS · 工程实现与反思</span><span>07</span></div>
+</section>
+
+</body>
+</html>
