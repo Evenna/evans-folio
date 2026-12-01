@@ -1,6 +1,6 @@
 # EVANS 作品集排版 — 交接文档
 
-最后更新：2026-12-01 18:10　｜　维护：Hermes（profile: yiwen）
+最后更新：2026-12-01 18:15　｜　维护：Hermes（profile: yiwen）
 
 > 新对话第一句念这句就能接着干：
 > **「读 /root/evans-folio/HANDOFF.md，接着做 Evans 作品集排版」**
@@ -45,7 +45,7 @@ p2 bottom=199mm gapPad=-0.0mm  tail           满
 p3 bottom=199mm gapPad=-0.0mm  DIV            满
 p4 bottom=199mm gapPad=-0.0mm  DIV            满
 p5 bottom=195.9mm gapPad=3.1mm DIV            基本满
-p6 bottom=192.4mm gapPad=6.6mm steps          略空 6.6mm，可接受
+p6 bottom=199mm gapPad=-0.0mm  steps          满（已加 .flow）
 p7 bottom=199mm gapPad=-0.0mm  tail           满
 BROKEN: []   ERRORS: []
 ```
@@ -94,7 +94,8 @@ PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright python3 makepdf.py
 ## 四、还剩什么
 
 - [ ] **拿给用户看过没有**：本轮四项修完后还没发过链接，用户还没确认这版可以定稿。
-- [ ] 第 6 页底部还差 6.6mm（想更满可把五步动线块整体下移或加大行距）。
+- [x] 第 6 页底部差 6.6mm → 版面容器加 `.flow`（纵向弹性铺满），现在到底。
+- [x] 横向溢出 / 文字裁切体检：新增 `check_overflow.py`（量每页元素是否越出版心左右边、是否被 overflow 裁掉文字、是否超页面底边）。当前唯一提示是封面 `cover-right` 裁 5px，属故意出血，忽略。
 - [ ] 第 6 页 12 张场景卡缩略图偏黑，若嫌看不清可换更亮的截图。
 - [ ] 封面简介、第 2 页文案是否要再改（用户没提，别自己动）。
 - [ ] 是否要并进作品集主仓（`Evenna/me`）或其他投递用途（PDF 投递 / 打印）。
