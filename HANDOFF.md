@@ -4,6 +4,10 @@
 
 > 新对话第一句念这句就能接着干：
 > **「读 /root/evans-folio/HANDOFF.md，接着做 Evans 作品集排版」**
+>
+> 已发布：**https://evenna.github.io/evans-folio/**（7 页横滑预览）
+> PDF：**https://evenna.github.io/evans-folio/EVANS-folio-2026.pdf**
+> 技能：`evans-folio-layout`（本 profile 技能库 creative/ 下，提到「Evans 作品集」会自动加载）
 
 ---
 
@@ -68,7 +72,8 @@ BROKEN: []   ERRORS: []
 | `measure.py` | **排版体检脚本**：量每页内容底部到版面底边的余量、查图裂、查 JS 报错，并给 7 页截图到 `pv2/` |
 | `makepdf.py` | HTML → PDF（Playwright，297×210mm，print background） |
 | `pv2/` | 最近一次体检的 7 张 2x 截图（p1–p7.png） |
-| `pv/`、`shot*.py`、`*.log` | 11-28 的旧截图与旧脚本，可忽略/可删 |
+| `pv/`、`pv2/` | `pv2/` 是最近一次体检的 7 张 2x 截图；`pv/` 是 11-28 旧图，可忽略 |
+| `src/` | **285 MB 素材源库**（论文、竞品调研、原项目代码、`me`/`cot` 等嵌套仓），只在本机，**不进仓库**，需要找原始素材时来这里翻 |
 
 ### 两条命令（都在 `/root/evans-folio` 下跑）
 
