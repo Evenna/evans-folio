@@ -119,7 +119,7 @@
   .mini p{font-size:2.2mm;line-height:1.65;color:#8F8B86}
   /* ---------- p5 ---------- */
   .bigshot{overflow:hidden;position:relative}
-  .bigshot img{width:100%;display:block}
+  .bigshot img{width:100%;height:100%;object-fit:cover;display:block}
   .bigshot .cap{position:absolute;left:3mm;bottom:2.6mm;font-size:1.9mm;letter-spacing:.14em;color:rgba(255,255,255,.55)}
   .specs{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm 5mm}
   .spec h5{font-size:2.2mm;letter-spacing:.16em;color:var(--dim);font-weight:400;margin-bottom:1.4mm}
@@ -155,6 +155,131 @@
   .list li:before{content:"";position:absolute;left:0;top:1.5mm;width:1.6mm;height:1px;background:var(--red)}
   .closing{font-size:2.8mm;line-height:1.9;color:#DAD6D1;font-weight:300;border-top:1px solid var(--line);padding-top:4mm}
   .closing em{font-style:normal;color:#fff}
+  /* ================= v2 · 视觉化组件 ================= */
+  .wm{position:absolute;inset:24mm 0 0 0;overflow:hidden;pointer-events:none;z-index:0;opacity:.03;
+      font-size:5.4mm;letter-spacing:.34em;line-height:1.95;color:#fff;text-transform:uppercase;word-break:break-all}
+  .pad{z-index:2}
+  .chip{display:flex;align-items:center;gap:1.5mm;font-size:2.05mm;letter-spacing:.2em;color:#B7B3AE;
+        text-transform:uppercase;margin-bottom:2.4mm}
+  .chip:before{content:"";width:1.5mm;height:1.5mm;background:var(--red);flex:none}
+  .chip em{font-style:normal;color:#6B6763;letter-spacing:.14em}
+  .chip .idx{margin-left:auto;color:#4A4744;font-size:1.9mm;letter-spacing:.18em}
+  svg.ring{width:100%;height:auto;display:block;overflow:visible}
+  svg.radar{width:100%;height:100%;display:block}
+  .radar-box{border:1px solid var(--line2);padding:1mm 1mm 0}
+  svg text{font-family:inherit}
+  /* 拼贴 */
+  .collage{position:relative;overflow:hidden}
+  .collage figure{position:absolute;overflow:hidden;border:1px solid var(--line2);background:#0a0a0a}
+  .collage figure img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.02)}
+  .collage .cap{position:absolute;left:0;right:0;bottom:0;padding:1.1mm 1.5mm;font-size:1.65mm;letter-spacing:.08em;
+        color:#DAD6D1;background:linear-gradient(0deg,rgba(0,0,0,.96) 40%,rgba(0,0,0,0))}
+  .bignum{position:absolute;font-size:19mm;font-weight:200;line-height:.78;letter-spacing:-.03em;color:#fff;opacity:.9}
+  .bignum small{font-size:2.6mm;letter-spacing:.14em;font-weight:400;color:#8B8783;display:block;margin-top:2mm}
+  .hair{position:absolute;height:1px;background:rgba(255,58,46,.6)}
+  .dotr{position:absolute;width:1.5mm;height:1.5mm;border:1px solid var(--red);border-radius:50%}
+  /* 等距面板墙 */
+  .iso-wrap{position:relative;height:var(--isoH,74mm);overflow:hidden;perspective:1500px;perspective-origin:50% 44%}
+  .iso-plane{position:absolute;left:50%;top:50%;width:158mm;height:102mm;margin-left:-79mm;margin-top:-57mm;
+      transform:rotateX(70deg) rotateZ(-36deg) scale(var(--isoS,1));transform-style:preserve-3d}
+  .iso-grid{position:absolute;left:-70mm;top:-46mm;width:270mm;height:188mm;opacity:.75;
+      background-image:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px);
+      background-size:6mm 6mm}
+  .iso-plane .axis{position:absolute;width:30mm;text-align:right}
+  .iso-plane .axis b{display:block;font-size:3.4mm;font-weight:500;color:#EDEBE8}
+  .iso-plane .axis span{display:block;font-size:1.65mm;letter-spacing:.16em;color:#7C7873;margin-top:.5mm}
+  .iso-plane .axisline{position:absolute;height:1px;background:linear-gradient(90deg,rgba(255,58,46,0),rgba(255,58,46,.8))}
+  .iso-plane .pl{position:absolute;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0a0a0a}
+  .iso-plane .pl img{width:100%;height:100%;object-fit:cover;display:block;opacity:.95}
+  .iso-plane .pl figcaption{position:absolute;right:0;top:0;padding:.5mm 1mm;font-size:1.5mm;color:#FF3A2E;background:rgba(0,0,0,.75)}
+  /* 证据框 / 编号 callout */
+  .ev{border:1px solid var(--line2);padding:2.6mm 3mm;position:relative}
+  .ev .n{position:absolute;right:2.2mm;top:1.8mm;font-size:1.8mm;letter-spacing:.14em;color:var(--red)}
+  .ev h6{font-size:2.5mm;font-weight:500;color:#EDEBE8;margin-bottom:1.2mm}
+  .ev p{font-size:2.1mm;line-height:1.6;color:#8F8B86}
+  /* 数据条（竖版） */
+  .vbars{display:flex;align-items:flex-end;gap:2.4mm;height:26mm}
+  .vbars div{flex:1;position:relative;background:rgba(255,255,255,.06);height:100%}
+  .vbars div i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(255,58,46,.9),rgba(255,58,46,.25))}
+  .vbars div em{position:absolute;left:0;right:0;bottom:-4.6mm;font-style:normal;font-size:1.6mm;letter-spacing:.06em;
+      color:#8F8B86;text-align:center}
+  .vlab{display:flex;gap:2.4mm;margin-bottom:1.6mm}
+  .vlab span{flex:1;font-size:1.6mm;color:#7C7873;text-align:center;letter-spacing:.04em}
+  /* 图片带 */
+  .strip{display:grid;gap:2.6mm}
+  .strip figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line2)}
+  .strip img{width:100%;display:block;object-fit:cover}
+  .collage .idx{position:absolute;left:0;top:0;padding:.8mm 1.4mm 1mm;font-size:1.55mm;letter-spacing:.16em;
+      color:#EDEBE8;background:rgba(0,0,0,.62);font-variant-numeric:tabular-nums}
+  .collage figure.key{border-color:rgba(255,58,46,.55)}
+  .collage figure.key .idx{background:var(--red);color:#0B0B0B}
+  /* 场景照片墙 */
+  .wall{display:grid;gap:2.4mm}
+  .wrow{display:grid;gap:2.4mm}
+  .wrow figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line2);background:#0a0a0a}
+  .wrow img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;filter:contrast(1.03)}
+  .wrow .cap{position:absolute;left:0;right:0;bottom:0;padding:1.1mm 1.5mm 1.2mm;font-size:1.7mm;letter-spacing:.1em;
+      color:#E8E5E2;background:linear-gradient(0deg,rgba(0,0,0,.9) 30%,rgba(0,0,0,0))}
+  .wrow .idx{position:absolute;left:0;top:0;padding:.75mm 1.3mm .9mm;font-size:1.5mm;letter-spacing:.14em;
+      color:rgba(255,255,255,.72);background:rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+  /* 命题列表 + 人格条 */
+  .props{display:grid;grid-template-columns:repeat(6,1fr);gap:1.8mm 3mm}
+  .props span{font-size:1.95mm;letter-spacing:.04em;color:#9A9691}
+  .props span i{font-style:normal;color:var(--red);font-size:1.45mm;letter-spacing:.1em;margin-right:1.3mm;font-variant-numeric:tabular-nums}
+  .pw{display:grid;grid-template-columns:1fr 1fr;gap:1.3mm 5mm}
+  .pw .r{display:grid;grid-template-columns:11mm 1fr 6mm;align-items:center;gap:1.6mm;font-size:1.9mm;color:#8F8B86}
+  .pw .r .bar{height:1.3mm;background:rgba(255,255,255,.08);position:relative}
+  .pw .r .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,58,46,.5),rgba(255,58,46,.95))}
+  .pw .r em{font-style:normal;font-size:1.5mm;color:#5F5B58;text-align:right;font-variant-numeric:tabular-nums}
+  /* 场景卡带 */
+  .cgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:1.7mm}
+  .cgrid figure{margin:0}
+  .cgrid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line2);
+      filter:brightness(1.06) contrast(1.02)}
+  .cgrid figcaption{display:flex;align-items:baseline;gap:1.2mm;margin-top:1.3mm;font-size:1.85mm;
+      letter-spacing:.08em;color:#9A9691;white-space:nowrap}
+  .cgrid figcaption b{font-weight:400;font-size:1.45mm;letter-spacing:.12em;color:var(--red)}
+  .vcrow{display:grid;grid-template-columns:11mm 1fr 6mm;align-items:center;gap:2mm;margin-bottom:1.5mm}
+  .vcrow span{font-size:2mm;color:#8F8B86;letter-spacing:.04em}
+  .vcrow .bar{height:1.4mm;background:rgba(255,255,255,.08);position:relative}
+  .vcrow .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,58,46,.5),rgba(255,58,46,.95))}
+  .vcrow em{font-style:normal;font-size:1.55mm;color:#5F5B58;text-align:right;font-variant-numeric:tabular-nums}
+  .slist{display:grid;gap:2mm}
+  .slist div{font-size:2mm;line-height:1.5;color:#9A9691}
+  .slist i{font-style:normal;color:var(--red);font-size:1.6mm;letter-spacing:.12em;margin-right:2.2mm}
+  .strip figcaption{position:absolute;left:0;bottom:0;right:0;padding:1mm 1.4mm;font-size:1.65mm;letter-spacing:.08em;
+      color:#C9C5C1;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0))}
+  /* 记忆行 / 分量条 / DOA */
+  .memrow{display:grid;grid-template-columns:17mm 1fr 20mm;gap:2mm;align-items:center;padding:1.9mm 0;border-bottom:1px solid var(--line)}
+  .memrow b{font-size:2.3mm;font-weight:500;color:#EDEBE8}
+  .memrow span{font-size:2.05mm;color:#8F8B86;line-height:1.35}
+  .memrow em{font-style:normal;font-size:1.95mm;color:var(--red);text-align:right;letter-spacing:.06em}
+  .mbar{display:block;grid-column:1 / -1;height:1.1mm;background:rgba(255,255,255,.07);margin-top:.6mm;position:relative}
+  .mbar u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,58,46,.35),rgba(255,58,46,.9))}
+  .trow{display:grid;grid-template-columns:9mm 1fr 9mm;gap:2.4mm;align-items:center;margin-bottom:1.6mm}
+  .trow span{font-size:2mm;color:#8F8B86}
+  .trow i{display:block;height:1.2mm;background:rgba(255,255,255,.07);position:relative}
+  .trow i u{position:absolute;left:0;top:0;bottom:0;background:var(--red);opacity:.75}
+  .trow b{font-size:1.9mm;color:#C9C5C1;text-align:right;font-weight:400}
+  .loop{display:flex;align-items:center;gap:2mm;margin-top:3.4mm;padding-top:2.6mm;border-top:1px solid var(--line)}
+  .loop span{font-size:2.1mm;color:#C9C5C1;letter-spacing:.06em}
+  .loop span.on{color:#fff;border-bottom:1px solid var(--red);padding-bottom:.4mm}
+  .loop i{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,58,46,.55),rgba(255,58,46,.1));position:relative}
+  .loop i:after{content:"";position:absolute;right:0;top:-1.2px;width:2.4px;height:2.4px;border-right:1px solid var(--red);border-top:1px solid var(--red);transform:rotate(45deg)}
+  .loop em{font-style:normal;font-size:1.9mm;color:#6B6763;letter-spacing:.1em;margin-left:2mm}
+  .doa svg{width:auto;height:49mm;max-width:100%;display:block;margin:0 auto}
+  /* 大图 / 标注 */
+  .hero-shot,.wide-shot{margin:0;position:relative;overflow:hidden;border:1px solid var(--line2);background:#050505}
+  .hero-shot img,.wide-shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-shot figcaption,.wide-shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6mm 2.4mm;
+      font-size:1.75mm;letter-spacing:.08em;color:#C9C5C1;background:linear-gradient(0deg,rgba(0,0,0,.94) 30%,rgba(0,0,0,0))}
+  .mark{position:absolute;width:3.4mm;height:3.4mm;border:1px solid var(--red);border-radius:50%;transform:translate(-50%,-50%)}
+  .mark:after{content:"";position:absolute;left:50%;top:50%;width:1px;height:1px;background:var(--red);box-shadow:0 0 0 1px rgba(255,58,46,.35)}
+  .dim{position:absolute;height:1px;background:rgba(255,58,46,.7)}
+  .dim:before,.dim:after{content:"";position:absolute;top:-1.2mm;width:1px;height:2.4mm;background:rgba(255,58,46,.7)}
+  .dim:before{left:0}.dim:after{right:0}
+  .dimtx{position:absolute;font-size:1.7mm;letter-spacing:.12em;color:#FF5A50;transform:translateY(-3.4mm)}
 </style>
 </head>
 <body>
@@ -162,7 +287,7 @@
 <!-- ============ 01 COVER ============ -->
 <section class="page">
   <div class="cover-right">
-    <img src="assets/hw_front_black.jpg" alt="">
+    <img src="assets/hw_macro_silver.jpg" alt="">
   </div>
   <div class="cover-left">
     <div class="eyebrow"><i></i>作品 02 / 2026</div>
@@ -196,6 +321,7 @@
 
 <!-- ============ 02 OVERVIEW ============ -->
 <section class="page">
+  <div class="wm">EVANS × 随身助理 × EVANS × TACT ENGINE × EVANS × 七层认知 × EVANS × 三层记忆 × EVANS × 随身助理 × EVANS × TACT ENGINE × EVANS × 七层认知 × EVANS × 三层记忆 × EVANS × 随身助理 × EVANS × TACT ENGINE × EVANS × 七层认知 × EVANS × 三层记忆 × EVANS × 随身助理 × EVANS × TACT ENGINE × EVANS × 七层认知 × EVANS × 三层记忆 × EVANS × 随身助理 × EVANS × TACT ENGINE × EVANS × 七层认知 × EVANS × 三层记忆 × EVANS × 随身助理 × EVANS × TACT ENGINE × EVANS × 七层认知 × EVANS × 三层记忆 × EVANS × 随身助理 × EVANS × TACT ENGINE × EVANS × 七层认知 × EVANS × 三层记忆 × EVANS × 随身助理 × EVANS × TACT ENGINE ×</div>
   <div class="pad flow">
     <div class="head">
       <div class="bar"></div>
@@ -203,78 +329,104 @@
       <div class="no">02 / 07</div>
     </div>
 
-    <div style="margin-top:8mm;width:74%">
-      <p class="lead">陪伴型 AI 的瓶颈不在「能不能回答」，而在<em>能不能长期陪</em>：记不住、爱打扰、不敢把生活交出去。Evans 把这件事拆成认知、叙事、关系三个维度，重新组织成一套可以长期运行的个人系统。</p>
-    </div>
-
-    <div class="cols c3" style="margin-top:9mm">
-      <!-- quotes -->
-      <div>
-        <div class="k" style="margin-bottom:3.4mm">问题 / 来自 8 位用户</div>
-        <div class="quote">
-          <div class="who">Y2 · 32 岁 · 算法工程师</div>
-          <div class="say">「每次都得从头解释我是谁。」</div>
-        </div>
-        <div class="quote">
-          <div class="who">Y3 · 29 岁 · 产品经理</div>
-          <div class="say">「我想要一个记得我的助手，但不想要一个什么都知道的监视者。」</div>
-        </div>
-        <div class="quote">
-          <div class="who">Y5 · 34 岁 · 有独居母亲</div>
-          <div class="say">「我不想要监控我妈的摄像头，我想知道她今天开不开心。」</div>
-        </div>
-        <p class="sm">8 位受访者，线上与线下深访 32—58 分钟，主题分析识别出 5 项核心发现：被了解的渴望与警惕并存；主动性存在代际差异；青年最看重「不被打扰」；伦理边界代际分化；子女需要叙事化关怀而非数据监控。</p>
-      </div>
-
-      <!-- framework -->
-      <div>
-        <div class="k" style="margin-bottom:3.4mm">框架 / 三个维度</div>
-        <table class="dim">
-          <tr><th>维度</th><th>追问与回应</th></tr>
-          <tr>
-            <td><b>认知</b>COGNITION</td>
-            <td>AI 替你记住，会不会让你不再记得？<br><span style="color:#8F8B86">三层记忆 + 记忆巩固：辅助记忆而非替代记忆</span></td>
-          </tr>
-          <tr>
-            <td><b>叙事</b>NARRATIVE</td>
-            <td>谁来讲述你的一生？<br><span style="color:#8F8B86">共生人格 + 人生回忆录：系统建档，用户确认</span></td>
-          </tr>
-          <tr>
-            <td><b>关系</b>RELATION</td>
-            <td>一个主动的 AI，凭什么克制？<br><span style="color:#8F8B86">分寸感引擎：默认不介入，介入需要论证</span></td>
-          </tr>
-        </table>
-        <div class="stat">
-          <div><b class="num">3</b><span>设计维度</span></div>
-          <div><b class="num">5</b><span>核心发现</span></div>
-          <div><b class="num">5</b><span>设计机会</span></div>
-        </div>
-      </div>
-
-      <!-- principles -->
-      <div>
-        <div class="k" style="margin-bottom:3.4mm">设计取向 / 四条底线</div>
-        <div class="principle"><i>01</i>整体优化优于局部能力</div>
-        <div class="principle"><i>02</i>支撑优于替代</div>
-        <div class="principle"><i>03</i>克制优于主动</div>
-        <div class="principle"><i>04</i>主权归用户</div>
-        <div style="margin-top:6mm">
-          <div class="k" style="margin-bottom:2.4mm">设计机会</div>
-          <p class="sm">跨时间尺度的记忆型 AI　·　主动性与克制性并重　·　千人千面的群体差异　·　叙事化的代际关怀　·　尊重主权的伦理克制</p>
-        </div>
+    <div style="margin-top:5mm;display:flex;gap:8mm;align-items:flex-end">
+      <p class="lead" style="width:60%">陪伴型 AI 的瓶颈不在「能不能回答」，而在<em>能不能长期陪</em>：记不住、爱打扰、不敢把生活交出去。Evans 把这件事拆成认知、叙事、关系三个维度。</p>
+      <div style="display:flex;gap:9mm;margin-left:auto;padding-bottom:1mm">
+        <div><div style="font-size:6.4mm;font-weight:200;line-height:1" class="num">8</div><div class="k" style="margin-top:1mm">位深访</div></div>
+        <div><div style="font-size:6.4mm;font-weight:200;line-height:1" class="num">32<i style="font-style:normal;font-size:2.6mm;color:#8B8783">—58</i></div><div class="k" style="margin-top:1mm">分钟 / 人</div></div>
+        <div><div style="font-size:6.4mm;font-weight:200;line-height:1" class="num">5</div><div class="k" style="margin-top:1mm">核心发现</div></div>
       </div>
     </div>
 
-    <div class="steps s4" style="margin-top:12mm">
-      <div><b>01 · 文献综述</b><span>延展心智、叙事认同、智能代理——三组资源构成研究底色</span></div>
-      <div><b>02 · 深度访谈</b><span>8 位受访者，线上与线下，单次 32—58 分钟</span></div>
-      <div><b>03 · 主题分析</b><span>识别出 5 项核心发现：渴望与警惕并存、主动性代际差异</span></div>
-      <div><b>04 · 框架建构</b><span>收敛为认知、叙事、关系三个维度与四条设计底线</span></div>
+    <div style="display:grid;grid-template-columns:96mm 1fr 76mm;gap:7mm;margin-top:6mm">
+      <!-- 问题：照片拼贴 -->
+      <div>
+        <div class="chip">■ 问题 <em>/ 来自 8 位受访者</em></div>
+        <div class="collage" style="height:47mm">
+          <figure style="left:0;top:0;width:60mm;height:34mm">
+            <img src="assets/scene1.jpg"><div class="cap">园艺独处 · 陪伴但不评论</div>
+          </figure>
+          <figure style="left:38mm;top:20mm;width:56mm;height:27mm">
+            <img src="assets/scene8.jpg"><div class="cap">公园下棋 · 关系图谱与社交分寸</div>
+          </figure>
+          <figure style="left:0;top:36mm;width:34mm;height:11mm">
+            <img src="assets/scene2.jpg"><div class="cap">深夜 · 主动不介入</div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 分析：五个核心发现雷达 -->
+      <div>
+        <div class="chip">■ 分析 <em>/ 主题分析 · 五束矛盾</em></div>
+        <div class="radar-box" style="height:48mm">
+          <svg class="radar" viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg">
+<circle cx="230" cy="205" r="44" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.134"/>
+<circle cx="230" cy="205" r="74" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.116"/>
+<circle cx="230" cy="205" r="104" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.098"/>
+<circle cx="230" cy="205" r="134" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.080"/>
+<path d="M151.2,96.6 L98.0,228.3 L193.1,333.8 L329.6,294.7 L308.8,96.6 Z" fill="none" stroke="#FF3A2E" stroke-width="0.8" opacity="0.28"/>
+<line x1="230.0" y1="205.0" x2="141.8" y2="83.6" stroke="#fff" stroke-width="0.5" opacity="0.13"/>
+<circle cx="151.2" cy="96.6" r="3.4" fill="#FF3A2E"/>
+<circle cx="151.2" cy="96.6" r="8" fill="none" stroke="#FF3A2E" stroke-width="0.7" opacity="0.35"/>
+<text x="136.0" y="75.6" fill="#EDEBE8" font-size="19" text-anchor="end">记不住</text>
+<line x1="230.0" y1="205.0" x2="82.3" y2="231.0" stroke="#fff" stroke-width="0.5" opacity="0.13"/>
+<circle cx="98.0" cy="228.3" r="3.4" fill="#FF3A2E"/>
+<circle cx="98.0" cy="228.3" r="8" fill="none" stroke="#FF3A2E" stroke-width="0.7" opacity="0.35"/>
+<text x="72.4" y="232.8" fill="#EDEBE8" font-size="19" text-anchor="end">爱打扰</text>
+<line x1="230.0" y1="205.0" x2="188.7" y2="349.2" stroke="#fff" stroke-width="0.5" opacity="0.13"/>
+<circle cx="193.1" cy="333.8" r="3.4" fill="#FF3A2E"/>
+<circle cx="193.1" cy="333.8" r="8" fill="none" stroke="#FF3A2E" stroke-width="0.7" opacity="0.35"/>
+<text x="185.9" y="358.8" fill="#EDEBE8" font-size="19" text-anchor="end">不敢托付</text>
+<line x1="230.0" y1="205.0" x2="341.5" y2="305.4" stroke="#fff" stroke-width="0.5" opacity="0.13"/>
+<circle cx="329.6" cy="294.7" r="3.4" fill="#FF3A2E"/>
+<circle cx="329.6" cy="294.7" r="8" fill="none" stroke="#FF3A2E" stroke-width="0.7" opacity="0.35"/>
+<text x="348.9" y="312.1" fill="#EDEBE8" font-size="19" text-anchor="start">代际差异</text>
+<line x1="230.0" y1="205.0" x2="318.2" y2="83.6" stroke="#fff" stroke-width="0.5" opacity="0.13"/>
+<circle cx="308.8" cy="96.6" r="3.4" fill="#FF3A2E"/>
+<circle cx="308.8" cy="96.6" r="8" fill="none" stroke="#FF3A2E" stroke-width="0.7" opacity="0.35"/>
+<text x="324.0" y="75.6" fill="#EDEBE8" font-size="19" text-anchor="start">叙事缺口</text>
+<circle cx="230" cy="205" r="21" fill="#0B0B0B" stroke="#fff" stroke-width="0.8" opacity="0.9"/>
+<text x="230" y="204" fill="#EDEBE8" font-size="17" text-anchor="middle" font-weight="500">8</text>
+<text x="230" y="214" fill="#6B6763" font-size="9.5" text-anchor="middle" letter-spacing="1">深访</text>
+</svg>
+        </div>
+      </div>
+
+      <!-- 取向：四条底线 -->
+      <div>
+        <div class="chip">■ 取向 <em>/ 四条底线 · 五个机会</em></div>
+        <div class="principle" style="font-size:2.35mm"><i>01</i>整体优化优于局部能力</div>
+        <div class="principle" style="font-size:2.35mm"><i>02</i>支撑优于替代</div>
+        <div class="principle" style="font-size:2.35mm"><i>03</i>克制优于主动</div>
+        <div class="principle" style="font-size:2.35mm"><i>04</i>主权归用户</div>
+        <p class="sm" style="margin-top:3mm;font-size:2.2mm">五个机会：跨时间尺度的记忆型 AI　·　主动与克制并重　·　千人千面的群体差异　·　叙事化的代际关怀　·　尊重主权的伦理克制</p>
+      </div>
+    </div>
+
+    <!-- 三维框架：等距面板墙 -->
+    <div style="margin-top:6mm">
+      <div style="display:flex;align-items:baseline;margin-bottom:1mm">
+        <div class="chip" style="margin-bottom:0">■ 三维分析框架 <em>/ 上栏三问落到三条证据线上</em></div>
+        <div class="sm" style="margin-left:auto;font-size:2mm;color:#6B6763">三轴 × 三条证据线 · 九块现场证据</div>
+      </div>
+      <div style="display:grid;grid-template-columns:40mm 1fr;gap:6mm;align-items:stretch;height:var(--isoH)">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;height:58mm;border-left:1px solid var(--line);padding-left:4mm">
+          <div><b style="display:block;font-size:2.9mm;font-weight:500"><i style="font-style:normal;color:var(--red);font-size:1.9mm;letter-spacing:.1em;margin-right:1.6mm">01</i>认知 COGNITION</b><span class="sm" style="font-size:2.05mm">AI 替你记住，会不会让你不再记得</span><em style="font-style:normal;display:block;margin-top:1mm;font-size:1.8mm;letter-spacing:.1em;color:#5F5B58">记忆 · 归因 · 巩固</em></div>
+          <div><b style="display:block;font-size:2.9mm;font-weight:500"><i style="font-style:normal;color:var(--red);font-size:1.9mm;letter-spacing:.1em;margin-right:1.6mm">02</i>叙事 NARRATIVE</b><span class="sm" style="font-size:2.05mm">谁来讲述你的一生</span><em style="font-style:normal;display:block;margin-top:1mm;font-size:1.8mm;letter-spacing:.1em;color:#5F5B58">人格 · 回忆录 · 确认</em></div>
+          <div><b style="display:block;font-size:2.9mm;font-weight:500"><i style="font-style:normal;color:var(--red);font-size:1.9mm;letter-spacing:.1em;margin-right:1.6mm">03</i>关系 RELATION</b><span class="sm" style="font-size:2.05mm">主动的 AI 凭什么克制</span><em style="font-style:normal;display:block;margin-top:1mm;font-size:1.8mm;letter-spacing:.1em;color:#5F5B58">分寸 · 阈值 · 沉默</em></div>
+        </div>
+        <div class="iso-wrap" style="--isoH:62mm;--isoS:.96">
+          <div class="iso-wrap"><div class="iso-plane"><div class="iso-grid"></div><figure class="pl" style="left:0.0mm;top:0.0mm;width:48.0mm;height:28.0mm"><img src="assets/ui_home.jpg" alt=""><figcaption><i>01</i></figcaption></figure><figure class="pl" style="left:55.0mm;top:0.0mm;width:48.0mm;height:28.0mm"><img src="assets/scene6.jpg" alt=""><figcaption><i>02</i></figcaption></figure><figure class="pl" style="left:110.0mm;top:0.0mm;width:48.0mm;height:28.0mm"><img src="assets/ic3.jpg" alt=""><figcaption><i>03</i></figcaption></figure><figure class="pl" style="left:0.0mm;top:37.0mm;width:48.0mm;height:28.0mm"><img src="assets/scene1.jpg" alt=""><figcaption><i>01</i></figcaption></figure><figure class="pl" style="left:55.0mm;top:37.0mm;width:48.0mm;height:28.0mm"><img src="assets/card06.jpg" alt=""><figcaption><i>02</i></figcaption></figure><figure class="pl" style="left:110.0mm;top:37.0mm;width:48.0mm;height:28.0mm"><img src="assets/scene8.jpg" alt=""><figcaption><i>03</i></figcaption></figure><figure class="pl" style="left:0.0mm;top:74.0mm;width:48.0mm;height:28.0mm"><img src="assets/scene2.jpg" alt=""><figcaption><i>01</i></figcaption></figure><figure class="pl" style="left:55.0mm;top:74.0mm;width:48.0mm;height:28.0mm"><img src="assets/scene5.jpg" alt=""><figcaption><i>02</i></figcaption></figure><figure class="pl" style="left:110.0mm;top:74.0mm;width:48.0mm;height:28.0mm"><img src="assets/hw_pair.jpg" alt=""><figcaption><i>03</i></figcaption></figure></div></div>
+        </div>
+      </div>
     </div>
 
     <div class="tail">
-      <div class="hr" style="margin-top:9mm"></div>
-      <p class="statement" style="margin-top:4mm">真正稀缺的不是更聪明的回答，<span style="color:#fff">而是一个记得你、又不打扰你的人。</span></p>
+      <div class="hr" style="margin-top:3mm"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:2.6mm">
+        <p class="statement" style="margin-top:0">真正稀缺的不是更聪明的回答，<span style="color:#fff">而是一个记得你、又不打扰你的人。</span></p>
+        <div class="k" style="flex:none;margin-left:8mm">四条底线 · 整体优于局部 / 支撑优于替代 / 克制优于主动 / 主权归用户</div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>EVANS · 你的随身助理</span><span>02</span></div>
@@ -282,6 +434,7 @@
 
 <!-- ============ 03 ARCHITECTURE ============ -->
 <section class="page">
+  <div class="wm">MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 × MEMORY × 记忆 × TACT × 分寸 ×</div>
   <div class="pad flow">
     <div class="head">
       <div class="bar"></div>
@@ -289,66 +442,235 @@
       <div class="no">03 / 07</div>
     </div>
 
-    <p class="lead" style="margin-top:6mm;width:78%;font-size:3mm">主体不是一枚硬件，而是一套七层的个人认知系统：可穿戴设备只做入口，认知层负责理解，协同网络负责行动，用户始终保留确认、修改、删除与关闭的权利。</p>
-
-    <div>
-    <div class="chain">
-      <div class="lay"><img src="assets/ic1.jpg"><div class="n">01</div><div class="nm">感知层</div><div class="en2">Perception</div><div class="mod">Vision / Audio<br>Sensor</div></div>
-      <div class="lay"><img src="assets/ic1.jpg" style="filter:grayscale(1) brightness(1.6)"><div class="n">02</div><div class="nm">融合层</div><div class="en2">Fusion</div><div class="mod">Multimodal<br>TemporalAlign</div></div>
-      <div class="lay"><img src="assets/ic2.jpg"><div class="n">03</div><div class="nm">记忆层</div><div class="en2">Memory</div><div class="mod">Episodic / Semantic<br>Persona</div></div>
-      <div class="lay"><img src="assets/ic3.jpg"><div class="n">04</div><div class="nm">认知层</div><div class="en2">Cognition</div><div class="mod">Intent / Context<br>WorldModel</div></div>
-      <div class="lay"><img src="assets/ic4.jpg"><div class="n">05</div><div class="nm">决策层</div><div class="en2">Decision</div><div class="mod">ToM / Tact<br>TaskPlanner</div></div>
-      <div class="lay"><img src="assets/ic5.jpg"><div class="n">06</div><div class="nm">调度层</div><div class="en2">Dispatch</div><div class="mod">Scheduler<br>DeviceOrchestrator</div></div>
-      <div class="lay"><img src="assets/ic6.jpg"><div class="n">07</div><div class="nm">执行层</div><div class="en2">Execution</div><div class="mod">Controller<br>ActionExecutor</div></div>
-    </div>
-    <div class="chain-line"></div>
-    </div>
-
-    <div class="cols" style="grid-template-columns:1.02fr .98fr 1fr;gap:8mm">
+    <div style="display:grid;grid-template-columns:100mm 1fr;gap:9mm;margin-top:4mm">
       <div>
-        <div class="k" style="margin-bottom:2mm">三层嵌套 / 系统在哪</div>
-        <div class="nest">
-          <div><b>硬件入口</b><span>贴身、低打扰地获得情境信号</span></div>
-          <div><b>认知核心</b><span>长期记忆、用户画像、共生人格、心智理论、分寸感</span></div>
-          <div><b>协同外延</b><span>把判断转成对家居、机器人、手机、车辆的实际调度</span></div>
+        <div class="chip">■ 七层认知架构 <em>/ 感知到行动的一圈闭环</em></div>
+        <svg class="ring" viewBox="0 0 620 560" xmlns="http://www.w3.org/2000/svg">
+<line x1="554.0" y1="280.0" x2="546.0" y2="280.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="549.5" y1="264.3" x2="547.5" y2="264.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="547.9" y1="248.7" x2="546.0" y2="248.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="545.4" y1="233.2" x2="543.4" y2="233.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="541.8" y1="217.9" x2="539.9" y2="218.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="537.3" y1="202.9" x2="535.4" y2="203.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="531.7" y1="188.2" x2="529.9" y2="188.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="525.2" y1="173.9" x2="523.5" y2="174.7" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="521.3" y1="158.0" x2="514.4" y2="162.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="509.6" y1="146.7" x2="507.9" y2="147.8" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="500.4" y1="133.9" x2="498.8" y2="135.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="490.4" y1="121.8" x2="488.9" y2="123.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="479.7" y1="110.3" x2="478.3" y2="111.7" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="468.2" y1="99.6" x2="466.9" y2="101.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="456.1" y1="89.6" x2="454.9" y2="91.2" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="443.3" y1="80.4" x2="442.2" y2="82.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="432.0" y1="68.7" x2="428.0" y2="75.6" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="416.1" y1="64.8" x2="415.3" y2="66.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="401.8" y1="58.3" x2="401.1" y2="60.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="387.1" y1="52.7" x2="386.5" y2="54.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="372.1" y1="48.2" x2="371.6" y2="50.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="356.8" y1="44.6" x2="356.4" y2="46.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="341.3" y1="42.1" x2="341.1" y2="44.0" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="325.7" y1="40.5" x2="325.6" y2="42.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="310.0" y1="36.0" x2="310.0" y2="44.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="294.3" y1="40.5" x2="294.4" y2="42.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="278.7" y1="42.1" x2="278.9" y2="44.0" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="263.2" y1="44.6" x2="263.6" y2="46.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="247.9" y1="48.2" x2="248.4" y2="50.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="232.9" y1="52.7" x2="233.5" y2="54.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="218.2" y1="58.3" x2="218.9" y2="60.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="203.9" y1="64.8" x2="204.7" y2="66.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="188.0" y1="68.7" x2="192.0" y2="75.6" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="176.7" y1="80.4" x2="177.8" y2="82.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="163.9" y1="89.6" x2="165.1" y2="91.2" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="151.8" y1="99.6" x2="153.1" y2="101.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="140.3" y1="110.3" x2="141.7" y2="111.7" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="129.6" y1="121.8" x2="131.1" y2="123.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="119.6" y1="133.9" x2="121.2" y2="135.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="110.4" y1="146.7" x2="112.1" y2="147.8" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="98.7" y1="158.0" x2="105.6" y2="162.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="94.8" y1="173.9" x2="96.5" y2="174.7" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="88.3" y1="188.2" x2="90.1" y2="188.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="82.7" y1="202.9" x2="84.6" y2="203.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="78.2" y1="217.9" x2="80.1" y2="218.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="74.6" y1="233.2" x2="76.6" y2="233.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="72.1" y1="248.7" x2="74.0" y2="248.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="70.5" y1="264.3" x2="72.5" y2="264.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="66.0" y1="280.0" x2="74.0" y2="280.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="70.5" y1="295.7" x2="72.5" y2="295.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="72.1" y1="311.3" x2="74.0" y2="311.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="74.6" y1="326.8" x2="76.6" y2="326.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="78.2" y1="342.1" x2="80.1" y2="341.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="82.7" y1="357.1" x2="84.6" y2="356.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="88.3" y1="371.8" x2="90.1" y2="371.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="94.8" y1="386.1" x2="96.5" y2="385.3" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="98.7" y1="402.0" x2="105.6" y2="398.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="110.4" y1="413.3" x2="112.1" y2="412.2" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="119.6" y1="426.1" x2="121.2" y2="424.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="129.6" y1="438.2" x2="131.1" y2="436.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="140.3" y1="449.7" x2="141.7" y2="448.3" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="151.8" y1="460.4" x2="153.1" y2="458.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="163.9" y1="470.4" x2="165.1" y2="468.8" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="176.7" y1="479.6" x2="177.8" y2="477.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="188.0" y1="491.3" x2="192.0" y2="484.4" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="203.9" y1="495.2" x2="204.7" y2="493.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="218.2" y1="501.7" x2="218.9" y2="499.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="232.9" y1="507.3" x2="233.5" y2="505.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="247.9" y1="511.8" x2="248.4" y2="509.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="263.2" y1="515.4" x2="263.6" y2="513.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="278.7" y1="517.9" x2="278.9" y2="516.0" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="294.3" y1="519.5" x2="294.4" y2="517.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="310.0" y1="524.0" x2="310.0" y2="516.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="325.7" y1="519.5" x2="325.6" y2="517.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="341.3" y1="517.9" x2="341.1" y2="516.0" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="356.8" y1="515.4" x2="356.4" y2="513.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="372.1" y1="511.8" x2="371.6" y2="509.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="387.1" y1="507.3" x2="386.5" y2="505.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="401.8" y1="501.7" x2="401.1" y2="499.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="416.1" y1="495.2" x2="415.3" y2="493.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="432.0" y1="491.3" x2="428.0" y2="484.4" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="443.3" y1="479.6" x2="442.2" y2="477.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="456.1" y1="470.4" x2="454.9" y2="468.8" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="468.2" y1="460.4" x2="466.9" y2="458.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="479.7" y1="449.7" x2="478.3" y2="448.3" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="490.4" y1="438.2" x2="488.9" y2="436.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="500.4" y1="426.1" x2="498.8" y2="424.9" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="509.6" y1="413.3" x2="507.9" y2="412.2" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="521.3" y1="402.0" x2="514.4" y2="398.0" stroke="#fff" stroke-width="0.9" opacity="0.45"/>
+<line x1="525.2" y1="386.1" x2="523.5" y2="385.3" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="531.7" y1="371.8" x2="529.9" y2="371.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="537.3" y1="357.1" x2="535.4" y2="356.5" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="541.8" y1="342.1" x2="539.9" y2="341.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="545.4" y1="326.8" x2="543.4" y2="326.4" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="547.9" y1="311.3" x2="546.0" y2="311.1" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<line x1="549.5" y1="295.7" x2="547.5" y2="295.6" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+<circle cx="310" cy="280" r="64" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.10"/>
+<circle cx="310" cy="280" r="90" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.13"/>
+<circle cx="310" cy="280" r="116" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.16"/>
+<circle cx="310" cy="280" r="142" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.18"/>
+<circle cx="310" cy="280" r="168" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.21"/>
+<circle cx="310" cy="280" r="194" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.24"/>
+<circle cx="310" cy="280" r="220" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.27"/>
+<line x1="340.0" y1="280.0" x2="542.0" y2="280.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="331.2" y1="258.8" x2="474.0" y2="116.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="310.0" y1="250.0" x2="310.0" y2="48.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="288.8" y1="258.8" x2="146.0" y2="116.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="280.0" y1="280.0" x2="78.0" y2="280.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="288.8" y1="301.2" x2="146.0" y2="444.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="310.0" y1="310.0" x2="310.0" y2="512.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="331.2" y1="301.2" x2="474.0" y2="444.0" stroke="#fff" stroke-width="0.4" opacity="0.07"/>
+<line x1="284.3" y1="276.4" x2="246.6" y2="271.1" stroke="#FF3A2E" stroke-width="0.8" opacity="0.55"/>
+<circle cx="310" cy="280" r="64" fill="none" stroke="#FF3A2E" stroke-width="1.6" opacity="0.55" stroke-dasharray="40.2 402.1" transform="rotate(-172 310 280)"/>
+<circle cx="246.6" cy="271.1" r="2.6" fill="#FF3A2E"/>
+<text x="233.7" y="268.3" fill="#EDEBE8" font-size="14" font-weight="500" text-anchor="end" opacity="0.95">感知层</text>
+<text x="233.7" y="278.3" fill="#6B6763" font-size="8.6" letter-spacing="1.1" text-anchor="end">01 / PERCEPTION </text>
+<line x1="290.1" y1="263.3" x2="241.1" y2="222.1" stroke="#FF3A2E" stroke-width="0.8" opacity="0.55"/>
+<circle cx="310" cy="280" r="90" fill="none" stroke="#FF3A2E" stroke-width="1.6" opacity="0.55" stroke-dasharray="56.5 565.5" transform="rotate(-140 310 280)"/>
+<circle cx="241.1" cy="222.1" r="2.6" fill="#FF3A2E"/>
+<text x="231.1" y="212.8" fill="#EDEBE8" font-size="14" font-weight="500" text-anchor="end" opacity="0.95">融合层</text>
+<text x="231.1" y="222.8" fill="#6B6763" font-size="8.6" letter-spacing="1.1" text-anchor="end">02 / FUSION</text>
+<line x1="302.0" y1="255.3" x2="274.2" y2="169.7" stroke="#FF3A2E" stroke-width="0.8" opacity="0.55"/>
+<circle cx="310" cy="280" r="116" fill="none" stroke="#FF3A2E" stroke-width="1.6" opacity="0.55" stroke-dasharray="72.9 728.8" transform="rotate(-108 310 280)"/>
+<circle cx="274.2" cy="169.7" r="2.6" fill="#FF3A2E"/>
+<text x="270.1" y="156.3" fill="#EDEBE8" font-size="14" font-weight="500" text-anchor="end" opacity="0.95">记忆层</text>
+<text x="270.1" y="166.3" fill="#6B6763" font-size="8.6" letter-spacing="1.1" text-anchor="end">03 / MEMORY</text>
+<line x1="316.3" y1="254.8" x2="344.4" y2="142.2" stroke="#FF3A2E" stroke-width="0.8" opacity="0.55"/>
+<circle cx="310" cy="280" r="142" fill="none" stroke="#FF3A2E" stroke-width="1.6" opacity="0.55" stroke-dasharray="89.2 892.2" transform="rotate(-76 310 280)"/>
+<circle cx="344.4" cy="142.2" r="2.6" fill="#FF3A2E"/>
+<text x="347.5" y="128.6" fill="#EDEBE8" font-size="14" font-weight="500" text-anchor="middle" opacity="0.95">认知层</text>
+<text x="347.5" y="138.6" fill="#6B6763" font-size="8.6" letter-spacing="1.1" text-anchor="middle">04 / COGNITION</text>
+<line x1="328.7" y1="261.9" x2="430.8" y2="163.3" stroke="#FF3A2E" stroke-width="0.8" opacity="0.55"/>
+<circle cx="310" cy="280" r="168" fill="none" stroke="#FF3A2E" stroke-width="1.6" opacity="0.55" stroke-dasharray="105.6 1055.6" transform="rotate(-44 310 280)"/>
+<circle cx="430.8" cy="163.3" r="2.6" fill="#FF3A2E"/>
+<text x="440.2" y="153.3" fill="#EDEBE8" font-size="14" font-weight="500" text-anchor="start" opacity="0.95">决策层</text>
+<text x="440.2" y="163.3" fill="#6B6763" font-size="8.6" letter-spacing="1.1" text-anchor="start">05 / DECISION</text>
+<line x1="335.4" y1="274.6" x2="499.8" y2="239.7" stroke="#FF3A2E" stroke-width="0.8" opacity="0.55"/>
+<circle cx="310" cy="280" r="194" fill="none" stroke="#FF3A2E" stroke-width="1.6" opacity="0.55" stroke-dasharray="121.9 1218.9" transform="rotate(-12 310 280)"/>
+<circle cx="499.8" cy="239.7" r="2.6" fill="#FF3A2E"/>
+<text x="512.5" y="236.0" fill="#EDEBE8" font-size="14" font-weight="500" text-anchor="start" opacity="0.95">调度层</text>
+<text x="512.5" y="246.0" fill="#6B6763" font-size="8.6" letter-spacing="1.1" text-anchor="start">06 / DISPATCH</text>
+<line x1="334.4" y1="288.9" x2="516.7" y2="355.2" stroke="#FF3A2E" stroke-width="0.8" opacity="0.55"/>
+<circle cx="310" cy="280" r="220" fill="none" stroke="#FF3A2E" stroke-width="1.6" opacity="0.55" stroke-dasharray="138.2 1382.3" transform="rotate(20 310 280)"/>
+<circle cx="516.7" cy="355.2" r="2.6" fill="#FF3A2E"/>
+<text x="528.9" y="358.7" fill="#EDEBE8" font-size="14" font-weight="500" text-anchor="start" opacity="0.95">执行层</text>
+<text x="528.9" y="368.7" fill="#6B6763" font-size="8.6" letter-spacing="1.1" text-anchor="start">07 / EXECUTION</text>
+<circle cx="310" cy="280" r="17" fill="#0B0B0B" stroke="#FF3A2E" stroke-width="1"/>
+<text x="310" y="282.4" fill="#EDEBE8" font-size="11" text-anchor="middle" letter-spacing="1.2">EVANS</text>
+</svg>
+        <p class="sm" style="margin-top:1mm;font-size:2.05mm">主体不是一枚硬件，而是一套七层的个人认知系统：设备只做入口，认知层负责理解，协同网络负责行动。</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding-top:1mm">
+        <div>
+          <div class="chip">■ 三层记忆 <em>/ 记什么，记多久</em></div>
+          <div class="memrow"><b>情景记忆</b><span>对话、事件细节、日常流水</span><em>15 天滚动</em>
+            <i class="mbar"><u style="width:18%"></u></i></div>
+          <div class="memrow"><b>语义记忆</b><span>偏好、习惯、关系模式</span><em>永久</em>
+            <i class="mbar"><u style="width:72%"></u></i></div>
+          <div class="memrow" style="border-bottom:0"><b>人格记忆</b><span>性格、价值观、人生节点</span><em>永久加密</em>
+            <i class="mbar"><u style="width:100%;opacity:.7"></u></i></div>
+          <p class="sm" style="font-size:2mm;margin-top:1mm">情景记忆经重要度评估，被提炼为语义与人格记忆——模拟睡眠期记忆固化：既不膨胀，也不丢失关键。</p>
         </div>
-        <p class="sm" style="margin-top:4mm">运行过程是一条闭环：感知 → 理解 → 记忆 → 判断 → 行动／沉默。</p>
-      </div>
 
-      <div>
-        <div class="k" style="margin-bottom:2mm">三层记忆 / 记什么，记多久</div>
-        <table class="mem">
-          <tr><th>层级</th><th>内容</th><th>保留</th></tr>
-          <tr><td>情景记忆</td><td>对话、事件细节、日常流水</td><td>15 天滚动</td></tr>
-          <tr><td>语义记忆</td><td>偏好、习惯、关系模式</td><td>永久</td></tr>
-          <tr><td>人格记忆</td><td>性格、价值观、人生节点</td><td>永久加密</td></tr>
-        </table>
-        <p class="sm" style="margin-top:3mm">情景记忆经重要度评估被提炼为语义与人格记忆，模拟睡眠期记忆固化——既不膨胀，也不丢失关键。</p>
-      </div>
-
-      <div>
-        <div class="k" style="margin-bottom:2mm">分寸感引擎 / 该不该说话</div>
-        <div class="gauge">
-          <div class="big num">0.31<small>介入分数</small></div>
-          <div class="bars">
-            <div><i style="width:26%"></i></div>
-            <div><i style="width:18%;opacity:.6"></i></div>
-            <div><i style="width:34%;opacity:.45"></i></div>
+        <div>
+          <div class="chip">■ 分寸感引擎 <em>/ 该不该说话</em></div>
+          <div style="display:flex;align-items:flex-end;gap:8mm">
+            <div>
+              <div class="num" style="font-size:13mm;font-weight:200;line-height:.85">0.31</div>
+              <div class="k" style="margin-top:1.4mm">介入分数 · 阈值 0.50</div>
+            </div>
+            <div style="flex:1">
+              <div class="trow"><span>场景</span><i><u style="width:26%"></u></i><b>0.26</b></div>
+              <div class="trow"><span>情绪</span><i><u style="width:18%"></u></i><b>0.18</b></div>
+              <div class="trow"><span>关系</span><i><u style="width:34%"></u></i><b>0.34</b></div>
+            </div>
           </div>
-          <div class="verdict"><b>阈值 0.50</b>场景 · 情绪 · 关系三维加权，低于阈值 → 不介入</div>
+          <p class="sm" style="font-size:2mm;margin-top:2mm">场景（私密度／紧张度）、情绪（基线／波动）、关系（身边是谁／互动密度）三维加权，再按用户偏好取动态阈值——低于阈值即不介入。</p>
         </div>
-        <p class="sm" style="margin-top:3mm">场景（私密度／紧张度）、情绪（基线／波动）、关系（身边是谁／互动密度）三维加权得出介入分数，再按用户偏好（保守／平衡／积极）取动态阈值。</p>
       </div>
     </div>
 
-    <div style="margin-top:7mm;display:flex;gap:8mm;align-items:flex-start">
-      <div class="def" style="width:56%">
-        <h4>得体卸载 / GRACEFUL OFFLOADING</h4>
-        <p>传统认知卸载交出的是「任务」；Evans 交出的是「此刻是否该介入」这一判断本身。它把沉默从被动的失败，升格为一次主动的克制选择——让用户不必再管理 AI 的分寸，也不必时刻提防被打扰。</p>
+    <div class="hr" style="margin-top:2mm"></div>
+
+    <div style="display:grid;grid-template-columns:1.25fr .95fr;gap:10mm;margin-top:3mm;align-items:start">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="chip">■ 得体卸载 <em>/ graceful offloading</em></div>
+          <p style="font-size:2.45mm;line-height:1.8;color:#C9C5C1">传统认知卸载交出的是「任务」；Evans 交出的是「此刻是否该介入」这一判断本身。它把沉默从被动的失败，升格为一次主动的克制选择——让用户不必再管理 AI 的分寸。</p>
+          <div class="loop">
+            <span>感知</span><i></i><span>理解</span><i></i><span>记忆</span><i></i><span>判断</span><i></i><span class="on">行动 / 沉默</span>
+            <em>↺ 闭环</em>
+          </div>
+        </div>
+        <div style="display:flex;gap:4mm">
+          <div class="ev" style="flex:1;padding:2.2mm 2.6mm"><h6>硬件入口</h6><p>贴身、低打扰地获得情境信号</p></div>
+          <div class="ev" style="flex:1;padding:2.2mm 2.6mm"><h6>认知核心</h6><p>长期记忆、用户画像、心智理论、分寸感</p></div>
+          <div class="ev" style="flex:1;padding:2.2mm 2.6mm"><h6>协同外延</h6><p>家居、机器人、手机、车辆的实际调度</p></div>
+        </div>
       </div>
-      <div style="width:44%;border-left:1px solid var(--line);padding-left:6mm">
-        <div class="k" style="margin-bottom:2mm">DOA 设备抽象协议</div>
-        <p class="sm">把家居、机器人、车辆抽象成统一的资源池：一句「递杯水」被翻译成底盘与机械臂的协作，「准备出门」被翻译成空调、门锁、车辆的联动序列——Evans 做协调者与翻译者。</p>
+      <div>
+        <div class="chip">■ DOA 设备抽象协议 <em>/ 一句话翻译成一组动作</em></div>
+        <div class="doa">
+  <svg viewBox="0 0 320 168" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#FF3A2E" stroke-width="0.8" opacity="0.45">
+      <line x1="160" y1="84" x2="66" y2="38"/><line x1="160" y1="84" x2="254" y2="38"/>
+      <line x1="160" y1="84" x2="66" y2="130"/><line x1="160" y1="84" x2="254" y2="130"/>
+    </g>
+    <g fill="#FF3A2E"><circle cx="112" cy="60" r="2"/><circle cx="208" cy="60" r="2"/><circle cx="112" cy="108" r="2"/><circle cx="208" cy="108" r="2"/></g>
+    <circle cx="160" cy="84" r="24" fill="none" stroke="#FF3A2E" stroke-width="1"/>
+    <circle cx="160" cy="84" r="30" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.18"/>
+    <text x="160" y="87" fill="#EDEBE8" font-size="10" text-anchor="middle" letter-spacing="1.4">EVANS</text>
+    <g fill="none" stroke="#fff" stroke-width="0.8" opacity="0.55">
+      <rect x="42" y="26" width="48" height="26" rx="3"/>
+      <rect x="230" y="26" width="48" height="26" rx="3"/>
+      <rect x="42" y="118" width="48" height="26" rx="3"/>
+      <rect x="230" y="118" width="48" height="26" rx="3"/>
+    </g>
+    <g fill="#C9C5C1" font-size="8.5" text-anchor="middle" letter-spacing="1">
+      <text x="66" y="43">家居</text><text x="254" y="43">机器人</text>
+      <text x="66" y="135">手机</text><text x="254" y="135">车辆</text>
+    </g>
+    <text x="160" y="160" fill="#6B6763" font-size="7.5" text-anchor="middle" letter-spacing="1.6">ONE SENTENCE → A SEQUENCE OF ACTIONS</text>
+  </svg>
+</div>
       </div>
     </div>
   </div>
@@ -357,6 +679,7 @@
 
 <!-- ============ 04 INTERFACE ============ -->
 <section class="page">
+  <div class="wm">THINKING × 思维链 × VISIBLE × 可见 × THINKING × 思维链 × VISIBLE × 可见 × THINKING × 思维链 × VISIBLE × 可见 × THINKING × 思维链 × VISIBLE × 可见 × THINKING × 思维链 × VISIBLE × 可见 × THINKING × 思维链 × VISIBLE × 可见 × THINKING × 思维链 × VISIBLE × 可见 ×</div>
   <div class="pad flow">
     <div class="head">
       <div class="bar"></div>
@@ -364,31 +687,32 @@
       <div class="no">04 / 07</div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 60mm;gap:7mm;margin-top:6mm">
-      <div class="shot"><img src="assets/ui_silence.jpg" alt=""></div>
-      <div style="padding-top:1mm">
-        <div class="callout"><i>01</i><div><b>场景与人</b><span>S15「该不该说话」：29 岁李明在书房，独处、情绪低落、无求助意图。</span></div></div>
-        <div class="callout"><i>02</i><div><b>记忆索引</b><span>人格记忆「李明 vs 母亲」、被劝次数 23 次、接受劝告比例 12%——判断依据全部可见。</span></div></div>
-        <div class="callout"><i>03</i><div><b>关键判断</b><span>0.31 &lt; 阈值 0.50，结论：不主动回应。唯一执行的动作，是「不执行」。</span></div></div>
-        <div style="border-top:1px solid var(--line);padding-top:3mm;margin-top:1mm">
-          <p class="sm">界面把代理的判断过程摊开在观众面前：这不是一个「它很聪明」的演示，而是一个可以被追问「你凭什么这样判断」的界面。</p>
-        </div>
+    <div style="display:grid;grid-template-columns:1fr 92mm;gap:8mm;margin-top:4mm">
+      <figure class="hero-shot" style="height:82mm">
+        <img src="assets/ui_silence.jpg" alt="">
+        <figcaption>S15「该不该说话」· 屏 1 判断现场 · 29 岁李明，独处、情绪低落、无求助意图</figcaption>
+        <span class="mark" style="left:26%;top:34%"></span>
+        <span class="mark" style="left:52%;top:22%"></span>
+        <span class="mark" style="left:71%;top:63%"></span>
+      </figure>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding-top:.5mm">
+        <div class="ev" style="border-left:2px solid var(--red)"><span class="n">01</span><h6>场景与人</h6><p>独处、情绪低落、没有开口——系统先判断「此刻是否该说话」，而不是先猜一句话。</p></div>
+        <div class="ev" style="border-left:2px solid var(--red)"><span class="n">02</span><h6>记忆索引</h6><p>人格记忆「李明 vs 母亲」、被劝 23 次、接受比例 12%——判断依据全部可见。</p></div>
+        <div class="ev" style="border-left:2px solid var(--red)"><span class="n">03</span><h6>关键判断</h6><p>0.31 &lt; 阈值 0.50，结论：不主动回应。唯一执行的动作，是「不执行」。</p></div>
+        <p class="sm" style="font-size:2mm;border-top:1px solid var(--line);padding-top:2.2mm">界面把判断过程摊开在观众面前：这不是「它很聪明」的演示，而是一个可以被追问「你凭什么这样判断」的界面。</p>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:8mm">
-      <div class="mini">
-        <h5>双屏分工</h5>
-        <p>屏幕 1 暴露内部思考：场景识别 → 意图与情绪 → 心智理论 → 分寸感 → 决策；屏幕 2 呈现外部结果：对话回应、设备调度，以及明确的不介入。</p>
-      </div>
-      <div class="mini">
-        <h5>15 个场景 × 多条 query</h5>
-        <p>独居老人、互联网青年、家人来访、身体不适、出门准备、情绪低落……每个场景配若干典型 query，观众不必现场输入，选场景—点 query 即可在 3—5 分钟内看完一整套判断。</p>
-      </div>
-      <div class="mini">
-        <h5>沉默是可被观察的输出</h5>
-        <p>在部分场景中，Evans 会显式给出「此刻不介入」的理由与分数。「克制」因此成为设计产物，而不是系统故障或演示缺省。</p>
-      </div>
+    <div class="strip" style="grid-template-columns:1.32fr 1fr 1fr;margin-top:5mm">
+      <figure class="w3d"><img src="assets/exp_chain3d.jpg" style="height:48mm"><figcaption>WebGL 三维链路 · 六层思考节点实时跑动，随 query 逐层点亮</figcaption></figure>
+      <figure><img src="assets/exp_mind.jpg" style="height:48mm"><figcaption>思维图谱 · 六层节点的即时展开</figcaption></figure>
+      <figure><img src="assets/exp_night.jpg" style="height:48mm"><figcaption>深夜场景 · 沉默作为可被观察的输出</figcaption></figure>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:5mm">
+      <div class="mini"><h5>双屏分工</h5><p>屏 1 暴露内部思考：场景 → 意图与情绪 → 心智理论 → 分寸感 → 决策；屏 2 呈现外部结果：对话、调度，以及明确的不介入。</p></div>
+      <div class="mini"><h5>15 个场景 × 多条 query</h5><p>观众不必现场输入，选场景—点一条典型 query，3—5 分钟看完一整套判断。</p></div>
+      <div class="mini"><h5>沉默是可观察的输出</h5><p>部分场景会显式给出「此刻不介入」的理由与分数——克制因此是设计产物，不是演示缺省。</p></div>
     </div>
   </div>
   <div class="foot"><span>EVANS · 界面与思维可视化</span><span>04</span></div>
@@ -396,44 +720,46 @@
 
 <!-- ============ 05 HARDWARE ============ -->
 <section class="page">
-  <div class="pad">
+  <div class="wm">WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 ×</div>
+  <div class="pad flow">
     <div class="head">
       <div class="bar"></div>
       <div><h2>硬件设计</h2><div class="en">Hardware · Wearable Entry</div></div>
       <div class="no">05 / 07</div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:8mm;margin-top:6mm">
-      <div class="bigshot">
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:8mm;margin-top:4mm">
+      <figure class="bigshot" style="height:82mm">
         <img src="assets/hw_front_silver.jpg" alt="">
         <div class="cap">外观渲染 · 银色版 / 前面板：广角摄像头 + 状态屏 + 磁吸佩戴夹</div>
-      </div>
+        <span class="mark" style="left:38%;top:46%"></span>
+        <span class="dim" style="left:20%;top:57%;width:26mm"></span>
+        <span class="dimtx" style="left:21%;top:59.5%">25 g 主体</span>
+      </figure>
       <div>
-        <div class="k" style="margin-bottom:2.4mm">形态 / FORM</div>
-        <p style="font-size:2.5mm">圆角小体量机身，可夹在衣襟作胸针，也可挂于颈间作坠饰；主体重量控制在 25 g 以内。它被设计成一件「在身上但不抢眼」的东西——快速取用、低存在感，让持续在场以温和的物理形式进入日常。</p>
-        <div style="margin-top:5mm">
-          <div class="specs">
-            <div class="spec"><h5>传感器阵列</h5><p>六轴 IMU、麦克风阵列、心率、温度、视觉模块</p></div>
-            <div class="spec"><h5>端侧能力</h5><p>多模态信号接入、端侧推理、电源管理、无线通信</p></div>
-            <div class="spec"><h5>交互</h5><p>状态灯与状态屏呈现「正在听／正在想／不介入」</p></div>
-            <div class="spec"><h5>原型工艺</h5><p>3D 打印外壳 + 手工装配电路板，验证最小闭环</p></div>
-          </div>
+        <div class="chip">■ 形态 <em>/ form</em></div>
+        <p style="font-size:2.35mm;line-height:1.75">圆角小体量机身，可夹在衣襟作胸针，也可挂于颈间作坠饰。它被设计成一件「在身上但不抢眼」的东西——快速取用、低存在感，让持续在场以温和的物理形式进入日常。</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm">
+          <div class="ev" style="padding:2.2mm 2.6mm"><h6>传感器阵列</h6><p>六轴 IMU、麦克风阵列、心率、温度、视觉模块</p></div>
+          <div class="ev" style="padding:2.2mm 2.6mm"><h6>端侧能力</h6><p>多模态接入、端侧推理、电源管理、无线通信</p></div>
+          <div class="ev" style="padding:2.2mm 2.6mm"><h6>交互</h6><p>状态灯与状态屏呈现「正在听／正在想／不介入」</p></div>
+          <div class="ev" style="padding:2.2mm 2.6mm"><h6>原型工艺</h6><p>3D 打印外壳 + 手工装配电路板，验证最小闭环</p></div>
         </div>
       </div>
     </div>
 
-    <div class="thumbs" style="margin-top:5mm">
-      <figure><img src="assets/hw_macro_silver.jpg"><figcaption>机身细节 · 摄像头与转轴</figcaption></figure>
-      <figure><img src="assets/hw_side_clip.jpg"><figcaption>侧面 · 磁吸夹与厚度控制</figcaption></figure>
-      <figure><img src="assets/proto_shell.jpg"><figcaption>实物原型 · 3D 打印外壳与屏幕</figcaption></figure>
-      <figure><img src="assets/proto_pcb.jpg"><figcaption>内部结构 · 主控板与传感器走线</figcaption></figure>
+    <div class="strip" style="grid-template-columns:repeat(4,1fr);margin-top:5mm">
+      <figure><img src="assets/hw_lens_black.jpg" style="height:36mm"><figcaption>镜头细节 · 广角模组</figcaption></figure>
+      <figure><img src="assets/hw_side_clip.jpg" style="height:36mm"><figcaption>侧面 · 磁吸夹与厚度控制</figcaption></figure>
+      <figure><img src="assets/proto_shell.jpg" style="height:36mm"><figcaption>实物原型 · 3D 打印外壳与屏幕</figcaption></figure>
+      <figure><img src="assets/proto_pcb.jpg" style="height:36mm"><figcaption>内部结构 · 主控板与传感器走线</figcaption></figure>
     </div>
 
-    <div class="hr" style="margin-top:4mm"></div>
-    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8mm;margin-top:3mm">
-      <p class="sm">硬件的意义不在参数，而在「入口」：只有贴身，才能拿到低打扰的情境信号；只有低存在感，长期佩戴才不会变成负担。</p>
-      <p class="sm">原型验证了多模态传感器接入、端侧推理、电源管理与无线通信四件事，构成硬件层的最小验证闭环。</p>
-      <p class="sm">它同时是展演现场的锚点——观众可以摸到、戴上、对它说一句话，从而相信这个系统真的存在。</p>
+    <div class="hr" style="margin-top:3mm"></div>
+    <div style="display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8mm;margin-top:2.6mm">
+      <p class="sm" style="font-size:2.1mm">硬件的意义不在参数，而在「入口」：只有贴身，才能拿到低打扰的情境信号；只有低存在感，长期佩戴才不会变成负担。</p>
+      <p class="sm" style="font-size:2.1mm">原型验证了多模态接入、端侧推理、电源管理与无线通信四件事，构成硬件层的最小闭环。</p>
+      <p class="sm" style="font-size:2.1mm">它同时是展演现场的锚点——观众可以摸到、戴上、对它说一句话。</p>
     </div>
   </div>
   <div class="foot"><span>EVANS · 硬件设计</span><span>05</span></div>
@@ -441,58 +767,68 @@
 
 <!-- ============ 06 SCENARIOS ============ -->
 <section class="page">
+  <div class="wm">SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × SCENE × 场景 × SILENCE × 沉默 × </div>
   <div class="pad flow">
     <div class="head">
       <div class="bar"></div>
-      <div><h2>场景矩阵与展演装置</h2><div class="en">Scenarios · Persona · Installation</div></div>
+      <div><h2>九帧生活 · 十二个命题</h2><div class="en">Scenarios · Where Silence Has To Be Decided</div></div>
       <div class="no">06 / 07</div>
     </div>
 
-    <div class="cards" style="margin-top:7mm">
-      <img src="assets/card01.jpg"><img src="assets/card02.jpg"><img src="assets/card05.jpg"><img src="assets/card03.jpg"><img src="assets/card06.jpg"><img src="assets/card07.jpg"><img src="assets/card04.jpg"><img src="assets/card08.jpg"><img src="assets/card09.jpg"><img src="assets/card10.jpg"><img src="assets/card11.jpg"><img src="assets/card12.jpg">
+    <div class="wall" style="margin-top:1mm">
+      <div class="wrow" style="grid-template-columns:78fr 50fr 52fr;height:39mm"><figure><img src="assets/sc8.jpg" alt=""><span class="idx">01</span><figcaption class="cap">公园下棋 · 关系图谱与社交分寸</figcaption></figure><figure><img src="assets/sc2.jpg" alt=""><span class="idx">02</span></figure><figure><img src="assets/sc3.jpg" alt=""><span class="idx">03</span></figure></div>
+      <div class="wrow" style="grid-template-columns:52fr 74fr 54fr;height:34mm"><figure><img src="assets/sc1.jpg" alt=""><span class="idx">04</span><figcaption class="cap">阳台园艺 · 陪伴但不评论</figcaption></figure><figure><img src="assets/sc4.jpg" alt=""><span class="idx">05</span></figure><figure><img src="assets/sc5.jpg" alt=""><span class="idx">06</span></figure></div>
+      <div class="wrow" style="grid-template-columns:40fr 62fr 78fr;height:34mm"><figure><img src="assets/sc6.jpg" alt=""><span class="idx">07</span><figcaption class="cap">旧相册 · 叙事补全与回忆确认</figcaption></figure><figure><img src="assets/sc7.jpg" alt=""><span class="idx">08</span></figure><figure><img src="assets/sc9.jpg" alt=""><span class="idx">09</span></figure></div>
     </div>
-    <p class="sm" style="margin-top:3.6mm">十二张场景卡不是功能列表，而是一组设计命题：归家、一杯水、深夜、收手、沉默、讲故事、传承、来电、跌倒、陈兰、138 → 5、第三条路。每个命题都对应一次「该不该介入」的判断。</p>
 
-    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8mm;margin-top:10mm">
-      <div class="photos">
-        <figure><img src="assets/scene1.jpg"><figcaption>园艺独处 · 陪伴但不评论</figcaption></figure>
-        <figure><img src="assets/scene6.jpg"><figcaption>旧相册 · 叙事补全与回忆确认</figcaption></figure>
-        <figure style="grid-column:span 1"><img src="assets/scene8.jpg"><figcaption>公园下棋 · 关系图谱与社交分寸</figcaption></figure>
+    <div style="display:grid;grid-template-columns:1fr 94mm;gap:9mm">
+      <div>
+        <div class="chip">■ 十二个命题 <em>/ 每一张场景卡都是一次「该不该介入」</em></div>
+        <div class="props" style="margin-top:2.6mm">
+          <span><i>01</i>归家</span>
+          <span><i>02</i>一杯水</span>
+          <span><i>03</i>深夜</span>
+          <span><i>04</i>收手</span>
+          <span><i>05</i>沉默</span>
+          <span><i>06</i>讲故事</span>
+          <span><i>07</i>传承</span>
+          <span><i>08</i>来电</span>
+          <span><i>09</i>跌倒</span>
+          <span><i>10</i>陈兰</span>
+          <span><i>11</i>138 → 5</span>
+          <span><i>12</i>第三条路</span>
+        </div>
+        <p class="sm" style="font-size:2.05mm;margin-top:2.8mm">从「归家」到「第三条路」，同一套分寸感引擎在十二个日常里给出十二种不同的克制：该说的说，不该说的，连犹豫都不外露。</p>
       </div>
       <div>
-        <div class="k" style="margin-bottom:2.6mm">千人千面 / 8 维交互人格向量</div>
-        <div class="vec">
-          <div><span>主动性</span><div class="bar"><i style="width:38%"></i></div></div>
-          <div><span>节奏</span><div class="bar"><i style="width:62%"></i></div></div>
-          <div><span>话语密度</span><div class="bar"><i style="width:44%"></i></div></div>
-          <div><span>结构性</span><div class="bar"><i style="width:70%"></i></div></div>
-          <div><span>温暖度</span><div class="bar"><i style="width:78%;opacity:.6"></i></div></div>
-          <div><span>共情深度</span><div class="bar"><i style="width:84%;opacity:.45"></i></div></div>
-          <div><span>正式度</span><div class="bar"><i style="width:30%"></i></div></div>
-          <div><span>俏皮度</span><div class="bar"><i style="width:24%"></i></div></div>
+        <div class="chip">■ 千人千面 <em>/ 八维交互人格</em></div>
+        <div class="pw" style="margin-top:2.8mm">
+            <div class="r"><span>主动</span><div class="bar"><i style="width:46%"></i></div><em>46</em></div>
+            <div class="r"><span>节奏</span><div class="bar"><i style="width:62%"></i></div><em>62</em></div>
+            <div class="r"><span>密度</span><div class="bar"><i style="width:38%"></i></div><em>38</em></div>
+            <div class="r"><span>结构</span><div class="bar"><i style="width:71%"></i></div><em>71</em></div>
+            <div class="r"><span>温暖</span><div class="bar"><i style="width:78%"></i></div><em>78</em></div>
+            <div class="r"><span>共情</span><div class="bar"><i style="width:84%"></i></div><em>84</em></div>
+            <div class="r"><span>正式</span><div class="bar"><i style="width:34%"></i></div><em>34</em></div>
+            <div class="r"><span>俏皮</span><div class="bar"><i style="width:26%"></i></div><em>26</em></div>
         </div>
-        <p class="sm" style="margin-top:2.4mm">内向用户的 Evans 更安静，焦虑用户节奏更舒缓，孤独用户共情更深。换硬件时用户迁移的是数据，和一个被自己养成的 AI 人格。</p>
+        <p class="sm" style="font-size:1.95mm;margin-top:2.4mm">内向的用户得到更安静的 Evans，焦虑的用户得到更慢的节奏——换硬件时迁移的是一份被自己养成的人格。</p>
       </div>
     </div>
 
-    <div class="hr" style="margin-top:10mm"></div>
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4mm">
-      <div class="k">交互式概念验证装置 / 四个模块 · 五分钟动线</div>
-      <div class="sm">场景选择端（电脑）· 思维可视化屏（屏 1）· 对话调度屏（屏 2）· 实体 Evans（原型机）</div>
-    </div>
-    <div class="steps">
-      <div><b>STEP 01</b><span>愿景片建立情绪铺垫</span></div>
-      <div><b>STEP 02</b><span>选场景、点一条典型 query</span></div>
-      <div><b>STEP 03</b><span>看屏 1：它怎么想</span></div>
-      <div><b>STEP 04</b><span>看屏 2：它怎么做，或不做什么</span></div>
-      <div><b>STEP 05</b><span>对实体 Evans 说一句话</span></div>
+    <div class="facts" style="grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:0">
+      <div><b class="num">15</b><span>场景脚本 · S01—S15</span></div>
+      <div><b class="num">9</b><span>帧生活切片</span></div>
+      <div><b class="num">5<i style="font-style:normal;font-size:2.6mm;color:#6B6763;letter-spacing:.1em"> MIN</i></b><span>看完一套完整判断</span></div>
+      <div><b class="num">4</b><span>块屏组成的展演装置</span></div>
     </div>
   </div>
-  <div class="foot"><span>EVANS · 场景与展演</span><span>06</span></div>
+  <div class="foot"><span>EVANS · 使用场景</span><span>06</span></div>
 </section>
 
 <!-- ============ 07 IMPLEMENTATION ============ -->
 <section class="page">
+  <div class="wm">BUILD × 实现 × REFLECT × 反思 × BUILD × 实现 × REFLECT × 反思 × BUILD × 实现 × REFLECT × 反思 × BUILD × 实现 × REFLECT × 反思 × BUILD × 实现 × REFLECT × 反思 × BUILD × 实现 × REFLECT × 反思 × BUILD × 实现 × REFLECT × 反思 ×</div>
   <div class="pad flow">
     <div class="head">
       <div class="bar"></div>
@@ -502,45 +838,43 @@
 
     <div class="facts">
       <div><b class="num">7</b><span>层认知架构</span></div>
-      <div><b class="num">15</b><span>个体验场景</span></div>
+      <div><b class="num">12</b><span>个场景卡</span></div>
       <div><b class="num">8</b><span>位深度访谈</span></div>
       <div><b class="num">5</b><span>章论文 / 12 篇文献</span></div>
       <div><b class="num">&lt;25<span style="font-size:3mm">g</span></b><span>可佩戴主体</span></div>
     </div>
 
-    <div style="margin-top:8mm">
-      <div class="k" style="margin-bottom:2.8mm">技术实现</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5mm">
-        <div class="tech"><h5>双屏交互前端</h5><p>React 19 + three.js / React Three Fiber，为 15 个场景搭建可切换的三维居家、办公、公园与通勤空间，思维链节点与对话面板叠加在同一套黑红视觉系统中。</p></div>
-        <div class="tech"><h5>后端服务</h5><p>Python 服务层：记忆管理、调度器、设备抽象与模拟设备，接入多模态大模型，实时抽帧完成「分析—推理—决策」并回传执行结果。</p></div>
-        <div class="tech"><h5>展演装置</h5><p>场景选择端 + 思维链屏 + 对话调度屏 + 实体原型机 + 愿景片小屏，四块屏与一台原型机组成一条五分钟动线。</p></div>
-      </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4mm">
+      <div class="tech"><h5>双屏交互前端</h5><p>React 19 + three.js / React Three Fiber，为场景搭建可切换的三维居家、办公、公园与通勤空间，思维链节点与对话面板叠加在同一套黑红视觉系统中。</p></div>
+      <div class="tech"><h5>后端服务</h5><p>Python 服务层：记忆管理、调度器、设备抽象与模拟设备，接入多模态大模型，实时抽帧完成「分析—推理—决策」并回传执行结果。</p></div>
+      <div class="tech"><h5>展演装置</h5><p>场景选择端 + 思维链屏 + 对话调度屏 + 实体原型机 + 愿景片小屏，四块屏与一台原型机组成五分钟动线。</p></div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1.08fr 1fr;gap:10mm;margin-top:11mm">
+    <figure class="wide-shot" style="margin-top:5mm">
+      <img src="assets/exp_arch.jpg" alt="">
+      <figcaption>系统全景图 · 从设备入口到协同外延的一整条链路</figcaption>
+    </figure>
+
+    <div style="display:grid;grid-template-columns:1.08fr 1fr;gap:10mm;margin-top:5mm">
       <div>
-        <div class="k" style="margin-bottom:2.8mm">贡献</div>
+        <div class="chip">■ 贡献</div>
         <ul class="list">
           <li>提出陪伴型 AI 的三维设计分析框架（认知 / 叙事 / 关系），整合延展心智、叙事认同与智能代理三组资源。</li>
-          <li>完成 Evans 系统建构：三层记忆、共生人格演化、分寸感引擎、多设备调度，并把「得体卸载」落地为可被讨论的概念。</li>
+          <li>完成 Evans 系统建构：三层记忆、共生人格演化、分寸感引擎、多设备调度，把「得体卸载」落地为可被讨论的概念。</li>
           <li>以交互式概念验证装置完成从框架到体验的验证，让「沉默」成为可被观察、可被追问的设计输出。</li>
         </ul>
       </div>
-
       <div>
-        <div class="k" style="margin-bottom:2.8mm">局限与后续</div>
+        <div class="chip">■ 局限与后续</div>
         <ul class="list">
           <li>长期陪伴的价值难以在短期体验中验证——记忆退化等命题需要纵向研究。</li>
           <li>访谈 8 位，结论用于发现机会，不作统计推断。</li>
-          <li>后续：纵向用户研究、共生人格的可观测与可控、决策透明度与人机信任，并把机制从老年场景拓展到更多人生阶段。</li>
+          <li>后续：纵向用户研究、共生人格的可观测与可控、决策透明度与人机信任。</li>
         </ul>
       </div>
     </div>
 
-    <div class="tail">
-      <div class="hr" style="margin-top:10mm"></div>
-      <p class="closing" style="margin-top:5mm">从一位 68 岁的独居老人开始，从一位 29 岁的产品经理开始，从一块芯片、一段代码、一次对话开始——<em>当 AI 已经如此强大，它与人之间的关系，究竟应该是什么？</em></p>
-    </div>
+    <p class="closing" style="margin-top:5mm">从一位 68 岁的独居老人开始，从一位 29 岁的产品经理开始，从一块芯片、一段代码、一次对话开始——<em>当 AI 已经如此强大，它与人之间的关系，究竟应该是什么？</em></p>
   </div>
   <div class="foot"><span>EVANS · 工程实现与反思</span><span>07</span></div>
 </section>

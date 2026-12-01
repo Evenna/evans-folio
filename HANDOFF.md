@@ -1,6 +1,6 @@
 # EVANS 作品集排版 — 交接文档
 
-最后更新：2026-12-01 18:15　｜　维护：Hermes（profile: yiwen）
+最后更新：2026-12-01 21:40　｜　维护：Hermes（profile: yiwen）
 
 > 新对话第一句念这句就能接着干：
 > **「读 /root/evans-folio/HANDOFF.md，接着做 Evans 作品集排版」**
@@ -28,9 +28,9 @@
 | 01 | 封面 | EVANS logo、简介、职责 01–04、标签、张一文+导师信息、右侧机身大图 |
 | 02 | 项目概述 Overview | 问题、三维分析框架、设计目标 |
 | 03 | 系统架构 Architecture | 七层认知架构、三层记忆、分寸感引擎、得体卸载 |
-| 04 | 界面与思维可视化 Interface | 双屏界面、思维链可视化（3 张 4K 界面图） |
+| 04 | 界面与思维可视化 Interface | 双屏界面、WebGL 三维链路截帧、思维链、深夜场景 |
 | 05 | 硬件设计 Hardware | 外观、实物原型、结构图 |
-| 06 | 场景矩阵与展演装置 Scenarios | 12 张场景卡、3 张场景照片、8 维人格向量条、五步装置动线 |
+| 06 | 九帧生活 · 十二个命题 Scenarios | 9 帧生活照片墙（sc1–9）、十二命题清单、八维人格条、四个数字 |
 | 07 | 工程实现 Implementation | 技术栈、12 个体验场景、反思与后续 |
 
 ---
@@ -40,24 +40,25 @@
 用 `measure.py` 实测（每页「最底部内容」到「版面下边距 199mm」的余量，越小越满）：
 
 ```
-p1 bottom=210mm gapPad=-11mm  cover-right     封面（图铺满，正常）
-p2 bottom=199mm gapPad=-0.0mm  tail           满
-p3 bottom=199mm gapPad=-0.0mm  DIV            满
-p4 bottom=199mm gapPad=-0.0mm  DIV            满
-p5 bottom=195.9mm gapPad=3.1mm DIV            基本满
-p6 bottom=199mm gapPad=-0.0mm  steps          满（已加 .flow）
-p7 bottom=199mm gapPad=-0.0mm  tail           满
+p1 bottom=210mm gapPad=-11mm  cover-right    封面（图铺满，正常）
+p2 bottom=199mm gapPad=-0.0mm  tail          满
+p3 bottom=199mm gapPad=-0.0mm  DIV           满
+p4 bottom=199mm gapPad=-0.0mm  DIV           满
+p5 bottom=199mm gapPad=-0.0mm  DIV           满
+p6 bottom=199mm gapPad=-0.0mm  facts         满
+p7 bottom=199mm gapPad=-0.0mm  closing       满
 BROKEN: []   ERRORS: []
 ```
 
-**本轮（上一次对话）改完的四件事：**
-1. 第 2、6、7 页下半屏大片空白 → 版面容器加 `.flow` 类（纵向弹性铺满），三页现在到底。
-2. 第 6 页 12 张场景卡文字太小 → 放大字重/字号，现在 2 倍图下可读。
-3. 封面简介压到右侧机身图 → 左栏宽度收到 52%，图片从 52% 起，不再重叠。
-4. 场景数量前后不一致（15 / 16）→ 全站统一为 **15 个体验场景 / 12 张场景卡**（12 卡是精选，15 是全集，两处措辞已分开写清）。
-
-**PDF 已导出**：`EVANS-folio-2026.pdf`（4.4 MB，7 页，A4 横版，由 HTML 打印生成）。
-根目录那个旧的 `EVANS-folio.pdf`（36 MB，11-28 的版本）是**历史稿，已作废**。
+**本轮改完的事（排版重做的第二版）：**
+1. 第 6 页整页重做，从「拼贴 + 8 张小卡」改成**九帧生活照片墙 + 十二命题清单 + 八维人格条 + 四个数字**。
+   照片墙用 `evans-home/deck/assets/sc1–9.png`（真·生活场景实拍图，9 帧错落排列，宽高比例交错），
+   已转成 `assets/sc1–9.jpg` 进仓库。
+2. 第 4 页补上 **WebGL 三维链路**：从 `src/cot` 的 three.js 页面用 Playwright 等动画跑到 ~42 s 再截帧
+   （`grab3d_full.py` → `frames3d_full/`），抠底、提亮、加粗线宽后输出 `assets/exp_chain3d.jpg`，
+   放在第 4 页图片带第一位（原来那格是静态思维链图）。
+3. 全部 7 页重新配平，`flow` 弹性铺满 + 间隙 3–5mm 均匀，每页贴到 199mm。
+4. PDF 重导：15 MB（`exp_chain3d` 用 JPEG 而不是 PNG，省了 2.5 MB）。
 
 ---
 
@@ -93,10 +94,10 @@ PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright python3 makepdf.py
 
 ## 四、还剩什么
 
-- [ ] **拿给用户看过没有**：本轮四项修完后还没发过链接，用户还没确认这版可以定稿。
+- [x] 已发布到 GitHub Pages，用户看过第 1 版；本版（照片墙 + 3D 链路）待她确认。
 - [x] 第 6 页底部差 6.6mm → 版面容器加 `.flow`（纵向弹性铺满），现在到底。
 - [x] 横向溢出 / 文字裁切体检：新增 `check_overflow.py`（量每页元素是否越出版心左右边、是否被 overflow 裁掉文字、是否超页面底边）。当前唯一提示是封面 `cover-right` 裁 5px，属故意出血，忽略。
-- [ ] 第 6 页 12 张场景卡缩略图偏黑，若嫌看不清可换更亮的截图。
+- [x] 12 张场景卡是**黑底文字卡**（内容不到画面 3%），缩小就是黑块 → 已从第 6 页撤掉，只留名字清单；要用卡就单张放大到 ≥100mm 宽。
 - [ ] 封面简介、第 2 页文案是否要再改（用户没提，别自己动）。
 - [ ] 是否要并进作品集主仓（`Evenna/me`）或其他投递用途（PDF 投递 / 打印）。
 
