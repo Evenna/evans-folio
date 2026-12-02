@@ -283,9 +283,11 @@
 /* ============ 图纸页 · 手机端 ============ */
   .paper{background:#F4F2ED;color:#16140F}
   .paper .p-grid{position:absolute;inset:0;z-index:0;
-    background-image:linear-gradient(to right,rgba(20,18,14,.05) 1px,transparent 1px),
-                     linear-gradient(to bottom,rgba(20,18,14,.05) 1px,transparent 1px);
-    background-size:5mm 5mm}
+    background-image:linear-gradient(to right,rgba(20,18,14,.075) 1px,transparent 1px),
+                     linear-gradient(to bottom,rgba(20,18,14,.075) 1px,transparent 1px),
+                     linear-gradient(to right,rgba(20,18,14,.10) 1px,transparent 1px),
+                     linear-gradient(to bottom,rgba(20,18,14,.10) 1px,transparent 1px);
+    background-size:5mm 5mm,5mm 5mm,25mm 25mm,25mm 25mm}
   .paper .p-edge{position:absolute;inset:8mm;border:1px solid rgba(20,18,14,.10);z-index:0}
   .paper .p-edge:before,.paper .p-edge:after{content:"";position:absolute;width:4mm;height:4mm;border:.5mm solid rgba(20,18,14,.30)}
   .paper .p-edge:before{left:-2mm;top:-2mm;border-right:0;border-bottom:0}
@@ -331,6 +333,53 @@
     border-top:1px solid rgba(20,18,14,.18)}
   .pstat div b{display:block;font-size:6mm;font-weight:300;line-height:1}
   .pstat div span{display:block;font-size:1.65mm;letter-spacing:.14em;color:#6B665E;margin-top:1.8mm}
+/* ===== p5 v3 · 图纸页 ===== */
+.paper .head h2{font-size:8.4mm;font-weight:500;letter-spacing:.01em;line-height:1}
+.paper .head .en{font-size:1.85mm;letter-spacing:.28em;margin-top:2mm}
+.p5st{position:absolute;left:0;top:0;width:265mm;height:186mm;z-index:1}
+.p5st svg.guides{position:absolute;left:0;top:0;width:265mm;height:186mm;overflow:visible}
+.p5ph{position:absolute;margin:0;background:#0A0908;z-index:3;box-shadow:0 0 0 .16mm rgba(20,18,14,.45)}
+.p5ph img{width:100%;display:block}
+.p5cap{position:absolute;width:30mm;z-index:4}
+.p5cap .n{font-size:1.4mm;letter-spacing:.24em;color:#B4352C}
+.p5cap h4{font-size:2.55mm;font-weight:600;letter-spacing:.02em;margin:.9mm 0 1mm;line-height:1.3}
+.p5cap p{font-size:1.72mm;line-height:1.68;color:#4A453D;font-weight:300}
+.p5intro{position:absolute;left:0;top:19mm;width:57mm;z-index:4}
+.p5intro h3{font-size:5.2mm;font-weight:600;letter-spacing:.03em;margin:1.4mm 0 2.2mm;line-height:1.25}
+.p5intro p{font-size:2.02mm;line-height:1.78;color:#3A362F;font-weight:300}
+.p5intro p em{font-style:normal;font-weight:600;color:#16140F;border-bottom:.28mm solid #B4352C}
+.p5intro .pnote{margin-top:2.6mm;padding-left:2.4mm;border-left:.45mm solid rgba(20,18,14,.18);font-size:1.82mm;color:#6B665E;line-height:1.7}
+.p5mod{position:absolute;left:200mm;top:19mm;width:65mm;z-index:4}
+.p5mod .row{display:flex;align-items:baseline;gap:2mm;padding:1.6mm 0 .9mm;border-top:.18mm solid rgba(20,18,14,.22)}
+.p5mod .row i{font-style:normal;font-size:1.35mm;letter-spacing:.14em;color:#B4352C;width:4mm;flex:none}
+.p5mod .row b{font-size:2.35mm;font-weight:500;letter-spacing:.06em;flex:1;color:#16140F}
+.p5mod .row s{text-decoration:none;font-size:1.55mm;letter-spacing:.08em;color:#6B665E}
+.p5tabs{display:flex;gap:0;margin-top:1.4mm;border-top:.18mm solid rgba(20,18,14,.22);border-bottom:.18mm solid rgba(20,18,14,.22)}
+.p5tabs span{flex:1;font-size:1.6mm;letter-spacing:.1em;color:#3A362F;text-align:center;padding:1.5mm 0;border-left:.18mm solid rgba(20,18,14,.14)}
+.p5tabs span:first-child{border-left:0;color:#B4352C}
+.p5quote{position:absolute;left:200mm;top:71mm;width:65mm;z-index:4;font-size:2.02mm;line-height:1.8;color:#3A362F;font-weight:300}
+.p5quote2{display:block;margin-top:2.6mm;padding-top:2.4mm;border-top:.18mm solid rgba(20,18,14,.2);font-size:1.8mm;color:#6B665E}
+.p5quote em{font-style:normal;font-weight:600;color:#16140F}
+.p5ruler{position:absolute;left:0;top:150mm;width:190mm;height:19.6mm;overflow:visible;z-index:4}
+.p5line{position:absolute;left:0;top:166.5mm;width:186mm;z-index:4;font-size:2mm;line-height:1.8;color:#3A362F;font-weight:300}
+.p5axo{position:absolute;left:200mm;top:100mm;width:34mm;height:32mm;overflow:visible;z-index:4}
+.p5band{display:none}
+.p5band .bk{position:absolute;left:0;top:0;font-size:1.45mm;letter-spacing:.26em;color:#8E887E;text-transform:uppercase}
+.p5band figure{position:absolute;margin:0;background:#0A0908;box-shadow:0 0 0 .14mm rgba(20,18,14,.4)}
+.p5band figure img{width:100%;display:block}
+.p5band figure figcaption{position:absolute;left:0;top:-2.6mm;font-size:1.4mm;letter-spacing:.16em;color:#6B665E;white-space:nowrap}
+.p5statk{position:absolute;left:200mm;top:146mm;z-index:4}
+.p5stat{position:absolute;left:200mm;top:153mm;display:flex;gap:7mm;z-index:4}
+.p5stat div b{display:block;font-size:5.4mm;font-weight:300;line-height:1}
+.p5stat div span{display:block;font-size:1.55mm;letter-spacing:.16em;color:#6B665E;margin-top:1.4mm}
+.tb5{position:absolute;left:200mm;top:167mm;width:60mm;height:22mm;border:.22mm solid #16140F;font-size:1.5mm;z-index:5}
+.tb5 .r{display:flex;height:5.4mm;border-top:.18mm solid rgba(20,18,14,.3)}
+.tb5 .r:first-child{border-top:0}
+.tb5 .c{padding:1.1mm 1.6mm;border-left:.18mm solid rgba(20,18,14,.3);display:flex;align-items:center;gap:1.2mm}
+.tb5 .c:first-child{border-left:0}
+.tb5 .k{font-size:1.2mm;letter-spacing:.2em;color:#8E887E}
+.tb5 .v{font-size:1.6mm;letter-spacing:.06em;color:#16140F}
+.tb5 .big{font-size:3.1mm;font-weight:600;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -776,82 +825,132 @@
   <div class="pad">
     <div class="head">
       <div class="bar"></div>
-      <div><h2>手机端 · 第二块屏</h2><div class="en">Mobile · Where The Judgment Is Read Back</div></div>
+      <div><h2>手机端</h2><div class="en">SECOND SCREEN · 第二块屏 / WHERE THE JUDGMENT IS READ BACK</div></div>
       <div class="no">05 / 08</div>
     </div>
 
-    <div class="pstage">
-      <svg class="paxis" viewBox="0 0 265.0 186.0" preserveAspectRatio="none">
-        <line x1="0" y1="179.0" x2="189.0" y2="122.9" stroke="#16140F" stroke-width=".32"/>
-        <line x1="0.0" y1="179.0" x2="0.0" y2="183.4" stroke="#16140F" stroke-width="0.24"/> <line x1="11.8" y1="175.5" x2="11.8" y2="177.9" stroke="#16140F" stroke-width="0.12"/> <line x1="23.6" y1="172.0" x2="23.6" y2="176.4" stroke="#16140F" stroke-width="0.24"/> <line x1="35.4" y1="168.5" x2="35.4" y2="170.9" stroke="#16140F" stroke-width="0.12"/> <line x1="47.2" y1="165.0" x2="47.2" y2="169.4" stroke="#16140F" stroke-width="0.24"/> <line x1="59.1" y1="161.5" x2="59.1" y2="163.9" stroke="#16140F" stroke-width="0.12"/> <line x1="70.9" y1="157.9" x2="70.9" y2="162.3" stroke="#16140F" stroke-width="0.24"/> <line x1="82.7" y1="154.4" x2="82.7" y2="156.8" stroke="#16140F" stroke-width="0.12"/> <line x1="94.5" y1="150.9" x2="94.5" y2="155.3" stroke="#16140F" stroke-width="0.24"/> <line x1="106.3" y1="147.4" x2="106.3" y2="149.8" stroke="#16140F" stroke-width="0.12"/> <line x1="118.1" y1="143.9" x2="118.1" y2="148.3" stroke="#16140F" stroke-width="0.24"/> <line x1="129.9" y1="140.4" x2="129.9" y2="142.8" stroke="#16140F" stroke-width="0.12"/> <line x1="141.8" y1="136.9" x2="141.8" y2="141.3" stroke="#16140F" stroke-width="0.24"/> <line x1="153.6" y1="133.4" x2="153.6" y2="135.8" stroke="#16140F" stroke-width="0.12"/> <line x1="165.4" y1="129.9" x2="165.4" y2="134.3" stroke="#16140F" stroke-width="0.24"/> <line x1="177.2" y1="126.4" x2="177.2" y2="128.8" stroke="#16140F" stroke-width="0.12"/> <line x1="189.0" y1="122.9" x2="189.0" y2="127.3" stroke="#16140F" stroke-width="0.24"/>
-        <text x="23.6" y="180.4" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">08</text> <text x="47.2" y="173.4" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">10</text> <text x="70.9" y="166.3" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">12</text> <text x="94.5" y="159.3" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">14</text> <text x="118.1" y="152.3" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">16</text> <text x="141.8" y="145.3" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">18</text> <text x="165.4" y="138.3" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">20</text> <text x="189.0" y="131.3" font-size="1.45" fill="#8E887E" text-anchor="middle" letter-spacing=".18">22</text>
-        <line x1="26.6" y1="167.1" x2="26.6" y2="171.1" stroke="#16140F" stroke-width=".18" stroke-dasharray="1.1 .9"/> <line x1="91.5" y1="147.8" x2="91.5" y2="151.8" stroke="#16140F" stroke-width=".18" stroke-dasharray="1.1 .9"/> <line x1="167.4" y1="125.3" x2="167.4" y2="129.3" stroke="#16140F" stroke-width=".18" stroke-dasharray="1.1 .9"/>
-        <rect x="25.5" y="170.0" width="2.2" height="2.2" fill="#B4352C"/> <rect x="90.4" y="150.7" width="2.2" height="2.2" fill="#B4352C"/> <rect x="166.3" y="128.2" width="2.2" height="2.2" fill="#B4352C"/>
-        <text x="28.0" y="175.7" transform="rotate(-16.6 28.0 175.7)" font-size="1.9" fill="#16140F" letter-spacing=".1">08:15</text> <text x="92.9" y="156.4" transform="rotate(-16.6 92.9 156.4)" font-size="1.9" fill="#16140F" letter-spacing=".1">13:45</text> <text x="168.8" y="133.9" transform="rotate(-16.6 168.8 133.9)" font-size="1.9" fill="#16140F" letter-spacing=".1">20:10</text>
-        <text x="1.9" y="152" transform="rotate(-90 1.9 152)" font-size="1.45" fill="#8E887E" letter-spacing=".3">DIMENSIONAL COORDINATE / 一天的时刻</text>
+    <div class="p5st">
+      <svg class="guides" viewBox="0 0 265 186">
+        <!-- 主斜轴：三段时刻串成一天 -->
+        <line x1="0" y1="135.7" x2="203" y2="107.2" stroke="#16140F" stroke-width=".3"/>
+        <g stroke="#16140F" stroke-width=".22">
+          <line x1="2" y1="135.6" x2="2" y2="140.0"/>
+          <line x1="74" y1="125.5" x2="74" y2="129.9"/>
+          <line x1="148" y1="115.1" x2="148" y2="119.5"/>
+        </g>
+        <g fill="#B4352C">
+          <rect x="1.1" y="134.7" width="1.8" height="1.8"/>
+          <rect x="73.1" y="124.6" width="1.8" height="1.8"/>
+          <rect x="147.1" y="114.2" width="1.8" height="1.8"/>
+        </g>
+        <g font-family="Noto Sans SC,Inter,sans-serif" font-size="1.6" fill="#3A362F" letter-spacing=".28">
+          <text x="6.4" y="142.6" transform="rotate(-8 6.4 142.6)">01 早安</text>
+          <text x="78.4" y="132.5" transform="rotate(-8 78.4 132.5)">02 白天</text>
+          <text x="152.4" y="122.1" transform="rotate(-8 152.4 122.1)">03 夜里</text>
+        </g>
+        <line x1="200" y1="107.3" x2="206" y2="105.9" stroke="#16140F" stroke-width=".3"/>
+        <text x="206.5" y="107.4" font-family="Inter,Helvetica,sans-serif" font-size="1.4" fill="#8E887E" letter-spacing=".3">A DAY</text>
+
+        <!-- 引线：截图 → 说明（肘形） -->
+        <g stroke="#16140F" stroke-width=".18" fill="none">
+          <path d="M40 97 L37.4 97 L37.4 110"/>
+          <path d="M116 69 L113.4 69 L113.4 90"/>
+          <path d="M170 124 L170 115.6"/>
+        </g>
+        <g fill="#16140F">
+          <circle cx="37" cy="110" r=".5"/><circle cx="113" cy="90" r=".5"/><circle cx="170" cy="116" r=".5"/>
+        </g>
+
+        <!-- 局部放大 A -->
       </svg>
 
-      <figure class="plate" style="left:5.6mm;top:76.2mm;width:42.0mm"><img src="assets/m_home.jpg" alt=""></figure>
-      <figure class="plate" style="left:68.5mm;top:48.2mm;width:46.0mm"><img src="assets/m_modules.jpg" alt=""></figure>
-      <figure class="plate" style="left:143.4mm;top:21.4mm;width:48.0mm"><img src="assets/m_timeline.jpg" alt=""></figure>
+      <figure class="p5ph" style="left:2mm;top:62mm;width:34mm"><img src="assets/m_home.jpg" alt=""></figure>
+      <figure class="p5ph" style="left:74mm;top:43.3mm;width:38mm"><img src="assets/m_modules.jpg" alt=""></figure>
+      <figure class="p5ph" style="left:148mm;top:22mm;width:43mm"><img src="assets/m_timeline.jpg" alt=""></figure>
 
-      <div class="vlab" style="left:53.8mm;top:114.4mm">早安 · 一眼看懂今天</div>
-      <div class="vlab" style="left:120.8mm;top:90.1mm">白天 · 六件事摊开</div>
-      <div class="vlab" style="left:134.0mm;top:52.6mm">夜里 · 回看这一天</div>
-
-      <div class="plead" style="left:0mm;top:23mm;width:64mm">
-        <div class="vk">Second Screen / 第二块屏</div>
+      <div class="p5intro">
+        <div class="vk">SECOND SCREEN / 第二块屏</div>
         <h3>屏幕不只一块</h3>
         <p>佩戴端负责<em>在场</em>——听、看、记；手机端负责<em>回看与授权</em>：把「它为什么这么判断」摊开给本人和家属，把二十台设备收在一只手上。</p>
-        <p class="pnote">同一段记忆，两种距离。耳朵里的一句话，在手机上是可以翻查的证据。</p>
+        <p>五个标签页，一条时间线。每一条判断都能追到源头：几点、看到什么、谁点的头。</p>
       </div>
 
-      <div class="pmode" style="left:194mm;top:20mm;width:68mm">
-        <div class="vk">Six Modules / 六个模块</div>
-        <div class="mlist">
-          <span><i>01</i>关系图谱<b>11 人 · 3 层</b></span>
-          <span><i>02</i>日程管理<b>本周 3 项</b></span>
-          <span><i>03</i>人生自传<b>5 章 · 62%</b></span>
-          <span><i>04</i>智能守护<b>风险 1/5</b></span>
-          <span><i>05</i>会议纪要<b>通话转写</b></span>
-          <span><i>06</i>财务管家<b>2,840 元</b></span>
-        </div>
-        <div class="piso">
-          <svg viewBox="0 0 60 62">
-            <g fill="none" stroke="#16140F" stroke-width=".26">
-              <path d="M14 8 L44 2 L44 46 L14 52 Z"/>
-              <path d="M19 9 L39 4.7 L39 44.7 L19 49 Z" stroke-dasharray="1 .9" stroke-width=".2"/>
-              <path d="M14 8 L8 4 M44 2 L38 -2 M44 46 L38 42 M14 52 L8 48" stroke-width=".16"/>
-              <path d="M8 4 L38 -2 L38 42 L8 48 Z" stroke-dasharray="1.2 .9" stroke-width=".16"/>
-            </g>
-            <g fill="none" stroke="#B4352C" stroke-width=".18">
-              <line x1="8" y1="6" x2="8" y2="52"/>
-              <line x1="6" y1="6" x2="10" y2="6"/><line x1="6" y1="52" x2="10" y2="52"/>
-              <text x="6" y="32" font-size="2.1" fill="#B4352C" transform="rotate(-90 6 32)">144 mm 屏高</text>
-              <line x1="14" y1="55.5" x2="44" y2="49.5"/>
-              <line x1="14" y1="53.5" x2="14" y2="57.5"/><line x1="44" y1="47.5" x2="44" y2="51.5"/>
-              <text x="23" y="59" font-size="2.1" fill="#B4352C" letter-spacing=".06">68 mm 屏宽</text>
-            </g>
-            <text x="47" y="14" font-size="1.8" fill="#8E887E" letter-spacing=".16">AXONOMETRIC</text>
-            <text x="47" y="17.4" font-size="1.8" fill="#8E887E" letter-spacing=".16">屏体尺寸</text>
-          </svg>
-        </div>
-        <div class="pstat">
-          <div><b>5</b><span>标签页</span></div>
-          <div><b>20</b><span>联网设备</span></div>
-          <div><b>8</b><span>今日事件</span></div>
-        </div>
+      <div class="p5cap" style="left:40mm;top:86mm">
+        <div class="n">① / 08:15</div>
+        <h4>进门先看三件事</h4>
+        <p>昨夜睡了几小时、今天有什么安排、它刚才在客厅看到了什么——一屏之内，不用找。</p>
+      </div>
+      <div class="p5cap" style="left:116mm;top:58mm">
+        <div class="n">② / 13:45</div>
+        <h4>六块功能各占一屏</h4>
+        <p>关系图谱、日程、自传、守护、纪要、财务，各自成套，不叠在同一层里。</p>
+      </div>
+      <div class="p5cap" style="left:150mm;top:124mm">
+        <div class="n">③ / 21:40</div>
+        <h4>回看这一天</h4>
+        <p>时间线按小时排，每条带来源与置信度；家属端只看被授权的部分。</p>
       </div>
 
-      <div class="pmini" style="left:194mm;top:147mm">
-        <div class="vk">One Hand / 一手可看</div>
-        <figure class="mc1"><img src="assets/m_c_story.jpg" alt=""></figure>
-        <figure class="mc2"><img src="assets/m_c_guard.jpg" alt=""></figure>
-        <figure class="mph"><img src="assets/m_profile.jpg" alt=""></figure>
+      <div class="p5mod">
+        <div class="vk">SIX MODULES / 六个模块</div>
+        <div class="row"><i>01</i><b>关系图谱</b><s>11 人 · 3 层</s></div>
+        <div class="row"><i>02</i><b>日程管理</b><s>本周 3 项</s></div>
+        <div class="row"><i>03</i><b>人生自传</b><s>5 章 · 62%</s></div>
+        <div class="row"><i>04</i><b>智能守护</b><s>风险 1 / 5</s></div>
+        <div class="row"><i>05</i><b>会议纪要</b><s>通话转写</s></div>
+        <div class="row"><i>06</i><b>财务管家</b><s>2,840 元</s></div>
+        <div class="p5tabs"><span>首页</span><span>功能</span><span>时间线</span><span>设备</span><span>我的</span></div>
+      </div>
+
+      <div class="p5quote">
+        手机是唯一一块同时属于本人和家属的屏幕。它不做判断，只把判断摊开：谁在什么时候、看了什么、被谁点了头。<em>第二块屏的意义，是让第一块屏的结论可以说服人。</em>
+        <span class="p5quote2">数据留在家里：判断在端侧完成，只有被授权的片段上云；家属看到的每一条，本人也看得到。</span>
+      </div>
+
+      <svg class="p5axo" viewBox="0 0 60 50">
+        <g fill="none" stroke="#16140F" stroke-width=".3">
+          <path d="M16 10 L46 4 L46 40 L16 46 Z"/>
+          <path d="M20 11 L42 6.6 L42 38.6 L20 43 Z" stroke-dasharray="1 .9" stroke-width=".2"/>
+          <path d="M16 10 L9 6 M46 4 L39 0 M46 40 L39 36 M16 46 L9 42" stroke-width=".18"/>
+          <path d="M9 6 L39 0 L39 36 L9 42 Z" stroke-dasharray="1.4 .9" stroke-width=".16"/>
+        </g>
+        <g fill="none" stroke="#B4352C" stroke-width=".2">
+          <line x1="9" y1="7" x2="9" y2="43"/>
+          <line x1="7" y1="7" x2="11" y2="7"/><line x1="7" y1="43" x2="11" y2="43"/>
+          <text x="6.2" y="27" font-size="2.1" fill="#B4352C" transform="rotate(-90 6.2 27)">144</text>
+          <line x1="16" y1="48.6" x2="46" y2="42.6"/>
+          <line x1="16" y1="46.6" x2="16" y2="50.6"/><line x1="46" y1="40.6" x2="46" y2="44.6"/>
+          <text x="24" y="48.6" font-size="2.1" fill="#B4352C">68</text>
+        </g>
+        <text x="40" y="45.4" font-size="1.7" fill="#8E887E" letter-spacing=".16">68 × 144 mm</text>
+        <text x="40" y="48.8" font-size="1.7" fill="#8E887E" letter-spacing=".16">屏体尺寸</text>
+      </svg>
+
+      <div class="p5statk vk">SNAPSHOT / 一屏之内</div>
+      <div class="p5stat">
+        <div><b>5</b><span>标签页</span></div>
+        <div><b>20</b><span>联网设备</span></div>
+        <div><b>8</b><span>今日事件</span></div>
+      </div>
+
+            <svg class="p5ruler" viewBox="-2 -8 194 20">
+        <line x1="0" y1="0" x2="190" y2="0" stroke="#16140F" stroke-width=".3"/>
+        <line x1="0.0" y1="0" x2="0.0" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="11.9" y1="0" x2="11.9" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="23.8" y1="0" x2="23.8" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="35.6" y1="0" x2="35.6" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="47.5" y1="0" x2="47.5" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="59.4" y1="0" x2="59.4" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="71.2" y1="0" x2="71.2" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="83.1" y1="0" x2="83.1" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="95.0" y1="0" x2="95.0" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="106.9" y1="0" x2="106.9" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="118.8" y1="0" x2="118.8" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="130.6" y1="0" x2="130.6" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="142.5" y1="0" x2="142.5" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="154.4" y1="0" x2="154.4" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="166.2" y1="0" x2="166.2" y2="4.6" stroke="#16140F" stroke-width="0.24"/><line x1="178.1" y1="0" x2="178.1" y2="2.4" stroke="#16140F" stroke-width="0.14"/><line x1="190.0" y1="0" x2="190.0" y2="4.6" stroke="#16140F" stroke-width="0.24"/>
+        <text x="0.0" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">06</text><text x="23.8" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">08</text><text x="47.5" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">10</text><text x="71.2" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">12</text><text x="95.0" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">14</text><text x="118.8" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">16</text><text x="142.5" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">18</text><text x="166.2" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">20</text><text x="190.0" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle" letter-spacing=".1">22</text>
+        <rect x="25.8" y="-1.0" width="1.8" height="1.8" fill="#B4352C"/><text x="26.7" y="-3.0" font-size="1.7" fill="#B4352C" text-anchor="middle" letter-spacing=".1">08:15</text><rect x="91.1" y="-1.0" width="1.8" height="1.8" fill="#B4352C"/><text x="92.0" y="-3.0" font-size="1.7" fill="#B4352C" text-anchor="middle" letter-spacing=".1">13:45</text><rect x="185.2" y="-1.0" width="1.8" height="1.8" fill="#B4352C"/><text x="186.1" y="-3.0" font-size="1.7" fill="#B4352C" text-anchor="middle" letter-spacing=".1">21:40</text>
+        <text x="0" y="-3.0" font-size="1.45" fill="#8E887E" letter-spacing=".26">ONE DAY / 06:00 — 22:00</text>
+      </svg>
+      <div class="p5line">同一个界面，三个时刻：早上看一眼今天，白天把六件事摊开，晚上回看这一天。</div>
+
+      <div class="tb5">
+        <div class="r"><div class="c" style="width:34mm"><span class="v big">手机端 · 第二块屏</span></div><div class="c" style="width:26mm"><span class="k">图号</span><span class="v">EV-05</span></div></div>
+        <div class="r"><div class="c" style="width:34mm"><span class="k">图名</span><span class="v">MOBILE / 界面</span></div><div class="c" style="width:26mm"><span class="k">比例</span><span class="v">1 : 1</span></div></div>
+        <div class="r"><div class="c" style="width:34mm"><span class="k">绘制</span><span class="v">张一文</span></div><div class="c" style="width:26mm"><span class="k">日期</span><span class="v">2026.12</span></div></div>
+        <div class="r"><div class="c" style="width:34mm"><span class="k">复核</span><span class="v">付志勇</span></div><div class="c" style="width:26mm"><span class="k">页</span><span class="v">05 / 08</span></div></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>EVANS · 手机端 · 手机端界面与功能</span><span>SCALE 1:1 · 05</span></div>
+  <div class="foot"><span>EVANS · 手机端 · 界面与功能</span><span>SCALE 1:1 · 05</span></div>
 </section>
 
 <!-- ============ 06 HARDWARE ============ -->

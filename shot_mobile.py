@@ -38,6 +38,9 @@ async def main():
         await pg.wait_for_timeout(1500)
         await pg.evaluate(DEMO)
         await pg.wait_for_timeout(400)
+        m = await pg.evaluate('''()=>{const sa=document.querySelector('.scroll-area'),tb=document.querySelector('.tabbar');
+            return {sh:sa.scrollHeight, ch:sa.clientHeight, tb:Math.round(tb.getBoundingClientRect().height)};}''')
+        print('HOME', m)
         await pg.screenshot(path=str(OUT/'home.png'))
 
         for tab in ['modules','timeline','devices','profile']:
@@ -68,6 +71,16 @@ async def main():
                     await el.screenshot(path=str(OUT/f'{name}.png'))
                 except Exception as e:
                     print('ERR', name, e)
+        g = await pg.evaluate('''() => {
+          const svg=document.querySelector('#graphSvg');
+          const ts=[...svg.querySelectorAll('text')].map(t=>+t.getAttribute('y'));
+          const cs=[...svg.querySelectorAll('circle')].map(c=>+c.getAttribute('cy')+ +c.getAttribute('r'));
+          const st=document.querySelector('.graph-stage').getBoundingClientRect();
+          const cd=document.querySelector('.graph-card').getBoundingClientRect();
+          return {vb:svg.getAttribute('viewBox'), maxTextY:Math.max(...ts), maxCircleBottom:Math.max(...cs),
+                  stageH:Math.round(st.height), stageBottom:Math.round(st.bottom), cardBottom:Math.round(cd.bottom)};
+        }''')
+        print('GRAPH', g)
         await pg.click('.tab[data-target="home"]'); await pg.wait_for_timeout(600)
         el = await pg.query_selector('.greeting-card')
         if el: await el.screenshot(path=str(OUT/'card_greet.png'))
