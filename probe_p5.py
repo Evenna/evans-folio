@@ -2,7 +2,7 @@ import glob, json
 from playwright.sync_api import sync_playwright
 
 exe = glob.glob("/root/.cache/ms-playwright/chromium-*/chrome-linux*/chrome")[0]
-SEL = [".head", ".p5intro", ".p5cap", ".p5mod", ".p5quote", ".p5stat", ".p5detail", ".p5axo", ".tb5", ".p5ph", ".foot"]
+SEL = [".head", ".p5intro", ".p5idx", ".p5capx", ".p5quote", ".p5stat", ".p5line", ".tb5", ".ph", ".foot"]
 MM = 96 / 25.4
 
 with sync_playwright() as p:
