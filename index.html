@@ -280,6 +280,57 @@
   .dim:before,.dim:after{content:"";position:absolute;top:-1.2mm;width:1px;height:2.4mm;background:rgba(255,58,46,.7)}
   .dim:before{left:0}.dim:after{right:0}
   .dimtx{position:absolute;font-size:1.7mm;letter-spacing:.12em;color:#FF5A50;transform:translateY(-3.4mm)}
+/* ============ 图纸页 · 手机端 ============ */
+  .paper{background:#F4F2ED;color:#16140F}
+  .paper .p-grid{position:absolute;inset:0;z-index:0;
+    background-image:linear-gradient(to right,rgba(20,18,14,.05) 1px,transparent 1px),
+                     linear-gradient(to bottom,rgba(20,18,14,.05) 1px,transparent 1px);
+    background-size:5mm 5mm}
+  .paper .p-edge{position:absolute;inset:8mm;border:1px solid rgba(20,18,14,.10);z-index:0}
+  .paper .p-wm{position:absolute;left:0;right:0;top:120mm;font-size:5.2mm;letter-spacing:.34em;line-height:1.95;
+    color:rgba(20,18,14,.055);text-transform:uppercase;word-break:break-all;overflow:hidden;z-index:0}
+  .paper .head .bar{background:#16140F}
+  .paper .head .en,.paper .head .no{color:#6B665E}
+  .paper .foot{color:#6B665E}
+  .paper .k{color:#6B665E}
+  .mstage{position:relative;height:164mm;margin-top:3mm}
+  .mphone{position:absolute;margin:0;padding:1.1mm 1.1mm 1.6mm;background:#0A0A0A;border-radius:2.6mm;
+    box-shadow:0 1.4mm 2.8mm rgba(20,18,14,.22),0 0 0 .25mm rgba(20,18,14,.6);
+    transform-origin:50% 50%}
+  .mphone img{width:100%;display:block;border-radius:1.6mm}
+  .mphone .pin{position:absolute;width:1.5mm;height:1.5mm;margin-left:-.75mm;border-radius:50%;
+    background:#B4352C;box-shadow:0 0 0 .45mm #F4F2ED}
+  .mnote{position:absolute;top:121mm}
+  .mnote:before{content:"";position:absolute;left:50%;top:-9.2mm;width:1px;height:9.2mm;
+    background-image:linear-gradient(rgba(20,18,14,.5) 55%,transparent 0);background-size:1px 1.15mm}
+  .mnote b{display:block;font-size:1.65mm;letter-spacing:.24em;color:#B4352C;font-weight:500}
+  .mnote h6{font-size:2.7mm;font-weight:600;letter-spacing:.02em;margin:.9mm 0 1.1mm}
+  .mnote p{font-size:1.95mm;line-height:1.6;color:#4A453C;font-weight:300}
+  .mside{position:absolute;top:0;width:79mm;height:164mm;display:flex;flex-direction:column}
+  .mside .mlead{font-size:2.35mm;line-height:1.8;color:#3A362F;font-weight:300;margin-top:2.6mm}
+  .mside .mlead em{font-style:normal;font-weight:600;color:#16140F;border-bottom:.3mm solid #B4352C;padding-bottom:.3mm}
+  .mside .msm{font-size:1.95mm;line-height:1.7;color:#6B665E;font-weight:300;margin-top:2.4mm;
+    padding-left:2.6mm;border-left:.5mm solid rgba(20,18,14,.16)}
+  .mrule{margin-top:3.2mm;border-top:1px solid rgba(20,18,14,.18);padding-top:2.2mm}
+  .mrule h6{font-size:2.15mm;font-weight:600;letter-spacing:.14em;margin-bottom:1.6mm}
+  .mrule h6 em{font-style:normal;font-weight:400;color:#6B665E;letter-spacing:.16em;font-size:1.75mm;margin-left:1mm}
+  .mlist{display:grid;grid-template-columns:1fr;gap:0}
+  .mlist span{display:grid;grid-template-columns:4.6mm 1fr auto;align-items:baseline;gap:1mm;
+    font-size:2.15mm;color:#24211B;padding:1.28mm 0;border-bottom:1px solid rgba(20,18,14,.09)}
+  .mlist i{font-style:normal;font-size:1.6mm;letter-spacing:.08em;color:#B4352C}
+  .mlist b{font-weight:400;font-size:1.75mm;color:#6B665E;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .mshot{margin:4.2mm 0 0;position:relative;overflow:hidden;border:1px solid rgba(20,18,14,.16);
+    background:#0A0A0A}
+  .mshot img{width:100%;display:block}
+  .mshot figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.2mm 1.6mm;font-size:1.55mm;
+    line-height:1.45;letter-spacing:.03em;color:#E4E0DA;background:linear-gradient(0deg,rgba(0,0,0,.92) 30%,rgba(0,0,0,0))}
+  .mstat-ttl{font-size:1.5mm;letter-spacing:.22em;color:#6B665E;margin-top:auto;padding-top:3mm;border-top:1px solid rgba(20,18,14,.18)}
+  .mstat{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-top:2.2mm}
+  .mstat div b{display:block;font-size:6.4mm;font-weight:300;letter-spacing:.01em;line-height:1}
+  .mstat div span{display:block;font-size:1.7mm;letter-spacing:.14em;color:#6B665E;margin-top:2mm}
+  .maxis{position:absolute;left:0;top:137mm;width:176mm}
+  .maxis-ttl{font-size:1.5mm;line-height:1.5;letter-spacing:.14em;color:#6B665E;margin-bottom:1.4mm}
+  .maxis-svg{width:176mm;height:20mm;display:block;overflow:visible}
 </style>
 </head>
 <body>
@@ -326,7 +377,7 @@
     <div class="head">
       <div class="bar"></div>
       <div><h2>项目概述</h2><div class="en">Overview · Problem &amp; Framework</div></div>
-      <div class="no">02 / 07</div>
+      <div class="no">02 / 08</div>
     </div>
 
     <div style="margin-top:5mm;display:flex;gap:8mm;align-items:flex-end">
@@ -439,7 +490,7 @@
     <div class="head">
       <div class="bar"></div>
       <div><h2>系统架构</h2><div class="en">Seven Layers · Memory · Tact Engine</div></div>
-      <div class="no">03 / 07</div>
+      <div class="no">03 / 08</div>
     </div>
 
     <div style="display:grid;grid-template-columns:100mm 1fr;gap:9mm;margin-top:4mm">
@@ -684,7 +735,7 @@
     <div class="head">
       <div class="bar"></div>
       <div><h2>界面与思维可视化</h2><div class="en">Interface · Making the Invisible Agent Visible</div></div>
-      <div class="no">04 / 07</div>
+      <div class="no">04 / 08</div>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 92mm;gap:8mm;margin-top:4mm">
@@ -718,14 +769,116 @@
   <div class="foot"><span>EVANS · 界面与思维可视化</span><span>04</span></div>
 </section>
 
-<!-- ============ 05 HARDWARE ============ -->
+<!-- ============ 05 MOBILE ============ -->
+<section class="page paper">
+  <div class="p-grid"></div>
+  <div class="p-edge"></div>
+  <div class="p-wm">MOBILE × 手机端 × REVIEW × 回看 × MOBILE × 手机端 × REVIEW × 回看 × MOBILE × 手机端 × REVIEW × 回看 × MOBILE × 手机端 × REVIEW × 回看 × MOBILE × 手机端 × REVIEW × 回看 ×</div>
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>手机端 · 第二块屏</h2><div class="en">Mobile · Where The Judgment Is Read Back</div></div>
+      <div class="no">05 / 08</div>
+    </div>
+
+    <div class="mstage">
+      <figure class="mphone" style="left:2mm;top:1.5mm;width:52mm">
+        <img src="assets/m_home.jpg" alt="">
+        <span class="pin" style="left:50%;bottom:-.75mm"></span>
+      </figure>
+      <figure class="mphone" style="left:64mm;top:1.5mm;width:52mm">
+        <img src="assets/m_modules.jpg" alt="">
+        <span class="pin" style="left:50%;bottom:-.75mm"></span>
+      </figure>
+      <figure class="mphone" style="left:126mm;top:1.5mm;width:52mm">
+        <img src="assets/m_timeline.jpg" alt="">
+        <span class="pin" style="left:50%;bottom:-.75mm"></span>
+      </figure>
+
+      <div class="mnote" style="left:2mm;width:52mm"><b>01 / HOME</b><h6>一眼看懂今天</h6>
+        <p>问候与画像、步数 · 睡眠 · 静息心率、实时场景卡、今日待办与近期记忆 —— 不折叠，一屏到底。</p></div>
+      <div class="mnote" style="left:64mm;width:52mm"><b>02 / MODULES</b><h6>六件事摊开</h6>
+        <p>关系图谱、日程、人生自传、智能守护、会议纪要、财务管家：长期记忆在这里被分类、被翻看。</p></div>
+      <div class="mnote" style="left:126mm;width:52mm"><b>03 / TIMELINE</b><h6>一天怎么被记住</h6>
+        <p>场景、健康、提醒、社交、运动、设备六类事件按时间排开，每条都能回到当时那句话。</p></div>
+
+      <div class="mside" style="left:186mm">
+        <div class="k" style="letter-spacing:.26em">Mobile Surface</div>
+        <p class="mlead">手机端不是第二个入口。<em>佩戴端负责在场，手机端负责回看与授权</em> —— 把「它为什么这么判断」摊开给本人和家属，把二十台设备与权限收在一只手上。</p>
+        <p class="msm">同一段记忆，两种距离：耳朵里听到的一句话，在手机上是可翻查的证据。</p>
+
+        <div class="mrule">
+          <h6>六个模块 <em>/ six modules</em></h6>
+          <div class="mlist">
+            <span><i>01</i>关系图谱<b>11 人 · 3 层</b></span>
+            <span><i>02</i>日程管理<b>本周 3 项</b></span>
+            <span><i>03</i>人生自传<b>5 章 · 62%</b></span>
+            <span><i>04</i>智能守护<b>风险 1/5</b></span>
+            <span><i>05</i>会议纪要<b>通话转写</b></span>
+            <span><i>06</i>财务管家<b>2,840 元</b></span>
+          </div>
+        </div>
+
+        <figure class="mshot">
+          <img src="assets/m_c_graph.jpg" alt="">
+          <figcaption>关系图谱 · 11 人三层，家人 / 朋友 / 医护自动识别，记忆挂在人身上</figcaption>
+        </figure>
+
+        <div class="mstat-ttl">SNAPSHOT / 数据概览</div>
+        <div class="mstat">
+          <div><b>5</b><span>标签页</span></div>
+          <div><b>6</b><span>模块</span></div>
+          <div><b>20</b><span>设备</span></div>
+          <div><b>8</b><span>条事件</span></div>
+        </div>
+      </div>
+
+      <div class="maxis">
+        <div class="maxis-ttl">MAPPING THE PATH FROM WEARING TO REVIEWING<br>从佩戴到回看 · 同一条链上的四个位置</div>
+        <svg class="maxis-svg" viewBox="0 0 176 20" preserveAspectRatio="none">
+          <line x1="0" y1="12" x2="176" y2="12" stroke="#16140F" stroke-width=".26"/>
+          <g stroke="#16140F" stroke-width=".16">
+            <line x1="4"   y1="12" x2="4"   y2="15.2"/><line x1="12"  y1="12" x2="12"  y2="14.4"/>
+            <line x1="20"  y1="12" x2="20"  y2="15.2"/><line x1="28"  y1="12" x2="28"  y2="14.4"/>
+            <line x1="36"  y1="12" x2="36"  y2="15.2"/><line x1="44"  y1="12" x2="44"  y2="14.4"/>
+            <line x1="52"  y1="12" x2="52"  y2="15.2"/><line x1="60"  y1="12" x2="60"  y2="14.4"/>
+            <line x1="68"  y1="12" x2="68"  y2="15.2"/><line x1="76"  y1="12" x2="76"  y2="14.4"/>
+            <line x1="84"  y1="12" x2="84"  y2="15.2"/><line x1="92"  y1="12" x2="92"  y2="14.4"/>
+            <line x1="100" y1="12" x2="100" y2="15.2"/><line x1="108" y1="12" x2="108" y2="14.4"/>
+            <line x1="116" y1="12" x2="116" y2="15.2"/><line x1="124" y1="12" x2="124" y2="14.4"/>
+            <line x1="132" y1="12" x2="132" y2="15.2"/><line x1="140" y1="12" x2="140" y2="14.4"/>
+            <line x1="148" y1="12" x2="148" y2="15.2"/><line x1="156" y1="12" x2="156" y2="14.4"/>
+            <line x1="164" y1="12" x2="164" y2="15.2"/><line x1="172" y1="12" x2="172" y2="14.4"/>
+          </g>
+          <g fill="#16140F" font-size="2.05" font-family="Inter,Helvetica,Arial">
+            <rect x="26.75" y="10.8" width="2.5" height="2.5" fill="#B4352C"/>
+            <text x="31"  y="11" transform="rotate(-90 31 11)"  letter-spacing=".14">01 佩戴端</text>
+            <rect x="88.75" y="10.8" width="2.5" height="2.5" fill="#B4352C"/>
+            <text x="93"  y="11" transform="rotate(-90 93 11)"  letter-spacing=".14">02 云端</text>
+            <rect x="150.75" y="10.8" width="2.5" height="2.5" fill="#16140F"/>
+            <text x="155" y="11" transform="rotate(-90 155 11)" letter-spacing=".14">03 手机端</text>
+            <rect x="170.75" y="10.8" width="2.5" height="2.5" fill="#16140F"/>
+            <text x="175" y="11" transform="rotate(-90 175 11)" letter-spacing=".14">04 家属</text>
+          </g>
+          <g font-size="1.5" fill="#6B665E" font-family="Inter,Helvetica,Arial" letter-spacing=".12">
+            <text x="0" y="19">0</text><text x="40" y="19">40</text><text x="80" y="19">80</text>
+            <text x="120" y="19">120</text><text x="163" y="19">176 mm</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>EVANS · 手机端</span><span>05</span></div>
+</section>
+
+<!-- ============ 06 HARDWARE ============ -->
 <section class="page">
   <div class="wm">WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 × WORN × 佩戴 × ENTRY × 入口 ×</div>
   <div class="pad flow">
     <div class="head">
       <div class="bar"></div>
       <div><h2>硬件设计</h2><div class="en">Hardware · Wearable Entry</div></div>
-      <div class="no">05 / 07</div>
+      <div class="no">06 / 08</div>
     </div>
 
     <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:8mm;margin-top:4mm">
@@ -762,7 +915,7 @@
       <p class="sm" style="font-size:2.1mm">它同时是展演现场的锚点——观众可以摸到、戴上、对它说一句话。</p>
     </div>
   </div>
-  <div class="foot"><span>EVANS · 硬件设计</span><span>05</span></div>
+  <div class="foot"><span>EVANS · 硬件设计</span><span>06</span></div>
 </section>
 
 <!-- ============ 06 SCENARIOS ============ -->
@@ -772,7 +925,7 @@
     <div class="head">
       <div class="bar"></div>
       <div><h2>九帧生活 · 十二个命题</h2><div class="en">Scenarios · Where Silence Has To Be Decided</div></div>
-      <div class="no">06 / 07</div>
+      <div class="no">07 / 08</div>
     </div>
 
     <div class="wall" style="margin-top:1mm">
@@ -823,7 +976,7 @@
       <div><b class="num">4</b><span>块屏组成的展演装置</span></div>
     </div>
   </div>
-  <div class="foot"><span>EVANS · 使用场景</span><span>06</span></div>
+  <div class="foot"><span>EVANS · 使用场景</span><span>07</span></div>
 </section>
 
 <!-- ============ 07 IMPLEMENTATION ============ -->
@@ -833,7 +986,7 @@
     <div class="head">
       <div class="bar"></div>
       <div><h2>工程实现 · 反思与后续</h2><div class="en">Implementation · Reflection</div></div>
-      <div class="no">07 / 07</div>
+      <div class="no">08 / 08</div>
     </div>
 
     <div class="facts">
@@ -876,7 +1029,7 @@
 
     <p class="closing" style="margin-top:5mm">从一位 68 岁的独居老人开始，从一位 29 岁的产品经理开始，从一块芯片、一段代码、一次对话开始——<em>当 AI 已经如此强大，它与人之间的关系，究竟应该是什么？</em></p>
   </div>
-  <div class="foot"><span>EVANS · 工程实现与反思</span><span>07</span></div>
+  <div class="foot"><span>EVANS · 工程实现与反思</span><span>08</span></div>
 </section>
 
 </body>
