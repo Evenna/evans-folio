@@ -121,3 +121,11 @@ PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright python3 makepdf.py
 - 推送：`cd /root/evans-folio && HOME=/root git push origin main`
   （凭据在 `/root/.git-credentials`，**HOME 必须是 /root**，用 profile home 会报 could not read Username）
 - 提交身份：`-c user.name=Evenna -c user.email=evenna@users.noreply.github.com`
+
+## p5 手机端（2026-12-02 新增）
+
+- 全 deck 从 7 页变 **8 页**：05 手机端是插在「界面与思维可视化」(04) 和「硬件设计」(06) 之间的**白纸图纸页**（`.page.paper`），其余 7 页仍黑底。
+- 素材：`mobile_shots/` 里是 `shot_mobile.py` 截的 14 张真机界面（静态服 + MOCK 兜底，不需要起 FastAPI）；`prep_mobile.py` 提亮后写 `assets/m_*.jpg`。
+- 版式：三块手机（各 52mm 宽）+ 编号注记 + 右栏（导语／六模块索引／关系图谱卡／数据概览）+ 底部刻度轴（01 佩戴端→02 云端→03 手机端→04 家属）。
+- 页脚与 `.no` 全部按 8 页重编号，PDF 文件名 `EVANS-folio-2026.pdf`。
+- 后续可加：GPT/gpt-image 手持手机品牌图（她提过，还没做）。
