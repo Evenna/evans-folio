@@ -333,43 +333,41 @@
     border-top:1px solid rgba(20,18,14,.18)}
   .pstat div b{display:block;font-size:6mm;font-weight:300;line-height:1}
   .pstat div span{display:block;font-size:1.65mm;letter-spacing:.14em;color:#6B665E;margin-top:1.8mm}
-/* ===== p5 v4 · 十一块界面 ===== */
-.paper .head h2{font-size:8.4mm;font-weight:500;letter-spacing:.01em;line-height:1}
-.paper .head .en{font-size:1.8mm;letter-spacing:.26em;margin-top:2mm}
-.p5st{position:absolute;left:0;top:0;width:265mm;height:186mm;z-index:1}
-.ph{position:absolute;margin:0;z-index:3}
+/* ===== p5 v6 · 四阶段图版 ===== */
+.paper.flush .pad{position:absolute;inset:0;padding:0!important;display:block}
+.p5st{position:absolute;left:0;top:0;width:297mm;height:210mm;z-index:1}
+.ttl{position:absolute;left:10mm;top:8mm;width:150mm;z-index:4}
+.ttl h2{font-size:11mm;font-weight:400;letter-spacing:-.01em;line-height:1;margin-top:2mm}
+.ttl h2 span{font-size:4.2mm;font-weight:300;color:#5E5A52;margin-left:4mm;letter-spacing:.1em}
+.ph1{position:absolute;top:0;width:62mm;height:210mm;z-index:2}
+.vl{position:absolute;left:0;top:14mm;writing-mode:vertical-rl;font-size:2.25mm;letter-spacing:.52em;color:#16140F;font-weight:500;height:60mm}
+.pn{position:absolute;left:9mm;top:9.4mm;transform:rotate(-7.6deg);transform-origin:left bottom;font-size:1.42mm;letter-spacing:.3em;color:#B4352C}
+.bx{position:absolute;left:9mm;top:16mm;width:50mm;background:#16140F;padding:3mm 3.2mm}
+.bx p{font-size:1.66mm;line-height:1.72;color:#EFEBE2;font-weight:300}
+.ph{position:absolute;margin:0}
 .ph img{width:100%;display:block}
-.ph .idx{position:absolute;left:.7mm;top:.7mm;font-size:1.32mm;font-weight:600;color:#B4352C;
-  background:#F4F2ED;padding:0 .7mm;letter-spacing:.08em;line-height:1.5;z-index:2}
-.p5vert{position:absolute;left:188.5mm;top:18mm;z-index:4;writing-mode:vertical-rl;font-size:1.55mm;letter-spacing:.52em;color:#8E887E;text-transform:uppercase}
-.p5capx{position:absolute;z-index:4}
-.p5capx p{font-size:1.72mm;line-height:1.72;color:#4A453D;font-weight:300;margin-top:1.8mm}
-.p5intro{position:absolute;z-index:4}
-.p5intro h3{font-size:5mm;font-weight:600;letter-spacing:.03em;margin:1.4mm 0 2.2mm;line-height:1.25}
-.p5intro p{font-size:2mm;line-height:1.78;color:#3A362F;font-weight:300}
-.p5intro p em{font-style:normal;font-weight:600;color:#16140F;border-bottom:.28mm solid #B4352C}
-.p5idx{position:absolute;z-index:4;width:87mm}
-.p5idx .g{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm 3mm;margin-top:2.8mm;
-  border-top:.18mm solid rgba(20,18,14,.25);padding-top:2.6mm}
-.p5idx span{font-size:1.75mm;color:#3A362F;display:flex;gap:1.3mm;align-items:baseline;letter-spacing:.02em}
-.p5idx i{font-style:normal;font-size:1.22mm;color:#B4352C;letter-spacing:.1em}
-.p5quote{position:absolute;z-index:4;font-size:1.95mm;line-height:1.8;color:#3A362F;font-weight:300}
-.p5quote em{font-style:normal;font-weight:600;color:#16140F}
-.p5quote2{display:block;margin-top:2.4mm;padding-top:2.2mm;border-top:.18mm solid rgba(20,18,14,.2);
-  font-size:1.72mm;color:#6B665E}
-.p5stat{position:absolute;display:flex;gap:8mm;z-index:4}
-.p5stat div b{display:block;font-size:4.8mm;font-weight:300;line-height:1}
-.p5stat div span{display:block;font-size:1.5mm;letter-spacing:.16em;color:#6B665E;margin-top:1.3mm}
-.p5line{position:absolute;left:178mm;top:150mm;width:87mm;z-index:4;font-size:1.85mm;line-height:1.75;color:#3A362F;font-weight:300}
-.tb5{position:absolute;left:200mm;top:164mm;width:60mm;height:22mm;border:.22mm solid #16140F;font-size:1.5mm;z-index:5}
-.tb5 .r{display:flex;height:5.4mm;border-top:.18mm solid rgba(20,18,14,.3)}
+.ph b{position:absolute;left:0;top:-2.9mm;font-size:1.2mm;letter-spacing:.16em;color:#B4352C;font-weight:600}
+.la{position:absolute;width:50mm;height:24mm;overflow:visible}
+.tx{position:absolute;font-size:1.72mm;line-height:1.7;color:#3A362F;font-weight:300}
+.foot5{position:absolute;left:10mm;top:200mm;width:180mm;font-size:1.62mm;line-height:1.7;color:#5E5A52;font-weight:300;
+  border-top:.2mm solid rgba(20,18,14,.3);padding-top:2mm}
+.tb5{position:absolute;left:222mm;top:4mm;width:65mm;height:17mm;border:.22mm solid #16140F;font-size:1.45mm;z-index:5}
+.tb5 .r{display:flex;height:6.3mm;border-top:.18mm solid rgba(20,18,14,.3)}
 .tb5 .r:first-child{border-top:0}
-.tb5 .c{padding:1.1mm 1.6mm;border-left:.18mm solid rgba(20,18,14,.3);display:flex;align-items:center;gap:1.2mm}
+.tb5 .c{padding:1mm 1.3mm;border-left:.18mm solid rgba(20,18,14,.3);display:flex;align-items:center;gap:1.1mm}
 .tb5 .c:first-child{border-left:0}
-.tb5 .k{font-size:1.2mm;letter-spacing:.2em;color:#8E887E}
-.tb5 .v{font-size:1.6mm;letter-spacing:.06em;color:#16140F}
-.tb5 .big{font-size:3.1mm;font-weight:600;letter-spacing:.04em}
-.vk{font-size:1.45mm;letter-spacing:.26em;color:#8E887E;text-transform:uppercase}
+.tb5 .k{font-size:1.1mm;letter-spacing:.2em;color:#8E887E}
+.tb5 .v{font-size:1.5mm;letter-spacing:.04em;color:#16140F}
+.vk{font-size:1.3mm;letter-spacing:.3em;color:#8E887E;text-transform:uppercase}
+
+.grant{position:absolute;z-index:4}
+.grant .r{display:flex;align-items:baseline;gap:1.5mm;padding:1.15mm 0 .8mm;border-top:.16mm solid rgba(20,18,14,.28)}
+.grant .r i{font-style:normal;font-size:1.05mm;color:#B4352C;width:2.6mm;flex:none}
+.grant .r b{font-size:1.55mm;font-weight:500;flex:1;color:#16140F}
+.grant .r s{text-decoration:none;font-size:1.25mm;color:#6B665E}
+
+.diag{position:absolute;left:0;top:0;width:297mm;height:210mm;overflow:visible;z-index:1}
+
 </style>
 </head>
 <body>
@@ -809,106 +807,93 @@
 </section>
 
 <!-- ============ 05 MOBILE ============ -->
-<section class="page paper">
+<section class="page paper flush">
   <div class="p-grid"></div>
-  <div class="p-edge"></div>
-  <div class="pad">
-    <div class="head">
-      <div class="bar"></div>
-      <div><h2>手机端</h2><div class="en">SECOND SCREEN · 第二块屏 / ELEVEN SCREENS OF ONE DAY</div></div>
-      <div class="no">05 / 08</div>
-    </div>
-
+  <div class="pad" style="padding:0">
     <div class="p5st">
-      <!-- 四块主屏 -->
-      <figure class="ph" style="left:0mm;top:18mm;width:40mm"><b class="idx">01</b><img src="assets/ui_01.jpg" alt=""></figure>
-      <figure class="ph" style="left:46mm;top:18mm;width:40mm"><b class="idx">02</b><img src="assets/ui_02.jpg" alt=""></figure>
-      <figure class="ph" style="left:0mm;top:104mm;width:40mm"><b class="idx">09</b><img src="assets/ui_09.jpg" alt=""></figure>
-      <figure class="ph" style="left:46mm;top:104mm;width:40mm"><b class="idx">03</b><img src="assets/ui_03.jpg" alt=""></figure>
-
-      <!-- 七块小屏 -->
-      <figure class="ph sm" style="left:96mm;top:20mm;width:22mm"><b class="idx">04</b><img src="assets/ui_04.jpg" alt=""></figure>
-      <figure class="ph sm" style="left:122mm;top:20mm;width:22mm"><b class="idx">05</b><img src="assets/ui_05.jpg" alt=""></figure>
-      <figure class="ph sm" style="left:148mm;top:20mm;width:22mm"><b class="idx">06</b><img src="assets/ui_06.jpg" alt=""></figure>
-      <figure class="ph sm" style="left:96mm;top:70mm;width:22mm"><b class="idx">07</b><img src="assets/ui_07.jpg" alt=""></figure>
-      <figure class="ph sm" style="left:122mm;top:70mm;width:22mm"><b class="idx">08</b><img src="assets/ui_08.jpg" alt=""></figure>
-      <figure class="ph sm" style="left:148mm;top:70mm;width:22mm"><b class="idx">10</b><img src="assets/ui_10.jpg" alt=""></figure>
-      <figure class="ph sm" style="left:96mm;top:120mm;width:22mm"><b class="idx">11</b><img src="assets/ui_11.jpg" alt=""></figure>
-
-      <div class="p5vert">ELEVEN SCREENS / 十一块屏</div>
-      <div class="p5capx" style="left:146mm;top:168mm;width:40mm">
-        <div class="vk">ONE SYSTEM / 一套系统</div>
-        <p>十一块屏共用一套字阶、一套分割线、一种强调色。大屏做判断，小屏做回看；家属端只看被授权的那几块。</p>
-      </div>
-
-      <!-- 右上：说明 -->
-      <div class="p5intro" style="left:178mm;top:18mm;width:87mm">
-        <div class="vk">SECOND SCREEN / 第二块屏</div>
-        <h3>屏幕不只一块</h3>
-        <p>佩戴端负责<em>在场</em>——听、看、记；手机端负责<em>回看与授权</em>：把「它为什么这么判断」摊开给本人和家属，把二十台设备收在一只手上。</p>
-      </div>
-
-      <!-- 索引 -->
-      <div class="p5idx" style="left:178mm;top:58mm">
-        <div class="vk">SCREEN INDEX / 界面索引</div>
-        <div class="g">
-          <span><i>01</i>首页</span><span><i>02</i>功能</span><span><i>03</i>关系图谱</span>
-          <span><i>04</i>日程管理</span><span><i>05</i>人生自传</span><span><i>06</i>智能守护</span>
-          <span><i>07</i>会议纪要</span><span><i>08</i>财务管家</span><span><i>09</i>时间线</span>
-          <span><i>10</i>设备</span><span><i>11</i>我的</span>
-        </div>
-      </div>
-
-      <div class="p5quote" style="left:178mm;top:106mm;width:87mm">
-        手机是唯一一块同时属于本人和家属的屏幕。它不做判断，只把判断摊开：谁在什么时候、看了什么、被谁点了头。<em>第二块屏的意义，是让第一块屏的结论可以说服人。</em>
-        <span class="p5quote2">数据留在家里：判断在端侧完成，只有被授权的片段上云；家属看到的每一条，本人也看得到。</span>
-      </div>
-
-      <!-- 底部标尺 -->
-      <svg class="p5ruler" viewBox="-2 -8 194 20">
-        <line x1="0" y1="0" x2="190" y2="0" stroke="#16140F" stroke-width=".3"/>
-        <line x1="0" y1="0" x2="0" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="0" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">06</text>
-        <line x1="11.9" y1="0" x2="11.9" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="23.8" y1="0" x2="23.8" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="23.8" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">08</text>
-        <line x1="35.6" y1="0" x2="35.6" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="47.5" y1="0" x2="47.5" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="47.5" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">10</text>
-        <line x1="59.4" y1="0" x2="59.4" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="71.3" y1="0" x2="71.3" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="71.3" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">12</text>
-        <line x1="83.1" y1="0" x2="83.1" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="95" y1="0" x2="95" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="95" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">14</text>
-        <line x1="106.9" y1="0" x2="106.9" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="118.8" y1="0" x2="118.8" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="118.8" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">16</text>
-        <line x1="130.6" y1="0" x2="130.6" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="142.5" y1="0" x2="142.5" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="142.5" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">18</text>
-        <line x1="154.4" y1="0" x2="154.4" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="166.3" y1="0" x2="166.3" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="166.3" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">20</text>
-        <line x1="178.1" y1="0" x2="178.1" y2="2.4" stroke="#16140F" stroke-width=".14"/>
-        <line x1="190" y1="0" x2="190" y2="4.6" stroke="#16140F" stroke-width=".24"/><text x="190" y="9.6" font-size="1.7" fill="#6B665E" text-anchor="middle">22</text>
-        <g fill="#B4352C">
-          <rect x="25.6" y="-1.0" width="1.8" height="1.8"/><text x="26.5" y="-3.0" font-size="1.7" fill="#B4352C" text-anchor="middle">08:15</text>
-          <rect x="90.4" y="-1.0" width="1.8" height="1.8"/><text x="91.3" y="-3.0" font-size="1.7" fill="#B4352C" text-anchor="middle">13:45</text>
-          <rect x="184.4" y="-1.0" width="1.8" height="1.8"/><text x="185.3" y="-3.0" font-size="1.7" fill="#B4352C" text-anchor="middle">21:40</text>
+      <!-- 标题 -->
+      <svg class="diag" viewBox="0 0 300 210">
+        <line x1="4" y1="76" x2="292" y2="38" stroke="#16140F" stroke-width=".3"/>
+        <g stroke="#16140F" stroke-width=".24">
+          <line x1="18" y1="74.1" x2="18" y2="80.1"/><line x1="88" y1="64.8" x2="88" y2="70.8"/>
+          <line x1="158" y1="55.5" x2="158" y2="61.5"/><line x1="228" y1="46.1" x2="228" y2="52.1"/>
         </g>
-        <text x="0" y="-3.0" font-size="1.45" fill="#8E887E" letter-spacing=".26">ONE DAY / 06:00 — 22:00</text>
+        <g fill="#B4352C">
+          <rect x="17.1" y="73.2" width="1.8" height="1.8"/><rect x="87.1" y="63.9" width="1.8" height="1.8"/>
+          <rect x="157.1" y="54.6" width="1.8" height="1.8"/><rect x="227.1" y="45.2" width="1.8" height="1.8"/>
+        </g>
       </svg>
 
-      <div class="p5line">十一块屏，一条动线：早上看一眼今天，白天把六件事摊开，晚上回看这一天。</div>
-
-      <div class="p5stat" style="left:112mm;top:172mm">
-        <div><b>11</b><span>界面</span></div>
-        <div><b>20</b><span>联网设备</span></div>
-        <div><b>5</b><span>标签页</span></div>
+      <div class="ttl">
+        <div class="vk">EV-05 / SECOND SCREEN / 11 SCREENS</div>
+        <h2>手机端<span>第二块屏</span></h2>
       </div>
 
+      <!-- 图签（页首右侧） -->
       <div class="tb5">
-        <div class="r"><div class="c" style="width:34mm"><span class="v big">手机端 · 第二块屏</span></div><div class="c" style="width:26mm"><span class="k">图号</span><span class="v">EV-05</span></div></div>
-        <div class="r"><div class="c" style="width:34mm"><span class="k">图名</span><span class="v">MOBILE / 11 SCREENS</span></div><div class="c" style="width:26mm"><span class="k">比例</span><span class="v">1 : 1</span></div></div>
-        <div class="r"><div class="c" style="width:34mm"><span class="k">绘制</span><span class="v">张一文</span></div><div class="c" style="width:26mm"><span class="k">日期</span><span class="v">2026.12</span></div></div>
-        <div class="r"><div class="c" style="width:34mm"><span class="k">复核</span><span class="v">付志勇</span></div><div class="c" style="width:26mm"><span class="k">页</span><span class="v">05 / 08</span></div></div>
+        <div class="r"><div class="c" style="width:22mm"><span class="k">图名</span><span class="v">手机端 · 第二块屏</span></div><div class="c" style="width:17mm"><span class="k">图号</span><span class="v">EV-05</span></div></div>
+        <div class="r"><div class="c" style="width:22mm"><span class="k">绘制</span><span class="v">张一文</span></div><div class="c" style="width:17mm"><span class="k">日期</span><span class="v">2026.12</span></div></div>
+        <div class="r"><div class="c" style="width:22mm"><span class="k">比例</span><span class="v">1 : 1</span></div><div class="c" style="width:17mm"><span class="k">页</span><span class="v">05 / 08</span></div></div>
       </div>
+
+      <!-- PHASE 01 -->
+      <div class="ph1" style="left:10mm;top:56mm">
+        <div class="vl">早安 · 一眼看懂今天</div>
+        <div class="pn">PHASE 01 / 08:15</div>
+        <div class="bx"><p>进门先看三件事：昨夜睡了几小时、今天有什么安排、它刚才在客厅看到了什么。三个数字，一屏之内。</p></div>
+        <figure class="ph" style="left:9mm;top:40mm;width:24mm"><b>01</b><img src="assets/ui_01.jpg" alt=""></figure>
+        <figure class="ph" style="left:37mm;top:40mm;width:15mm"><b>02</b><img src="assets/ui_02.jpg" alt=""></figure>
+        <figure class="ph" style="left:37mm;top:74mm;width:15mm"><b>04</b><img src="assets/ui_04.jpg" alt=""></figure>
+        <p class="tx" style="left:9mm;top:108mm;width:50mm">大标题、三栏数字、一张场景卡。老人只需要认得三个数字，其余交给下面两屏。</p>
+        <svg class="la" style="left:9mm;top:118mm" viewBox="0 0 50 26"><path d="M2 20 L18 14 L34 18 L48 12" fill="none" stroke="#16140F" stroke-width=".3"/><path d="M2 20 L2 24 M18 14 L18 18 M34 18 L34 22 M48 12 L48 16" stroke="#16140F" stroke-width=".3"/><circle cx="26" cy="8" r="3.2" fill="none" stroke="#16140F" stroke-width=".3"/><path d="M26 3.4v-1.8M30.4 8h1.8M21.6 8h-1.8M29 5l1.3-1.3M23 5l-1.3-1.3" stroke="#16140F" stroke-width=".25"/></svg>
+      </div>
+
+      <!-- PHASE 02 -->
+      <div class="ph1" style="left:80mm;top:44mm">
+        <div class="vl">白天 · 六件事摊开</div>
+        <div class="pn">PHASE 02 / 13:45</div>
+        <div class="bx"><p>关系图谱、日程、自传、守护、纪要、财务——六块功能各占一屏，不叠在同一层里。</p></div>
+        <figure class="ph" style="left:9mm;top:40mm;width:24mm"><b>03</b><img src="assets/ui_03.jpg" alt=""></figure>
+        <figure class="ph" style="left:37mm;top:40mm;width:15mm"><b>11</b><img src="assets/ui_11.jpg" alt=""></figure>
+        <figure class="ph" style="left:37mm;top:74mm;width:15mm"><b>05</b><img src="assets/ui_05.jpg" alt=""></figure>
+        <p class="tx" style="left:9mm;top:108mm;width:50mm">图谱画人，自传写字，纪要记话。三块屏共用一条左对齐的轴，换屏不换位置。</p>
+        <svg class="la" style="left:9mm;top:118mm" viewBox="0 0 50 26"><g fill="none" stroke="#16140F" stroke-width=".28"><circle cx="25" cy="13" r="4"/><circle cx="10" cy="6" r="2.4"/><circle cx="40" cy="6" r="2.4"/><circle cx="10" cy="20" r="2.4"/><circle cx="40" cy="20" r="2.4"/><path d="M12 7.4 21.6 11.4M38 7.4 28.4 11.4M12 18.6 21.6 14.6M38 18.6 28.4 14.6"/></g></svg>
+      </div>
+
+      <!-- PHASE 03 -->
+      <div class="ph1" style="left:150mm;top:32mm">
+        <div class="vl">夜里 · 回看这一天</div>
+        <div class="pn">PHASE 03 / 21:40</div>
+        <div class="bx"><p>时间线按小时排，每条带来源与置信度。谁在什么时候、看到什么、被谁点了头，都能追。</p></div>
+        <figure class="ph" style="left:9mm;top:40mm;width:24mm"><b>09</b><img src="assets/ui_09.jpg" alt=""></figure>
+        <figure class="ph" style="left:37mm;top:40mm;width:15mm"><b>08</b><img src="assets/ui_08.jpg" alt=""></figure>
+        <figure class="ph" style="left:37mm;top:74mm;width:15mm"><b>07</b><img src="assets/ui_07.jpg" alt=""></figure>
+        <p class="tx" style="left:9mm;top:108mm;width:50mm">一天被压成一条线：红点是事件，灰字是来源。翻到哪一条，都能点开当时的原始片段。</p>
+        <svg class="la" style="left:9mm;top:118mm" viewBox="0 0 50 26"><g fill="none" stroke="#16140F" stroke-width=".3"><circle cx="25" cy="13" r="8.4"/><path d="M25 6.4V13l4.6 3"/><path d="M25 2.2v1.6M25 22.2v1.6"/></g><g fill="#B4352C"><rect x="24.2" y="12.2" width="1.6" height="1.6"/></g></svg>
+      </div>
+
+      <!-- PHASE 04 -->
+      <div class="ph1" style="left:220mm;top:20mm">
+        <div class="vl">家属 · 只看被授权的那几块</div>
+        <div class="pn">PHASE 04 / 授权</div>
+        <div class="bx"><p>家属端只开放三块：风险等级、设备状态、共享的纪要。其余留在本人手里——这是产品的前提。</p></div>
+        <figure class="ph" style="left:9mm;top:40mm;width:24mm"><b>10</b><img src="assets/ui_10.jpg" alt=""></figure>
+        <figure class="ph" style="left:37mm;top:40mm;width:15mm"><b>06</b><img src="assets/ui_06.jpg" alt=""></figure>
+        <div class="grant" style="left:9mm;top:74mm;width:50mm">
+          <div class="r"><i>01</i><b>风险等级</b><s>可看</s></div>
+          <div class="r"><i>02</i><b>设备状态</b><s>可看</s></div>
+          <div class="r"><i>03</i><b>通话纪要</b><s>可看</s></div>
+          <div class="r"><i>04</i><b>原始录音</b><s>未授权</s></div>
+          <div class="r"><i>05</i><b>位置轨迹</b><s>未授权</s></div>
+        </div>
+        <p class="tx" style="left:9mm;top:108mm;width:50mm">授权按块给，不按人给。每一块都能单独收回，收回后本人仍可回看自己的全部记录。</p>
+        <svg class="la" style="left:9mm;top:118mm" viewBox="0 0 50 24"><g fill="none" stroke="#16140F" stroke-width=".3"><path d="M4 18h12v-8H4zM18 18h12v-12H18zM32 18h12V4H32z"/><path d="M10 10v-3M24 6v-3M38 4v-3"/></g><g fill="#B4352C"><rect x="16.6" y="9.4" width="1.4" height="1.4"/></g></svg>
+      </div>
+
+      <!-- 底部说明 -->
+      <div class="foot5" style="top:196mm">十一块屏，一套字阶与分割线；大屏做判断，小屏做回看。所有界面共用同一种强调色：赭红 #B4352C。</div>
     </div>
   </div>
-  <div class="foot"><span>EVANS · 手机端 · 11 块界面</span><span>SCALE 1:1 · 05</span></div>
 </section>
 
 <!-- ============ 06 HARDWARE ============ -->
