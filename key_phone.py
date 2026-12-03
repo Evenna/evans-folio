@@ -9,6 +9,7 @@ from PIL import Image, ImageFilter
 import numpy as np
 
 RATIO = 2.174
+MAX_STRETCH = 0.02  # overridable with --max-stretch (percent), e.g. --max-stretch 3
 
 
 def cut(src, dst, ratio=RATIO):
@@ -53,10 +54,10 @@ def cut(src, dst, ratio=RATIO):
         if raw - ratio > 0.06:
             print(f'!! raw {raw:.3f} is far taller than {ratio} — check nothing got cut '
                   f'(trimmed {h - nh}px, {(h-nh)/h*100:.1f}% of height)')
-    elif raw >= ratio * 0.98:
+    elif raw >= ratio * (1 - MAX_STRETCH):
         nh = int(round(w * ratio))
         out = out.resize((w, nh), Image.LANCZOS)
-        print(f'   nudged {(ratio/raw-1)*100:.1f}% taller (below 2%, invisible)')
+        print(f'   nudged {(ratio/raw-1)*100:.1f}% taller (below {MAX_STRETCH*100:.1f}%, invisible)')
     else:
         raise SystemExit(f'REJECT {src}: raw_ratio={raw:.3f}, would need '
                          f'{(ratio/raw-1)*100:.1f}% vertical stretch. Regenerate taller.')
@@ -65,6 +66,9 @@ def cut(src, dst, ratio=RATIO):
 
 
 if __name__ == '__main__':
+    for i, a in enumerate(sys.argv):
+        if a == '--max-stretch':
+            MAX_STRETCH = float(sys.argv[i + 1]) / 100.0
     src = sys.argv[1]
     base = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else src.replace('.png', '_cut.png')
     size, before = cut(src, base)
