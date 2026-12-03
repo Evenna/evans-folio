@@ -19,8 +19,11 @@ def cut(src, dst, ratio=RATIO):
     # robust bbox: a row/col only counts as device if a real share of it differs
     # (the flat canvas carries a faint gradient that fools a plain min/max bbox)
     strong = d > 40
-    cols = np.where(strong.sum(0) > strong.shape[0] * 0.10)[0]
-    rows = np.where(strong.sum(1) > strong.shape[1] * 0.14)[0]
+    # the device fills ~94% of the canvas height and ~66% of its width, so a real
+    # device column/row differs along most of that span; a looser threshold lets
+    # the canvas glow inflate the box and squashes the 2.13 device ratio
+    cols = np.where(strong.sum(0) > strong.shape[0] * 0.45)[0]
+    rows = np.where(strong.sum(1) > strong.shape[1] * 0.35)[0]
     if len(cols) == 0 or len(rows) == 0:
         m = d > 18
         ys, xs = np.where(m)
