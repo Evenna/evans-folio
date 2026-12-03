@@ -1,7 +1,7 @@
 Design ONE iPhone app screen as a premium, calm, harmonious UI mockup: a real iPhone 15 Pro, straight-on, fully visible on a flat #F4F2ED warm off-white canvas.
 
 GEOMETRY (exact):
-- Canvas 1024 × 1536. Device ≈ 680 px wide × 1450 px tall (height ≈ 2.13× width). ~172 px flat background each side, 40 px above and below. Never crop the device.
+- Canvas 1024 × 1536. The device is TALL and NARROW: ≈620 px wide × 1350 px tall — height = 2.18 × its width. It takes only ~60% of the canvas width, centred, ~200 px flat background each side and ~90 px above and below. Draw it clearly elongated — closer to a remote control than to a tablet. If the proportion is not exact, ERR TALLER, never wider: a slightly too-tall phone is acceptable, a too-wide one is not. Never crop the device.
 - Thin titanium bezel, screen corner radius ≈ 60 px, Dynamic Island pill at top centre, iOS status bar "9:41" left and signal / wifi / battery right, home indicator at bottom. Perfectly vertical, no tilt, no shadow on the background.
 
 TEXTURE (same language as the style references):
