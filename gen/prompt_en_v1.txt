@@ -1,0 +1,28 @@
+Design ONE iPhone app screen as a premium UI mockup: a real iPhone 15 Pro, straight-on, fully visible on a flat #F4F2ED warm-off-white canvas.
+
+GEOMETRY (exact, non-negotiable):
+- Canvas 1024 × 1536. Device ≈ 684 px wide × 1456 px tall (tall and narrow, height ≈ 2.13× width, like a real iPhone). Roughly 170 px of flat background on each side, 40 px above and below. Never crop the device.
+- Thin titanium bezel, screen corner radius ≈ 62 px, Dynamic Island pill at top centre, iOS status bar "9:41" left / signal, wifi, battery right, home indicator at bottom. Perfectly vertical, no tilt, no perspective, no reflection, no shadow on the background.
+
+TEXTURE — this is the part that must match the style references. Build the screen from exactly four layers:
+1. BACKGROUND PHOTOGRAPH: a real photo fills the entire screen edge to edge and is heavily blurred (like f/1.8, 40 px gaussian) and darkened about 80%. Subject: a sunlit living room in late afternoon — sheer linen curtains, a beige sofa, one green plant, warm dusty light. It must read as depth and atmosphere, never as a picture on the wall.
+2. LIGHT: one very large, very soft warm glow blooming from the upper third, sepia and dusty rose, extremely low saturation, dissolving into near-black (#0A0908) at the bottom.
+3. GLASS: every panel is frosted glass — rgba(255,255,255,0.07) fill, backdrop blur, a 1 px inner highlight along its top edge (inner glow only), 18 px radius, and absolutely NO outer drop shadow. Panels sit slightly inset from each other, sizes clearly unequal.
+4. CONTROLS: capsule-shaped. One segmented capsule control, one round 44 px icon button. Nothing square-cornered except the panels.
+
+TYPE: SF Pro / Inter-like neutral grotesque. Three levels only — 28 px semibold headline in #F7F4EF; 15 px regular in rgba(255,255,255,0.62); 11 px uppercase-tracked labels in rgba(255,255,255,0.42). Key numbers in thin 44–56 px tabular figures with -2% tracking. Left aligned, 24 px margins throughout.
+
+ICONS: 1.5 px line icons, round caps, 20 px, monochrome off-white. No filled chips, no gradient icons, no emoji.
+
+ACCENT: one single colour only — warm amber #D08A4E — used on one capsule button and one small value. No neon, no purple, no cyan, no glow outlines.
+
+CONTENT — home screen of "Evans", an iPhone companion app for a 68-year-old retired teacher. All copy in ENGLISH, short, human, never product-speak. Correctly spelled, no gibberish, no invented extra words.
+- Status bar: 9:41
+- Tiny overline above headline: WEDNESDAY, 3 DEC
+- Headline: A good day.
+- One 11 px line under it: The living room light is already up.
+- A frosted glass capsule row with three stats, evenly spaced, tiny uppercase labels over thin white values: STEPS 3,421 · HEART 72 · SLEEP 7.5H
+- A frosted glass panel with a 1.5 px bell icon at left and: You mentioned visiting Mr. Chen. Shall I remind you?  with an amber text-only line below: Tomorrow · 10:00
+- Bottom tab row, thin line icons with 10 px labels, no bar behind: Today / Memory / Family / Me — Today is off-white, the rest 40% grey.
+
+Real product typography and real glass depth. No dashboard grid, no equal-width cards, no big rounded 24 px containers, no shadows, no glossy streaks.

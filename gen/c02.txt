@@ -1,0 +1,9 @@
+1. Status bar: 9:41
+2. Small row: "WED 3 DEC" on the left, one thin 16 px settings glyph on the right.
+3. Headline: Three things today.   with one 11 px grey line under it: Nothing else is on the list.
+4. THE FOCAL POINT — three frosted glass rows stacked with 14 px gaps, each 74 px tall, 18 px radius, low-contrast glass, generous 20 px inner padding. In every row: a 15 px grey time at the left, then the item; the item is a 16 px near-white title with one 11 px grey line under it:
+   08:15 · Woke up · recorded, 7h 32m
+   12:30 · Blood pressure pill · two pills, in 2h 15m
+   15:00 · Dr. Zhou visits · check-up at home
+   The 12:30 row is the one that must stand out: its glass is slightly warmer/lighter than the other two, a 6 px amber dot sits at its left edge, its time and the words "in 2h 15m" are warm amber, and the row is 6 px taller than the others. The other two rows stay grey and quiet.
+5. Nothing else. No buttons, no cards with photos, no progress bars, no icons inside the rows.

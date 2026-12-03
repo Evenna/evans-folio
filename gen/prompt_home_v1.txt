@@ -1,0 +1,18 @@
+Design ONE mobile app screen as a photorealistic UI screenshot, portrait 9:16, edge to edge: no phone bezel, no hand, no desk, no mockup frame, no reflection. Just the screen's pixels.
+
+STYLE — copy this language exactly from the style references (image 1 and image 2 are existing app screens):
+- Base is a very dark warm near-black (#0B0A09). One single huge, extremely soft radial light coming from the upper middle, low saturation, warm amber-to-brown; it fades out toward the bottom. Nothing else is lit.
+- Content lies DIRECTLY on that light. Grouping is done with faint translucent windows — rgba(255,255,255,0.04) fill with a 1px rgba(255,255,255,0.06) hairline border, 12px radius. Absolutely NO drop shadows, NO solid opaque panels, NO glassmorphism highlight streaks, NO neon glow outlines, NO purple or cyan.
+- Extreme type contrast: one headline at 28–32px, everything else tiny at 11–12px in 55–65% grey. Thin monospaced digits.
+- Icons: monochrome 1.2px line icons, round caps, 19px. No filled icons, no circular icon chips, no gradient icons, no emoji.
+- Exactly one accent colour: muted terracotta / burnt sienna (#A8442A). Used on one element only.
+
+CONTENT — this is the home screen of "Evans", a companion app for a 68-year-old retired teacher in China. Simplified Chinese text, clean and legible. Nothing generic like "数据概览" or "功能入口".
+- Top-left tiny: 周三 · 12月3日     top-right tiny: 08:15
+- Headline (one human sentence, 30px, off-white): 今天走了 3,421 步
+- Directly under it, giant thin monospaced number "3,421" at about 64px is the main visual, with a tiny grey label under it: 比昨天多 612 步
+- A faint hairline, then two small metrics on one line, tiny labels above small values: 静息心率 72 · 睡眠 7.5 小时
+- One translucent window, inside it one 12px grey sentence and one 1.2px line icon on the left: 昨天你提到想去看老同事，要不要我提醒你？  and under it in terracotta, small text only, no button fill: 定在明天上午 10:00
+- Bottom: 4 thin line icons with 10px labels in a flat row, no rounded bar behind them: 今天 / 记忆 / 家人 / 我. Only 今天 is off-white, the rest are 40% grey.
+
+Typography must look like a well-designed real product: generous margins (24px), tight tracking on the big number, nothing centred except nothing — everything left-aligned. Text must be real Simplified Chinese characters, correctly formed, no lorem, no gibberish. Absolutely no card grid, no equal-width boxes, no shadows, no rounded 24px corners.

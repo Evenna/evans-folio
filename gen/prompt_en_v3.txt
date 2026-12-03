@@ -1,0 +1,31 @@
+Design ONE iPhone app screen as a premium, calm, harmonious UI mockup: a real iPhone 15 Pro, straight-on, fully visible on a flat #F4F2ED warm off-white canvas.
+
+GEOMETRY (exact):
+- Canvas 1024 × 1536. Device ≈ 680 px wide × 1450 px tall (height ≈ 2.13× width). ~172 px flat background each side, 40 px above and below. Never crop the device.
+- Thin titanium bezel, screen corner radius ≈ 60 px, Dynamic Island pill at top centre, iOS status bar "9:41" left and signal / wifi / battery right, home indicator at bottom. Perfectly vertical, no tilt, no shadow on the background.
+
+TEXTURE (same language as the style references):
+1. BACKGROUND PHOTOGRAPH fills the whole screen edge to edge, heavily blurred and darkened ~82%: a sunlit late-afternoon living room — sheer linen curtain, beige sofa, one green plant. Atmosphere only, never a picture on the wall.
+2. LIGHT: one huge, very soft warm glow from the upper third — sepia and dusty rose, very low saturation, falling to near-black #0A0908 at the bottom.
+3. GLASS: only ONE frosted glass panel on the screen, plus one frosted capsule strip. rgba(255,255,255,0.07), backdrop blur, a 1 px inner highlight on the top edge, 18 px radius, NO outer drop shadow. Everything else sits directly on the light with no container at all.
+4. CONTROLS: capsule and circle only.
+
+TYPOGRAPHY (copy the references' feel):
+- Neutral geometric grotesque, SF Pro / Inter-like, slightly rounded terminals.
+- Four levels only: 27 px semibold headline #F7F4EF; 27 px semibold numbers with -2% tracking; 14 px regular rgba(255,255,255,0.60); 11 px regular rgba(255,255,255,0.40).
+- Small labels stay sentence case with normal tracking — no letter-spacing, no uppercase.
+- Tight leading on the headline (1.1), airy 1.5 for body.
+
+COMPOSITION — this is the most important instruction: CALM AND HARMONIOUS, not busy. Exactly SIX information blocks, generously spaced:
+large 32–40 px vertical gaps between blocks, 24 px side margins, about 40% breathing space, one clear focal point (the three numbers), nothing competing. No section headers, no dividers, no extra rows of small print, no mini lists. If something is not in the list below, do not draw it.
+
+CONTENT — home screen of "Evans", an iPhone companion app for Jian'guo, a 68-year-old retired teacher. ENGLISH copy, short, human, correctly spelled.
+1. Status bar: 9:41
+2. Small row: "WED 3 DEC" on the left, one thin 16 px settings glyph on the right.
+3. Headline: Good afternoon, Jian'guo.   with one 11 px grey line under it: Living room · light already up
+4. A single row of THREE big numbers, generous space between them, each with an 11 px grey label beneath:  3,421 / STEPS      72 / BPM      7.5h / SLEEP
+5. One frosted capsule week strip: M T W T F S S with small dates under (1 2 3 4 5 6 7); only "WED 3" sits in a filled amber capsule, the others are 40% grey.
+6. ONE frosted glass card, wide and low: a 14 px bell line icon at the left, then "Mr. Chen called" with a second line "Yesterday · 4:12 PM" in 11 px grey, and a small amber capsule button on the right reading "OK".
+7. Bottom tabs, thin 1.5 px line icons with 11 px labels, no bar behind: Today / Memory / Family / Me. Today active off-white, others 40% grey.
+
+Left aligned, real product typography, no lorem ipsum, no invented extra words, no duplicate lines, no decorative flourishes.

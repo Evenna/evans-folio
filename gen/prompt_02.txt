@@ -1,0 +1,38 @@
+Design ONE iPhone app screen as a premium, calm, harmonious UI mockup: a real iPhone 15 Pro, straight-on, fully visible on a flat #F4F2ED warm off-white canvas.
+This is screen 02 of one coherent product, "Evans". The FIRST attached reference image is the approved screen 01 of the same app: MATCH ITS DESIGN LANGUAGE EXACTLY — same background light, same glass treatment, same type scale, same 24 px margins, same bottom tab bar with the same four tabs (Today / Memory / Family / Me) and the same icon style. Only the content changes.
+The reference photos of smart-home apps show the allowed frosted-glass language: content grouped inside soft translucent glass rows / capsules / tall glass cards with a 1 px light hairline on the top edge — calm, low contrast, nothing heavy.
+
+GEOMETRY (exact):
+- Canvas 1024 × 1536. Device ≈ 680 px wide × 1450 px tall (height ≈ 2.13× width). ~172 px flat background each side, 40 px above and below. Never crop the device.
+- Thin titanium bezel, screen corner radius ≈ 60 px, Dynamic Island pill at top centre, iOS status bar "9:41" left and signal / wifi / battery right, home indicator at bottom. Perfectly vertical, no tilt, no shadow on the background.
+
+TEXTURE (identical across all screens):
+1. BACKGROUND PHOTOGRAPH fills the whole screen edge to edge, heavily blurred and darkened ~82%: a sunlit late-afternoon living room — sheer linen curtain, beige sofa, one green plant. Atmosphere only, never a picture on the wall.
+2. LIGHT: one huge, very soft warm glow from the upper third — sepia and dusty rose, very low saturation, falling to near-black #0A0908 at the bottom.
+3. GLASS: content blocks DO sit in frosted glass frames — rounded rectangles or capsules of rgba(255,255,255,0.045), backdrop blur, and NOTHING else: no visible border, no side rim, no glow, no highlight streak; at most one 1 px line at 8% white along the top edge. The frame must read as a one-step brightness lift over the photograph, not as a white card — the blurred room behind must still be clearly visible through it. At most three frames on a screen, never nested.
+4. CONTROLS: capsule and circle only.
+
+TYPOGRAPHY (copy the references' feel):
+- Neutral geometric grotesque, SF Pro / Inter-like, slightly rounded terminals.
+- Four levels only: 27 px semibold headline #F7F4EF; 16 px medium row titles rgba(255,255,255,0.88); 14 px regular rgba(255,255,255,0.60); 11 px regular rgba(255,255,255,0.40).
+- Numbers that matter are semibold with -2% tracking. Small labels stay sentence case with normal tracking — no letter-spacing, no uppercase.
+- Tight leading on the headline (1.1), airy 1.5 for body.
+
+COMPOSITION: CALM AND HARMONIOUS, not busy. At most SIX information blocks, 32–40 px vertical gaps, 24 px side margins, about 35% breathing space, one clear focal point competing with nothing. No section headers, no divider lines, no extra rows of small print, no mini lists, no badges. If something is not listed below, do not draw it.
+
+TABS (always present, always identical to screen 01): bottom row of four thin 1.5 px line icons with 11 px labels — Today / Memory / Family / Me. The active one is off-white, the others 40% grey. No bar behind them.
+
+STATUS BAR: always "9:41" plus signal / wifi / battery.
+
+SCREEN 02 CONTENT — ENGLISH copy, short, human, correctly spelled:
+1. Status bar: 9:41
+2. Small row: "WED 3 DEC" on the left, one thin 16 px settings glyph on the right.
+3. Headline: Three things today.   with one 11 px grey line under it: Nothing else is on the list.
+4. THE FOCAL POINT — three frosted glass rows stacked with 14 px gaps, each 74 px tall, 18 px radius, low-contrast glass, generous 20 px inner padding. In every row: a 15 px grey time at the left, then the item; the item is a 16 px near-white title with one 11 px grey line under it:
+   08:15 · Woke up · recorded, 7h 32m
+   12:30 · Blood pressure pill · two pills, in 2h 15m
+   15:00 · Dr. Zhou visits · check-up at home
+   The 12:30 row is the one that must stand out: its glass is slightly warmer/lighter than the other two, a 6 px amber dot sits at its left edge, its time and the words "in 2h 15m" are warm amber, and the row is 6 px taller than the others. The other two rows stay grey and quiet.
+5. Nothing else. No buttons, no cards with photos, no progress bars, no icons inside the rows.
+
+Left aligned, real product typography, no lorem ipsum, no invented extra words, no duplicate lines, no decorative flourishes.

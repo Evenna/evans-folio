@@ -1,0 +1,25 @@
+Design ONE iPhone app screen as a high-end UI mockup, rendered as a REAL iPhone 15 Pro device photographed straight-on.
+
+FRAME & RATIO — this is critical:
+- The device is vertical, exact iPhone proportions: screen inside the bezel is 9:19.5 (like 1179×2556 px), device about 1206×2622 with a thin dark titanium bezel and small corner radius (about 55px at this scale).
+- The device stands perfectly upright, centred, and fills the FULL HEIGHT of the canvas, top edge to bottom edge, no tilt, no perspective, no floating in space.
+- Inside the screen: iOS status bar with "9:41" on the left, signal / wifi / battery glyphs on the right, and a black Dynamic Island pill at the top centre. The iOS home indicator bar at the bottom.
+- Background behind the device: flat, perfectly even, solid #F4F2ED warm off-white. Absolutely no shadow, no reflection, no floor, no gradient.
+
+VISUAL STYLE of the screen (match the style references):
+- Deep near-black warm base (#0C0B0A) with ONE large, extremely soft warm light from the upper area — sepia / amber / dusty rose, very low saturation, fading to black at the bottom.
+- A real photograph sits behind the top of the screen and is heavily blurred and darkened, so it reads as atmosphere, not as an image: an out-of-focus sunlit living-room window with sheer curtains, warm beige and brown tones.
+- Panels are either soft translucent glass (rgba white 5-7%, 1px faint light hairline, 14-18px radius, no drop shadow) or floating pill-shaped controls. Nothing looks like a dashboard card grid.
+- Type: one large headline 26-30px in off-white, tiny supporting text 11-12px in 55% grey, and very thin large numerals for the key figure. Tight tracking on the big number.
+- Icons: monochrome 1.3px line icons with round caps, 18-20px. No filled or gradient icons, no emoji, no icon circles.
+- Exactly ONE accent colour: warm amber (#C8794A). Used on one pill button and one small value only. No neon, no purple or cyan, no glow outlines.
+
+CONTENT — home screen of "Evans", a companion app for a 68-year-old retired teacher in China. Simplified Chinese, legible, correctly formed characters.
+- Under the status bar, small date: 12月3日 周三
+- Large headline: 今天挺好
+- Under it, one tiny grey line: 客厅的光已经调亮了
+- Floating glass pill row of 3 tiny stats, evenly spaced, each a small 11px grey label over a thin white value: 步数 3,421 / 心率 72 / 睡眠 7.5h
+- A glass panel with a 1.3px bell line icon at left, one 13px off-white sentence, and one amber text-only link below it (no filled button): 昨天你提到想去看老同事，要不要提醒你？  /  定在明天上午 10:00
+- Bottom: 4 thin line icons in a flat row with 10px labels: 今天 / 记忆 / 家人 / 我. Active one is off-white, the others 40% grey. No bar behind them.
+
+Everything left-aligned with 24px margins. Real product typography, no lorem ipsum, no gibberish, no extra invented text anywhere.

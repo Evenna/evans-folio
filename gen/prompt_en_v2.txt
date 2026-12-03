@@ -1,0 +1,35 @@
+Design ONE iPhone app screen as a premium, information-dense UI mockup: a real iPhone 15 Pro, straight-on, fully visible on a flat #F4F2ED warm off-white canvas.
+
+GEOMETRY (exact):
+- Canvas 1024 × 1536. Device ≈ 680 px wide × 1450 px tall (height ≈ 2.13× width). ~172 px of flat background each side, 40 px above and below. Never crop the device.
+- Thin titanium bezel, screen corner radius ≈ 60 px, Dynamic Island pill at top centre, iOS status bar "9:41" left and signal / wifi / battery right, home indicator at bottom. Perfectly vertical, no tilt, no shadow on the background.
+
+TEXTURE (four layers, exactly like the style references):
+1. BACKGROUND PHOTOGRAPH fills the whole screen edge to edge, heavily blurred (like f/1.8) and darkened ~82%: a sunlit late-afternoon living room — sheer linen curtain, beige sofa, one green plant. Depth and atmosphere only.
+2. LIGHT: one huge, very soft warm glow blooming from the upper third — sepia and dusty rose, very low saturation, falling to near-black #0A0908 at the bottom.
+3. GLASS: panels are frosted glass — rgba(255,255,255,0.07), backdrop blur, a 1 px inner highlight on the top edge, 16 px radius, absolutely NO outer drop shadow. Panels have clearly unequal sizes.
+4. CONTROLS: capsule-shaped segmented controls and 40 px round icon buttons. Nothing heavy or square.
+
+TYPOGRAPHY — copy the references' feel precisely:
+- Neutral geometric grotesque, SF Pro / Inter-like, slightly rounded terminals, crisp. Proportional figures (not monospaced-looking).
+- Exactly four levels, used strictly: 26 px semibold headline #F7F4EF, 26 px semibold big numbers with -2% tracking, 14 px regular rgba(255,255,255,0.60), 10.5 px regular rgba(255,255,255,0.40).
+- Do NOT letterspace or uppercase the small labels — they stay sentence case and normal tracking, like the references.
+- Line height tight on headlines (1.1) and airy for body (1.45).
+
+DENSITY — this screen must look like a real, busy product screen, not a poster:
+At least 9 distinct information blocks and 20+ lines of text, organised in a clear hierarchy, with only ~25% empty space. Small type groups packed close together; big numbers breathe.
+
+CONTENT — home screen of "Evans", an iPhone companion app for Jian'guo, a 68-year-old retired teacher. ENGLISH copy, short, human, correctly spelled, no gibberish.
+Top to bottom:
+1. Status bar: 9:41
+2. Small row: left "WED 3 DEC"; right a thin 16 px settings glyph.
+3. Headline: Good afternoon, Jian'guo.   under it 10.5 px grey: Living room · light already up
+4. A row of THREE big numbers, unequal spacing, each with a 10.5 px grey label under it:  3,421 / STEPS     72 / BPM     7.5h / SLEEP
+5. A frosted capsule week strip: seven days, M T W T F S S, each with a small date below (1 2 3 4 5 6 7); today "WED 3" is the only one inside a filled amber capsule, the rest are 40% grey.
+6. Section row: "This week" on the left, small grey "4 moments" on the right.
+7. A frosted glass card, unequal width, with a small blurred photo thumbnail on the left: title "Mr. Chen called", small grey line "Yesterday · 4:12 PM", and a 12 px grey line "You talked for 8 minutes".
+8. A second row inside glass: a thin bell icon, "Visit Mr. Chen — tomorrow 10:00", and a small amber capsule button reading "OK".
+9. A thin divider row of two small grey links: "12 photos added" · "2 new voice notes".
+10. Bottom tabs, thin 1.5 px line icons with 10 px labels, no bar behind: Today / Memory / Family / Me. Today active in off-white, others 40% grey.
+
+24 px side margins, left aligned. Real product typography — no lorem ipsum, no invented extra words, no duplicate lines.
