@@ -1,0 +1,36 @@
+Design ONE iPhone app screen as a real, art-directed product UI — the quality of an Apple Design Award winner. A real iPhone 15 Pro, straight-on, fully visible on a flat #EFEDE8 canvas.
+Screen 06 of one product, "Evans" (an AI companion for an elderly person). The FIRST attached reference is the approved home screen of the same app: keep ONLY its palette, its background photograph treatment, its typeface and its bottom tab bar. Everything else about composition must be designed fresh for this screen.
+The LAST TWO references are the art direction to aim for: a dark health app with a huge semicircular gauge, tick marks, metric cards with icons and big numbers with tiny deltas; and a pastel advisor app with a glowing organic orb, a row of circular metric tiles, a spotlight card with a radial ring, chat bubbles, and floating circular glass buttons. That is the level of craft: real components, real data display, asymmetric composition, one hero visual.
+
+GEOMETRY (these four numbers are the design — copy them literally): canvas 1024 × 1536. The titanium device outline is a rectangle from x = 202 to x = 822, and from y = 93 to y = 1443. That is 620 px wide and 1350 px tall — 1350 ÷ 620 = 2.18, height more than twice the width. Everything outside those four edges is flat #EFEDE8. Its two side edges are perfectly vertical and parallel; its width never grows, whatever has to fit inside. Compare it to a remote control or a boarding pass, never to a tablet or a wallet. If the proportion is not exact, ERR TALLER, never wider: a device that is too tall is simply cropped, a device that is too wide is a reject. Never cropped, no tilt, no shadow. Thin titanium bezel, 60 px screen radius, Dynamic Island, iOS status bar "9:41", home indicator.
+
+MATERIAL:
+1. BACKGROUND PHOTO of a sunlit room fills the screen, blurred ~82% and darkened; sepia / dusty-rose glow in the upper third, falling to #08080A at the bottom.
+2. GLASS: several sizes of frosted surface, rgba(255,255,255,0.05), backdrop blur, one 8% white hairline on the top edge only. No borders, no glow rims, no drop shadows. Glass is a brightness lift, never a white card.
+3. One accent only: warm amber #C98A4B, used at ONE place as the live/highlight colour (a gauge fill, an orb, a line, a dot). Everything else is off-white on grey.
+
+CRAFT RULES (this is what makes it feel designed):
+- ONE hero visual per screen, big and confident: a semicircular gauge with fine tick marks and a thin needle, or a glowing orb, or a radial ring, or a large number with an arc — as described below.
+- 2–4 glass surfaces of DIFFERENT sizes and shapes (a wide card, a narrow chip, a circle button, a bubble). Never a page of identical stacked rows.
+- Real product atoms are allowed and wanted: 44 px circular glass icon buttons at the corners, 12 px grey "View all" / "Edit" text links, small pill buttons, thin sparklines with a soft fill, 22 px numbers with an 11 px grey caption and a tiny delta arrow, chat bubbles, 1.5 px line icons.
+- Type: neutral geometric grotesque (SF/Inter-like). Levels 30 / 22 / 16 / 14 / 11. Headlines semibold, -2% tracking, tight leading. Small labels sentence case, no uppercase, no letter-spacing. Body text 55–65% grey.
+- Asymmetry and breathing room: do not centre everything in an identical column; let the hero visual and the cards sit on different axes. Keep 30–40% empty space.
+- No section dividers, no dense list of tiny print, no emoji, no coloured gradient icons, no neon outline, no purple/cyan, no stock photos inside cards.
+- Bottom tab bar always: four 1.5 px line icons with 11 px labels — Today / Memory / Family / Me; active off-white, others 40% grey, no bar behind.
+- Status bar always "9:41".
+
+SCREEN 06 — ENGLISH copy, short and human, spelled correctly:
+This screen is the summary of a phone call that just ended. The hero is a voice waveform, drawn thin and precise like an audio editor, not like a music player.
+1. Status bar: 9:41. At the very top: one 44 px circular glass button with a thin back chevron on the left, "Evans" in 12 px grey centred, one 44 px circular glass button with a thin waveform glyph on the right.
+2. Left aligned, high: "Your daughter called." at 30 px near-white semibold, and under it 14 px at 55% grey: While you were napping.
+3. HERO: one wide frosted card, full width minus 24 px margins, 24 px inner padding, 20 px radius. Inside it, top left, a 11 px grey line: 13:45 · 12 min. Across the whole card width, a VOICE WAVEFORM: about 70 thin vertical off-white bars, 1.5 px wide, 6 px apart, heights varying between 6 and 44 px with a natural speech rhythm and a few quiet gaps; opacity varies from 25% to 90%. A single 1.5 px amber #C98A4B playhead line crosses the waveform at about 55% of its width — this is the ONE amber element on the screen. Nothing else in the card.
+4. Under the card, three key points, 34 px apart, left aligned, no card around them, no dividers. Each has a 11 px grey time on the left in a 34 px column and, to its right, a 16 px near-white title with one 11 px grey line under it:
+   12:04  Dinner on Sunday — she is coming at noon
+   12:07  Wednesday, no breakfast — blood test at eight
+   12:11  Piano recital, 14 Dec — bring your camera
+5. Then ONE quote, set apart as typography, not as a card: a 1 px off-white vertical rule at 18% opacity on the left, 2 px of gap, then two lines of 15 px text at 70% grey with natural quote marks: “Don’t cook. I’ll bring the soup.” and under it, 11 px grey: Her words, kept.
+6. At the bottom, above the tab bar, one 12 px grey text link, left aligned: Save all to Memory.
+7. Bottom tab bar: Today / Memory / Family / Me, Today active.
+Do not add a contact photo, an avatar, a phone handset icon, a play button, a second waveform, or a fourth point.
+
+Left aligned product typography, no lorem ipsum, no extra invented text, no duplicated lines.
