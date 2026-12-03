@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evans · 手机端 UI 架构</title>
+<title>Evans · 手机端 UI 架构 v2</title>
 <style>
   :root{
     --bg:#0C0B0A; --ink:#F4F1EC; --dim:rgba(244,241,236,.58); --faint:rgba(244,241,236,.34);
@@ -32,35 +32,32 @@
   strong{color:var(--ink);font-weight:500}
   .quiet{color:var(--faint);font-size:12px}
 
-  /* tabs */
-  .tabs{display:flex;gap:26px;margin:16px 0 6px;flex-wrap:wrap}
-  .tab{}
-  .tab b{display:block;font-size:15px;font-weight:500;letter-spacing:-.01em}
+  .tabs{display:flex;gap:22px;margin:16px 0 6px;flex-wrap:wrap}
+  .tab b{display:block;font-size:14.5px;font-weight:500;letter-spacing:-.01em}
   .tab span{display:block;font-size:11px;color:var(--faint);margin-top:3px}
 
-  /* screens */
   ol.screens{list-style:none}
   ol.screens li{
     display:grid;grid-template-columns:52px 1fr;gap:0 14px;
     padding:16px 0;border-bottom:1px solid var(--line);
   }
   ol.screens li:first-child{border-top:1px solid var(--line)}
+  ol.screens.sub li{padding:13px 0}
   .no{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:2px}
   .no em{display:block;font-style:normal;font-size:10.5px;color:rgba(244,241,236,.24);margin-top:3px}
   .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
   .nm{font-size:15px;font-weight:500;letter-spacing:-.01em}
+  ol.sub .nm{font-size:14px}
   .red{width:5px;height:5px;background:#B4352C;display:inline-block;margin-bottom:2px}
   .body{font-size:12.5px;color:var(--dim);margin-top:7px}
   .act{font-size:11.5px;color:var(--faint);margin-top:6px}
   .act b{color:rgba(192,112,63,.92);font-weight:400}
 
-  /* loops */
   .loop{margin:18px 0 0}
   .loop h3{font-size:13.5px;font-weight:500;margin-bottom:6px}
   .loop h3 i{font-style:normal;color:var(--faint);font-weight:400;font-size:11px;margin-left:7px}
   .loop p{font-size:12.5px;margin:0}
 
-  /* layers */
   .layers{margin-top:8px}
   .layer{padding:16px 0;border-bottom:1px solid var(--line)}
   .layer:first-child{border-top:1px solid var(--line)}
@@ -75,7 +72,6 @@
   ul.rules li{font-size:12.5px;color:var(--dim);padding:7px 0;border-bottom:1px solid rgba(244,241,236,.05)}
   ul.rules li::before{content:"";display:inline-block;width:3px;height:3px;background:rgba(192,112,63,.8);border-radius:50%;margin-right:10px;vertical-align:2px}
 
-  /* count */
   .count{display:flex;gap:34px;flex-wrap:wrap;margin-top:14px}
   .count div span{display:block;font-size:11px;color:var(--faint)}
   .count div b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:2px}
@@ -88,28 +84,29 @@
   @media(max-width:520px){
     body{padding:40px 18px 72px}
     h1{font-size:25px}
-    .tabs{gap:18px}
+    .tabs{gap:16px}
     ol.screens li{grid-template-columns:44px 1fr;gap:0 10px}
   }
 </style>
 </head>
 <body>
 <main>
-  <div class="kicker">EVANS · 手机端 · 文字设计稿 v1 · 2026.12</div>
-  <h1>一天，十一个画面。</h1>
-  <p class="lede">手机端不是功能大全，是一天的证据链：Evans 在物理世界看见、听见了什么，手机把它变成你能看懂、能一键确认、能连回家人的十一个画面。</p>
+  <div class="kicker">EVANS · 手机端 · 文字设计稿 v2 · 18 屏 · 2026.12</div>
+  <h1>它看见的、它做的、它记得的。</h1>
+  <p class="lede">v1 只有 11 页，只覆盖了「陪伴」，漏了论文里的多设备调度、叙事补全访谈和人格养成。补齐到 18 屏 / 5 个 tab —— 手机端不是功能大全，是 Evans 三件事的可见面。</p>
   <p class="lede" style="margin-top:14px">三条不做：不做九宫格功能入口，不做数据面板，不做超过两层的菜单。</p>
 
-  <h2>结构 · 四个 tab</h2>
+  <h2>结构 · 五个 tab，十八屏</h2>
   <div class="tabs">
-    <div class="tab"><b>Today 今天</b><span>01 · 02 · 03 · 04 · 10</span></div>
-    <div class="tab"><b>Memory 记忆</b><span>05 · 06 · 07 · 08</span></div>
-    <div class="tab"><b>Family 家人</b><span>09</span></div>
-    <div class="tab"><b>Me</b><span>11</span></div>
+    <div class="tab"><b>Today 今天</b><span>01 · 02 · 05 · 06 · 10</span></div>
+    <div class="tab"><b>Do 做事</b><span>03 · 04 · 11 · 12</span></div>
+    <div class="tab"><b>Memory 记忆</b><span>07 · 08 · 09 · 13</span></div>
+    <div class="tab"><b>Family 家人</b><span>14 · 15</span></div>
+    <div class="tab"><b>Me 我</b><span>16</span></div>
   </div>
-  <p>家人和我各只有一页：老人不需要管理，只需要看一眼就能打电话、看一眼就知道机器还好着。十一页沿一天排开，页 5 的斜轴就是这根时间线，三个红方块是 08:15、13:45、21:00。</p>
+  <p>另有两个全屏态：<strong>17 说话</strong>（语音）、<strong>18 第一次见面</strong>（配对）。页 5 排法：11 块主尺寸沿斜轴当一天，7 块副尺寸做右下小阶梯，18 块全部上页。</p>
 
-  <h2>十一个页面</h2>
+  <h2>十一个时刻 · 主斜轴</h2>
   <ol class="screens">
     <li>
       <div class="no">01<em>06:40</em></div>
@@ -128,15 +125,23 @@
       </div>
     </li>
     <li>
-      <div class="no">03<em>10:30</em></div>
+      <div class="no">03<em>10:05</em></div>
       <div>
-        <div class="hd"><span class="nm">它开口的那一刻</span></div>
-        <div class="body">一句大字，一句理由：「你昨天说过想再去一次颐和园」，两个胶囊：现在说 / 待会儿。</div>
-        <div class="act"><b>二选一</b>。主动说话必须给出为什么，否则就是骚扰</div>
+        <div class="hd"><span class="nm">一句话就办了</span></div>
+        <div class="body">大字「想喝杯水。」+「说一句，或者挑一件」+ 三个胶囊：递杯水 / 准备出门 / 睡前关灯。</div>
+        <div class="act"><b>说一句</b> → 进 04。全部 18 屏唯一以命令为主的页面，但三件事都是它替你想到的</div>
       </div>
     </li>
     <li>
-      <div class="no">04<em>12:30</em></div>
+      <div class="no">04<em>10:06</em></div>
+      <div>
+        <div class="hd"><span class="nm">正在做 · 递一杯水</span></div>
+        <div class="body">三段编排序列：底盘移动·客厅 → 机械臂抓取·厨房 → 递到你手边。当前步高亮，「还有 40 秒」，右下「中止」。</div>
+        <div class="act">完成后原地变「已递到 · 10:07」。<b>让老人看见机器人在干什么，并且随时能停</b></div>
+      </div>
+    </li>
+    <li>
+      <div class="no">05<em>12:30</em></div>
       <div>
         <div class="hd"><span class="nm">服药 · 一次确认</span></div>
         <div class="body">药名，两粒，一个实心赭色「吃了」，一行小字「没吃，叫我女儿」。</div>
@@ -144,7 +149,7 @@
       </div>
     </li>
     <li>
-      <div class="no">05<em>13:45</em></div>
+      <div class="no">06<em>13:45</em></div>
       <div>
         <div class="hd"><span class="nm">纪要 · 刚挂的那通电话</span><span class="red"></span></div>
         <div class="body">三句要点：周末回来吃饭 / 周三体检要空腹 / 外孙钢琴比赛 12.14。下面三条原话。</div>
@@ -152,15 +157,15 @@
       </div>
     </li>
     <li>
-      <div class="no">06<em>16:00</em></div>
+      <div class="no">07<em>16:00</em></div>
       <div>
         <div class="hd"><span class="nm">记忆收件箱</span></div>
-        <div class="body">一句被摘出来的原话，加来源：10.28 · 客厅聊天。两个动作：留住 / 不用记。</div>
+        <div class="body">一句被摘出来的原话，加来源：10.28 · 客厅。两个动作：留住 / 不用记。</div>
         <div class="act"><b>一次一条</b>。删就是删，没有回收站</div>
       </div>
     </li>
     <li>
-      <div class="no">07<em>17:30</em></div>
+      <div class="no">08<em>17:30</em></div>
       <div>
         <div class="hd"><span class="nm">自传 · 第 5 章在写</span></div>
         <div class="body">六十年，写下 41 篇：童年·保定 12，求学·清华 9，教书·三十年 14，退休·现在 6。一行：昨晚整理了 3 段 1978 年的录音，等你确认。</div>
@@ -168,19 +173,11 @@
       </div>
     </li>
     <li>
-      <div class="no">08<em>18:40</em></div>
+      <div class="no">09<em>18:40</em></div>
       <div>
         <div class="hd"><span class="nm">一篇记忆 · 1978</span></div>
         <div class="body">日期地点一行，他的一句话当标题，照片铺底，三行正文，一个待补的空：「这段是哪一年？」</div>
         <div class="act"><b>补一个空</b> / 听原声。每篇只留一个空，他才愿意往下写</div>
-      </div>
-    </li>
-    <li>
-      <div class="no">09<em>19:20</em></div>
-      <div>
-        <div class="hd"><span class="nm">家人 · 关系图谱</span></div>
-        <div class="body">十一个人，三层：家人 3，亲友 5，熟人 3。最近：女儿 2 天前，王叔 昨天。</div>
-        <div class="act"><b>点一个人</b>弹出半屏卡片：打电话 / 看共同记忆</div>
       </div>
     </li>
     <li>
@@ -196,27 +193,90 @@
       <div>
         <div class="hd"><span class="nm">家里 · 二十台，都在</span></div>
         <div class="body">20 台在线，0 台离线，四组：随身 68%，手表 42%，家居 客厅灯 22.4℃，医疗 血压计今晨同步。右上角一颗「守护」开关。</div>
-        <div class="act"><b>点一组</b>展开；智能守护并入这一页</div>
+        <div class="act"><b>点一组</b>展开成房间视图；智能守护并入这一页</div>
       </div>
     </li>
   </ol>
-  <p class="quiet" style="margin-top:14px">另有两个浮层不占页：账户与家属可见范围（3/5 项可看）、Evans 说话的语音态。要出图就是 13 张。</p>
 
-  <h2>三条主循环</h2>
+  <h2>七个屏 · 不绑时刻</h2>
+  <ol class="screens sub">
+    <li>
+      <div class="no">12</div>
+      <div>
+        <div class="hd"><span class="nm">十五个场景</span></div>
+        <div class="body">论文里的 15 个核心场景，做成 5×3 清单，不是卡片墙：访客到访 / 一个人吃饭 / 睡前 / 出门前 / 争吵后 / 独处……</div>
+        <div class="act">选一个 → 它照这套分寸改变自己在场的方式，不执行任务</div>
+      </div>
+    </li>
+    <li>
+      <div class="no">13</div>
+      <div>
+        <div class="hd"><span class="nm">它来问你 · 叙事补全</span></div>
+        <div class="body">一张旧照片当引子：「这张是在保定拍的？那年你多大。」两个胶囊：说一句 / 跳过。</div>
+        <div class="act"><b>一次只问一个</b>，问完就走。这是自传真正的入口——不让他写作，只让他回答</div>
+      </div>
+    </li>
+    <li>
+      <div class="no">14</div>
+      <div>
+        <div class="hd"><span class="nm">家人 · 关系图谱</span></div>
+        <div class="body">十一个人，三层：家人 3，亲友 5，熟人 3。最近：女儿 2 天前，王叔 昨天。</div>
+        <div class="act"><b>点一个人</b>弹出半屏卡片</div>
+      </div>
+    </li>
+    <li>
+      <div class="no">15</div>
+      <div>
+        <div class="hd"><span class="nm">一个人 · 女儿李明</span></div>
+        <div class="body">每周 3 次通话 · 最近 2 天前，共同记忆 128 条，三颗胶囊：打给她 / 看她能看什么 / 一起回忆。下面一行：她能看到 风险 / 设备 / 纪要 / 位置。</div>
+        <div class="act"><b>家属可见范围就在这里改</b>，不单独做设置页</div>
+      </div>
+    </li>
+    <li>
+      <div class="no">16</div>
+      <div>
+        <div class="hd"><span class="nm">它与我的分寸</span></div>
+        <div class="body">八维人格：主动性 / 节奏 / 话语密度 / 结构性 / 温暖度 / 共情深度 / 正式度 / 俏皮度，用八条细横线而不是雷达图。下面：这周它选择不打扰你 14 次，你纠正过它 2 次。</div>
+        <div class="act"><b>让「千人千面」看得见、可调，也能感到它克制</b></div>
+      </div>
+    </li>
+    <li>
+      <div class="no">17</div>
+      <div>
+        <div class="hd"><span class="nm">说话 · 语音态</span><span class="quiet">全屏态</span></div>
+        <div class="body">一条柔光波形 + 它正在说的一句（最多两行）+ 底部一颗「打断」。没有历史列表，没有键盘。</div>
+        <div class="act">对着它说话时，屏幕上不该出现任何别的东西</div>
+      </div>
+    </li>
+    <li>
+      <div class="no">18</div>
+      <div>
+        <div class="hd"><span class="nm">第一次见面 · 配对</span><span class="quiet">只出现一次</span></div>
+        <div class="body">手机碰一下桌上的 Evans，三步：戴上 / 说一句话采声纹 / 把家人拉进来。三步同屏，三个小圆点表示进度。</div>
+        <div class="act">唯一允许出现说明文字的一页，因为只出现一次</div>
+      </div>
+    </li>
+  </ol>
+
+  <h2>四条主循环</h2>
   <div class="loop">
     <h3>一天<i>低打扰</i></h3>
-    <p>06:40 打开看今天 → 08:15 三件事 → 12:30 服药确认 → 21:00 回看。手机端一天只主动叫他三次。</p>
+    <p>06:40 打开看今天 → 08:15 三件事 → 12:30 服药确认 → 21:00 回看。一天只主动叫他三次。</p>
   </div>
   <div class="loop" style="margin-top:22px">
-    <h3>它开口<i>核心</i></h3>
-    <p>佩戴端听见或看见 → 云端判断「这件事他会在意」 → 手机推一张卡 → 他二选一 → 结果写回记忆。没回应，20 分钟后再来一次；还是没有，通知女儿。<strong>沉默不是失败，沉默是交给家人。</strong></p>
+    <h3>它开口<i>分寸感引擎</i></h3>
+    <p>听见或看见 → 三维判断（场景 / 情绪 / 身边是谁）→「该不该说」→ 该说才推一张卡 → 他二选一 → 写回记忆；不该说就进沉默记录，16 里能看到「这周它忍住了 14 次」。</p>
   </div>
   <div class="loop" style="margin-top:22px">
-    <h3>一通电话之后</h3>
-    <p>通话结束 → 转写加摘要 → 05 纪要 → 要点进 02 日程 → 原话进记忆库。周末女儿回家前，02 会自己多出一条。</p>
+    <h3>让它做事<i>DOA 调度</i></h3>
+    <p>一句话 → 任务编排器拆子任务 → 每步找设备（底盘 / 机械臂 / 空调 / 门锁 / 车）→ 04 显示进度与当前设备 → 可中止 → 完成写回 10 的时间线。</p>
+  </div>
+  <div class="loop" style="margin-top:22px">
+    <h3>记忆生长<i>叙事主权</i></h3>
+    <p>听见一句 → 07 收件箱（他决定留不留）→ 留下进 09 一篇 → 缺的年份由 13 来补 → 攒够进 08 一章。他随时能删，删就是删。</p>
   </div>
 
-  <h2>逻辑架构 · 三层</h2>
+  <h2>逻辑架构 · 三层，四个引擎</h2>
   <div class="layers">
     <div class="layer">
       <b>佩戴端<i>看见与听见</i></b>
@@ -226,49 +286,51 @@
       </ul>
     </div>
     <div class="layer">
-      <b>云端<i>看懂与记住</i></b>
+      <b>云端<i>看懂、记住、调度</i></b>
       <ul>
         <li>记忆原子 <code>时间 + 地点 + 谁 + 原话 + 置信度</code></li>
         <li>关系图 <code>人 + 亲疏层 + 最近联系</code></li>
-        <li>主动引擎 <code>触发条件 + 理由（必带）+ 打扰预算（每天 ≤ 3）</code></li>
+        <li>分寸感引擎 <code>场景 + 情绪 + 关系 → 介入 / 沉默</code>，带理由与每天 ≤ 3 的预算</li>
+        <li>任务编排器 <code>意图 → 子任务 → 设备 → 依赖与冲突仲裁</code></li>
         <li>守护规则 <code>未归 / 未服药 / 异常</code> → 本人 → 老伴 → 女儿</li>
+        <li>人格向量 <code>8 维，由显式反馈与行为反向更新</code></li>
       </ul>
     </div>
     <div class="layer">
       <b>手机端<i>看懂并一键决定</i></b>
       <ul>
-        <li>只做三件事：看见（只读画面）、确认（一次点击）、连回人（电话 / 转家人）</li>
+        <li>只做四件事：看见、确认、让它做事、连回人</li>
         <li>不做设置迷宫，不做数据面板</li>
       </ul>
     </div>
   </div>
 
-  <h2>十一页通用约束</h2>
+  <h2>十八屏通用约束</h2>
   <ul class="rules">
-    <li>一屏 = 一句话 + 一个数字 + 一个动作</li>
+    <li>一屏 = 一句话 + 一个数字（或一个序列）+ 一个动作</li>
     <li>一屏最多一块磨砂玻璃，只有赭色一个强调色</li>
     <li>可点区域 ≥ 56px，一屏信息块 ≤ 7 个</li>
     <li>小字不全大写、不拉字距，正文 55–65% 灰</li>
-    <li>文案是人话：「今天只有三件事」，不写「日程概览」</li>
+    <li>文案是人话：「今天只有三件事」「想喝杯水。」</li>
   </ul>
 
   <h2>图的数量</h2>
   <div class="count">
-    <div><b>11</b><span>正式界面图（01 已完成）</span></div>
-    <div><b>≈¥50</b><span>含每张 3 个候选</span></div>
-    <div><b>13</b><span>连两个浮层一起出</span></div>
+    <div><b>18</b><span>正式界面图（01 已完成）</span></div>
+    <div><b>54</b><span>生成次数（每张 3 候选）</span></div>
+    <div><b>≈¥95</b><span>含定稿重出与返工</span></div>
   </div>
 
-  <h2>与原十一块相比，改了什么</h2>
+  <h2>与最早十一块相比</h2>
   <table>
     <tr><td class="strike">全部功能 · 六块</td><td>删。九宫格入口是后台语言，正是「AI 味」的来源</td></tr>
-    <tr><td class="strike">财务管家 · 12 月</td><td>降级为今天页里一行小字。天天给老人看余额是压力</td></tr>
-    <tr><td>智能守护 · 近 7 天</td><td>并入 11 设备页：一颗守护开关 + 一行「近 7 天没有异常」</td></tr>
-    <tr><td>设备 / 关系图谱 / 日程 / 自传 / 纪要 / 回看</td><td>保留 → 11 / 09 / 02 / 07 / 05 / 10</td></tr>
-    <tr><td>—</td><td>新增 03 它开口、04 服药、06 记忆收件箱、08 一篇记忆。这四块才解释 AI 到底做了什么</td></tr>
+    <tr><td class="strike">财务管家 · 12 月</td><td>删页面，降为今天页里一行小字</td></tr>
+    <tr><td>智能守护 · 近 7 天</td><td>并入 11 家里：一颗守护开关 + 一行「近 7 天没有异常」</td></tr>
+    <tr><td>设备 / 关系图谱 / 日程 / 自传 / 纪要 / 回看</td><td>→ 11 / 14 / 02 / 08 / 06 / 10</td></tr>
+    <tr><td>—</td><td>新增 8 块：03 一句话就办了、04 正在做、12 十五个场景、13 它来问你、15 一个人、16 它与我的分寸、17 说话、18 第一次见面</td></tr>
   </table>
 
-  <footer>EVANS · 手机端 UI 架构 v1 · 2026.12.04 · 定稿基准 = 屏 01</footer>
+  <footer>EVANS · 手机端 UI 架构 v2 · 2026.12.04 · 18 屏 · 定稿基准 = 屏 01</footer>
 </main>
 </body>
 </html>
