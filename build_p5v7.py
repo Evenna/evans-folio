@@ -83,19 +83,14 @@ for hh in range(6, 23):
     o.append(f'        <line x1="{hx(hh):.2f}" y1="{y:.2f}" x2="{hx(hh):.2f}" y2="{y + L:.2f}"/>')
 o.append('      </g>')
 for hh in range(6, 23, 2):
-    o.append(f'      <text class="hr" x="{hx(hh):.2f}" y="{ay(hx(hh)) - .95:.2f}">{hh:02d}</text>')
+    o.append(f'      <text class="hr" x="{hx(hh):.2f}" y="{ay(hx(hh)) - 1.75:.2f}">{hh:02d}</text>')
 for hh, lab in NODES:
     x, y = hx(hh), ay(hx(hh))
     o.append(f'      <rect x="{x - 1.05:.2f}" y="{y - 1.05:.2f}" width="2.1" height="2.1" fill="#B4352C"/>')
     if lab == '13:45':
-        o.append(f'      <text class="tm" x="{x - 1.45:.2f}" y="{y + .55:.2f}" text-anchor="end">{lab}</text>')
+        o.append(f'      <text class="tm" x="{x - 2.2:.2f}" y="{y + .55:.2f}" text-anchor="end">{lab}</text>')
     else:
-        o.append(f'      <text class="tm" x="{x + 1.45:.2f}" y="{y + .55:.2f}">{lab}</text>')
-for i, cx in enumerate(AXO_X):                    # 四端 → 轴的短引出线
-    ctop = ay(cx + AXO_W) - 3.4 - 13.4
-    mid = cx + AXO_W / 2
-    o.append(f'      <line x1="{mid:.2f}" y1="{ctop + 13.4:.2f}" x2="{mid:.2f}" y2="{ay(mid) - .6:.2f}" '
-             f'stroke="#16140F" stroke-width=".16" stroke-dasharray="1.2 .9"/>')
+        o.append(f'      <text class="tm" x="{x + 2.2:.2f}" y="{y + .55:.2f}">{lab}</text>')
 o.append('    </svg>')
 
 # —— 标题
@@ -169,8 +164,8 @@ css = '''/* ===== p5 v7 · 白纸图纸页 ===== */
 .p5p .pad{overflow:visible}
 .ax-svg{position:absolute;left:0;top:0;width:297mm;height:132mm;overflow:visible;z-index:1}
 .ax-svg text.hr{font-size:1.28mm;fill:#6B665E;text-anchor:middle;letter-spacing:.05em;
-  paint-order:stroke;stroke:#F7F6F2;stroke-width:.6px;font-variant-numeric:tabular-nums}
-.ax-svg text.tm{font-size:1.15mm;fill:#B4352C;letter-spacing:.04em;paint-order:stroke;stroke:#F7F6F2;stroke-width:.6px}
+  font-variant-numeric:tabular-nums}
+.ax-svg text.tm{font-size:1.15mm;fill:#B4352C;letter-spacing:.04em}
 .ttl{position:absolute;left:12mm;top:10.5mm;width:118mm;z-index:4}
 .vk{font-size:1.3mm;letter-spacing:.3em;color:#8E887E;text-transform:uppercase}
 .ttl h2{font-size:10.2mm;font-weight:400;letter-spacing:-.01em;line-height:1;margin:2.2mm 0 0}
