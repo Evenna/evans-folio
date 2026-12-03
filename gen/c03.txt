@@ -1,0 +1,11 @@
+1. Status bar: 9:41
+2. Small row: "10:05" at the left in 11 px grey, one thin 16 px microphone glyph at the right.
+3. Headline: Already done.   with one 11 px grey line under it: You only said it once.
+4. A frosted glass capsule, full width, 78 px tall, 18 px radius, with 22 px inner padding. Inside it, at the left, a small amber waveform of thin 2 px vertical bars (the only amber on the screen); then the spoken sentence in 16 px near-white with a soft wrap over two lines: “Water the balcony plants, and find me a plumber.” The glass is the same subtle brightness lift as before, the room still visible through it.
+5. Below, one wide frosted glass frame, 24 px inner padding, holding three quiet completed steps, 40 px apart, each with a thin off-white 1.5 px check mark and one 14 px line:
+   Balcony plants watered · just now
+   Plumber coming Thursday, 9:00
+   Reminder saved for Wednesday night
+   All three checks are off-white, never amber.
+6. One 11 px grey line at the bottom, 40 px above the tab bar: Nobody had to ask twice.
+Do not add a progress spinner, a robot picture, a photo thumbnail, buttons, or a fifth row.

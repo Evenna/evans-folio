@@ -1,0 +1,40 @@
+Design ONE iPhone app screen as a premium, calm, harmonious UI mockup: a real iPhone 15 Pro, straight-on, fully visible on a flat #F4F2ED warm off-white canvas.
+This is screen 03 of one coherent product, "Evans". The FIRST attached reference image is the approved screen 01 of the same app: MATCH ITS DESIGN LANGUAGE EXACTLY — same background light, same glass treatment, same type scale, same 24 px margins, same bottom tab bar with the same four tabs (Today / Memory / Family / Me) and the same icon style. Only the content changes.
+The reference photos of smart-home apps show the allowed frosted-glass language: content grouped inside soft translucent glass rows / capsules / tall glass cards with a 1 px light hairline on the top edge — calm, low contrast, nothing heavy.
+
+GEOMETRY (exact):
+- Canvas 1024 × 1536. Device ≈ 680 px wide × 1450 px tall (height ≈ 2.13× width). ~172 px flat background each side, 40 px above and below. Never crop the device.
+- Thin titanium bezel, screen corner radius ≈ 60 px, Dynamic Island pill at top centre, iOS status bar "9:41" left and signal / wifi / battery right, home indicator at bottom. Perfectly vertical, no tilt, no shadow on the background.
+
+TEXTURE (identical across all screens):
+1. BACKGROUND PHOTOGRAPH fills the whole screen edge to edge, heavily blurred and darkened ~82%: a sunlit late-afternoon living room — sheer linen curtain, beige sofa, one green plant. Atmosphere only, never a picture on the wall.
+2. LIGHT: one huge, very soft warm glow from the upper third — sepia and dusty rose, very low saturation, falling to near-black #0A0908 at the bottom.
+3. GLASS: content blocks DO sit in frosted glass frames — rounded rectangles or capsules of rgba(255,255,255,0.045), backdrop blur, and NOTHING else: no visible border, no side rim, no glow, no highlight streak; at most one 1 px line at 8% white along the top edge. The frame must read as a one-step brightness lift over the photograph, not as a white card — the blurred room behind must still be clearly visible through it. At most three frames on a screen, never nested.
+4. CONTROLS: capsule and circle only.
+
+TYPOGRAPHY (copy the references' feel):
+- Neutral geometric grotesque, SF Pro / Inter-like, slightly rounded terminals.
+- Four levels only: 27 px semibold headline #F7F4EF; 16 px medium row titles rgba(255,255,255,0.88); 14 px regular rgba(255,255,255,0.60); 11 px regular rgba(255,255,255,0.40).
+- Numbers that matter are semibold with -2% tracking. Small labels stay sentence case with normal tracking — no letter-spacing, no uppercase.
+- Tight leading on the headline (1.1), airy 1.5 for body.
+
+COMPOSITION: CALM AND HARMONIOUS, not busy. At most SIX information blocks, 32–40 px vertical gaps, 24 px side margins, about 35% breathing space, one clear focal point competing with nothing. No section headers, no divider lines, no extra rows of small print, no mini lists, no badges. If something is not listed below, do not draw it.
+
+TABS (always present, always identical to screen 01): bottom row of four thin 1.5 px line icons with 11 px labels — Today / Memory / Family / Me. The active one is off-white, the others 40% grey. No bar behind them.
+
+STATUS BAR: always "9:41" plus signal / wifi / battery.
+
+SCREEN 03 CONTENT — ENGLISH copy, short, human, correctly spelled:
+1. Status bar: 9:41
+2. Small row: "10:05" at the left in 11 px grey, one thin 16 px microphone glyph at the right.
+3. Headline: Already done.   with one 11 px grey line under it: You only said it once.
+4. A frosted glass capsule, full width, 78 px tall, 18 px radius, with 22 px inner padding. Inside it, at the left, a small amber waveform of thin 2 px vertical bars (the only amber on the screen); then the spoken sentence in 16 px near-white with a soft wrap over two lines: “Water the balcony plants, and find me a plumber.” The glass is the same subtle brightness lift as before, the room still visible through it.
+5. Below, one wide frosted glass frame, 24 px inner padding, holding three quiet completed steps, 40 px apart, each with a thin off-white 1.5 px check mark and one 14 px line:
+   Balcony plants watered · just now
+   Plumber coming Thursday, 9:00
+   Reminder saved for Wednesday night
+   All three checks are off-white, never amber.
+6. One 11 px grey line at the bottom, 40 px above the tab bar: Nobody had to ask twice.
+Do not add a progress spinner, a robot picture, a photo thumbnail, buttons, or a fifth row.
+
+Left aligned, real product typography, no lorem ipsum, no invented extra words, no duplicate lines, no decorative flourishes.
