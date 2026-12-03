@@ -41,10 +41,27 @@ def cut(src, dst, ratio=RATIO):
     A = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3))
     out = Image.fromarray(np.dstack([np.array(im), np.array(A)]), 'RGBA').crop((x0, y0, x1 + 1, y1 + 1))
     w, h = out.size
-    nh = int(round(w * ratio))
-    out = out.resize((w, nh), Image.LANCZOS)
+    raw = h / w
+    # NEVER stretch more than 2%: an 11% vertical stretch turns every circle into
+    # an egg and every glyph tall/thin (user 2026-12-04: "整体都有一点拉长 ... 圈画不圆").
+    # Taller-than-target is free: crop the height. Shorter-than-target cannot be fixed
+    # without distortion -> reject the candidate and regenerate.
+    if raw >= ratio:
+        nh = int(round(w * ratio))
+        top = (h - nh) // 2
+        out = out.crop((0, top, w, top + nh))
+        if raw - ratio > 0.06:
+            print(f'!! raw {raw:.3f} is far taller than {ratio} — check nothing got cut '
+                  f'(trimmed {h - nh}px, {(h-nh)/h*100:.1f}% of height)')
+    elif raw >= ratio * 0.98:
+        nh = int(round(w * ratio))
+        out = out.resize((w, nh), Image.LANCZOS)
+        print(f'   nudged {(ratio/raw-1)*100:.1f}% taller (below 2%, invisible)')
+    else:
+        raise SystemExit(f'REJECT {src}: raw_ratio={raw:.3f}, would need '
+                         f'{(ratio/raw-1)*100:.1f}% vertical stretch. Regenerate taller.')
     out.save(dst)
-    return out.size, h / w
+    return out.size, raw
 
 
 if __name__ == '__main__':
