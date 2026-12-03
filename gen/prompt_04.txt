@@ -1,0 +1,32 @@
+Design ONE iPhone app screen as a real, art-directed product UI — the quality of an Apple Design Award winner. A real iPhone 15 Pro, straight-on, fully visible on a flat #EFEDE8 canvas.
+Screen 04 of one product, "Evans" (an AI companion for an elderly person). The FIRST attached reference is the approved home screen of the same app: keep ONLY its palette, its background photograph treatment, its typeface and its bottom tab bar. Everything else about composition must be designed fresh for this screen.
+The LAST TWO references are the art direction to aim for: a dark health app with a huge semicircular gauge, tick marks, metric cards with icons and big numbers with tiny deltas; and a pastel advisor app with a glowing organic orb, a row of circular metric tiles, a spotlight card with a radial ring, chat bubbles, and floating circular glass buttons. That is the level of craft: real components, real data display, asymmetric composition, one hero visual.
+
+GEOMETRY: canvas 1024 × 1536. The device is TALL and NARROW: ≈620 × 1350 px (height = 2.18 × width), only ~60% of the canvas width, centred, ~200 px flat margin each side, ~90 px above and below. Clearly elongated — closer to a remote control than to a tablet. If the proportion is not exact, ERR TALLER, never wider. Never cropped, no tilt, no shadow. Thin titanium bezel, 60 px screen radius, Dynamic Island, iOS status bar "9:41", home indicator.
+
+MATERIAL:
+1. BACKGROUND PHOTO of a sunlit room fills the screen, blurred ~82% and darkened; sepia / dusty-rose glow in the upper third, falling to #08080A at the bottom.
+2. GLASS: several sizes of frosted surface, rgba(255,255,255,0.05), backdrop blur, one 8% white hairline on the top edge only. No borders, no glow rims, no drop shadows. Glass is a brightness lift, never a white card.
+3. One accent only: warm amber #C98A4B, used at ONE place as the live/highlight colour (a gauge fill, an orb, a line, a dot). Everything else is off-white on grey.
+
+CRAFT RULES (this is what makes it feel designed):
+- ONE hero visual per screen, big and confident: a semicircular gauge with fine tick marks and a thin needle, or a glowing orb, or a radial ring, or a large number with an arc — as described below.
+- 2–4 glass surfaces of DIFFERENT sizes and shapes (a wide card, a narrow chip, a circle button, a bubble). Never a page of identical stacked rows.
+- Real product atoms are allowed and wanted: 44 px circular glass icon buttons at the corners, 12 px grey "View all" / "Edit" text links, small pill buttons, thin sparklines with a soft fill, 22 px numbers with an 11 px grey caption and a tiny delta arrow, chat bubbles, 1.5 px line icons.
+- Type: neutral geometric grotesque (SF/Inter-like). Levels 30 / 22 / 16 / 14 / 11. Headlines semibold, -2% tracking, tight leading. Small labels sentence case, no uppercase, no letter-spacing. Body text 55–65% grey.
+- Asymmetry and breathing room: do not centre everything in an identical column; let the hero visual and the cards sit on different axes. Keep 30–40% empty space.
+- No section dividers, no dense list of tiny print, no emoji, no coloured gradient icons, no neon outline, no purple/cyan, no stock photos inside cards.
+- Bottom tab bar always: four 1.5 px line icons with 11 px labels — Today / Memory / Family / Me; active off-white, others 40% grey, no bar behind.
+- Status bar always "9:41".
+
+SCREEN 04 — ENGLISH copy, short and human, spelled correctly:
+This screen shows a robot currently doing a task, and it must feel calm and stoppable — a progress instrument, not a control console.
+1. Status bar: 9:41. At the very top: one 44 px circular glass button with a thin back chevron on the left, "Evans" in 12 px grey centred, one 44 px circular glass button with a thin pause glyph on the right.
+2. A short headline, left aligned, sitting high: "Bringing you water." with a second line one step smaller and dimmer: It is on its way.
+3. HERO, centred, about 300 px across: a thin radial progress ring. Off-white 1.5 px track, and an amber #C98A4B arc that has travelled just over half the circle, with a fine 1.5 px off-white tick mark at every 30 degrees. Inside the ring: the number "40" in 34 px off-white with −2% tracking, and under it, 11 px grey, "seconds left". Nothing else inside the ring.
+4. Below the ring, a three-step sequence on a thin 1 px vertical off-white line (15% opacity), each step 40 px apart. Step one is finished: a 22 px glass dot with a small off-white check, title "Base moves" 15 px, subtitle 11 px grey "Living room". Step two is the live one: a 22 px amber filled dot, title "Arm reaches" 15 px near-white, subtitle 11 px grey "Kitchen", plus one small amber-tinted 20 px radius chip on the right with "now" in 10 px warm off-white. Step three is ahead: an empty 22 px off-white outline dot at 30% opacity, title "Hands it over" 15 px at 55% grey, no subtitle.
+5. Bottom left, one 11 px grey line: You can stop this any time. Bottom right, the single 12 px grey text link "Stop" — no filled button, nothing amber here.
+6. Bottom tab bar: Today / Memory / Family / Me, Today active.
+Do not draw a robot illustration, do not add a photo, do not add a fifth step, do not add a headline plus a list of identical rows.
+
+Left aligned product typography, no lorem ipsum, no extra invented text, no duplicated lines.

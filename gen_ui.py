@@ -29,10 +29,13 @@ def png_of(ref):
     return (os.path.basename(p).rsplit('.', 1)[0] + '.png', b.getvalue(), 'image/png')
 
 
-def one(i, name, prompt, refs, size, quality='high'):
+MODEL = 'gpt-image-2.6-flare'  # newest usable image model on Venus (2026-12-04); ~¥0.48/img vs gpt-image-2 ¥1.35
+
+
+def one(i, name, prompt, refs, size, quality='high', model=MODEL):
     t0 = time.time()
     files = [('image[]', png_of(r)) for r in refs]
-    data = {'model': 'gpt-image-2', 'prompt': prompt, 'size': size, 'n': '1', 'quality': quality}
+    data = {'model': model, 'prompt': prompt, 'size': size, 'n': '1', 'quality': quality}
     r = requests.post(f'{BASE}/images/edits', headers={'Authorization': f'Bearer {KEY}'},
                       data=data, files=files, timeout=420)
     dt = time.time() - t0
@@ -42,7 +45,7 @@ def one(i, name, prompt, refs, size, quality='high'):
     u = j.get('usage') or {}
     log = f"{OUT}/usage.log"
     with open(log, 'a') as fh:
-        fh.write(f"{name}_{i} {size} {quality} in={u.get('input_tokens')} "
+        fh.write(f"{name}_{i} {model} {size} {quality} in={u.get('input_tokens')} "
                  f"in_img={u.get('input_tokens_details',{}).get('image_tokens')} out={u.get('output_tokens')}\n")
     d = j['data'][0]
     if d.get('b64_json'):
@@ -56,8 +59,10 @@ def one(i, name, prompt, refs, size, quality='high'):
 
 def main():
     name, pf = sys.argv[1], sys.argv[2]
-    refs, size, n = ['r2', 'r4'], '1024x1536', 3
+    refs, size, n, model = ['r2', 'r4'], '1024x1536', 3, MODEL
     a = sys.argv[3:]
+    if '--model' in a:
+        model = a[a.index('--model') + 1]
     if '--refs' in a:
         refs = a[a.index('--refs') + 1].split(',')
     if '--size' in a:
@@ -66,7 +71,7 @@ def main():
         n = int(a[a.index('--n') + 1])
     prompt = open(pf).read().strip()
     with ThreadPoolExecutor(max_workers=n) as ex:
-        futs = [ex.submit(one, i, name, prompt, refs, size) for i in range(n)]
+        futs = [ex.submit(one, i, name, prompt, refs, size, 'high', model) for i in range(n)]
         for f in futs:
             print(*f.result(), flush=True)
 
