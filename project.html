@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evans · 项目与 App 完整说明</title>
+<meta name="description" content="Evans 毕业设计项目整体说明与手机端 App 全部 18 屏介绍">
+<style>
+  :root{
+    --bg:#0B0A09; --bg2:#100E0C; --fg:#D9D4CC; --dim:#8E8780; --dim2:#6B655F;
+    --line:rgba(255,255,255,.09); --accent:#C0703F; --warm:rgba(200,150,110,.10);
+    --sans:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:var(--sans); font-size:16.5px; line-height:1.85;
+    letter-spacing:-.005em; -webkit-font-smoothing:antialiased;
+  }
+  /* 一整片极柔和暖光，底部渐黑 —— 与 App 界面同一套光 */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(196,146,104,.16), transparent 60%),
+      radial-gradient(80% 50% at 80% 20%, rgba(160,110,90,.07), transparent 70%),
+      linear-gradient(#0C0B0A 0%, #0B0A09 60%, #08080A 100%);
+  }
+  .wrap{max-width:1096px; margin:0 auto; padding:0 24px; display:flex; gap:52px}
+  /* ---- 侧栏目录 ---- */
+  aside{
+    width:236px; flex:0 0 236px; position:sticky; top:0; height:100vh;
+    padding:44px 0 40px; font-size:13px; line-height:1.5;
+  }
+  aside .brand{color:var(--dim2); letter-spacing:.18em; font-size:10.5px; text-transform:uppercase; margin-bottom:22px}
+  aside .brand b{display:block;color:var(--fg);letter-spacing:.02em;font-size:15px;text-transform:none;margin-top:6px;font-weight:500}
+  aside nav{display:flex; flex-direction:column; gap:6px; overflow:auto; max-height:calc(100vh - 200px); scrollbar-width:none}
+  aside nav::-webkit-scrollbar{display:none}
+  aside a{
+    color:var(--dim); text-decoration:none; padding:5px 0 5px 0; display:flex; gap:10px;
+    border-left:1px solid transparent; padding-left:12px; margin-left:-12px; transition:color .18s;
+  }
+  aside a span{color:var(--dim2); font-variant-numeric:tabular-nums; font-size:11px; padding-top:3px; flex:0 0 20px; letter-spacing:.02em}
+  aside a:hover{color:var(--fg)}
+  aside a.on{color:var(--fg); border-left-color:var(--accent)}
+  aside .foot{margin-top:26px; color:var(--dim2); font-size:11.5px; line-height:1.7}
+
+  main{flex:1; min-width:0; max-width:720px; padding:72px 0 140px}
+  .mast{margin-bottom:64px}
+  .mast .kicker{color:var(--dim2); font-size:10.5px; letter-spacing:.22em; text-transform:uppercase}
+  .mast h1{font-size:38px; line-height:1.28; font-weight:500; letter-spacing:-.02em; margin:18px 0 16px}
+  .mast .meta{color:var(--dim); font-size:13.5px; line-height:1.9}
+  .mast .meta em{font-style:normal; color:var(--fg)}
+
+  h1{
+    font-size:26px; font-weight:500; letter-spacing:.01em; line-height:1.4;
+    margin:96px 0 4px; color:#F2EDE6;
+  }
+  h1::after{content:""; display:block; width:44px; height:1px; background:var(--accent); opacity:.7; margin:18px 0 30px}
+  h2{
+    font-size:22px; font-weight:500; letter-spacing:-.015em; line-height:1.5;
+    margin:72px 0 20px; padding-top:26px; border-top:1px solid var(--line);
+  }
+  h3{font-size:16.5px; font-weight:600; letter-spacing:-.01em; margin:38px 0 12px; color:#EDE8E1}
+  h4{font-size:15px;font-weight:600;margin:26px 0 8px;color:#E6E0D8}
+  p{margin:0 0 18px; color:#CFC9C1; max-width:40em}
+  strong{color:#F0EBE4; font-weight:600}
+  em{font-style:normal; color:var(--dim)}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(192,112,63,.35)}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 7px; color:#CFC9C1}
+  li::marker{color:var(--dim2)}
+  code{font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:.86em; background:rgba(255,255,255,.05); padding:1px 5px; border-radius:4px; color:#E3D8CB}
+  blockquote{
+    margin:22px 0; padding:16px 20px; border-left:2px solid rgba(192,112,63,.55);
+    background:var(--warm); border-radius:0 8px 8px 0; color:#E2DAD0;
+  }
+  blockquote p{margin:0; color:#E2DAD0}
+  .rule{height:1px; background:linear-gradient(90deg,rgba(192,112,63,.5),rgba(192,112,63,.05)); margin:64px 0}
+  table{width:100%; border-collapse:collapse; margin:20px 0 26px; font-size:14px; line-height:1.7}
+  th,td{text-align:left; padding:11px 14px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--dim); font-weight:500; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap}
+  td{color:#CFC9C1}
+  tbody tr:hover td{background:rgba(255,255,255,.018)}
+  td:first-child{color:#EBE5DE}
+  .tbl{overflow-x:auto}
+  .tbl table{min-width:470px}
+
+  @media (max-width:1000px){
+    .wrap{display:block; padding:0 22px}
+    aside{
+      position:static; width:auto; height:auto; flex:none; padding:26px 0 8px;
+      border-bottom:1px solid var(--line); margin-bottom:8px;
+    }
+    aside .brand{margin-bottom:14px}
+    aside nav{flex-direction:row; flex-wrap:wrap; gap:6px; max-height:none}
+    aside a{border:1px solid var(--line); border-radius:99px; padding:4px 11px; margin:0; font-size:12px}
+    aside a span{display:none}
+    aside a.on{border-color:rgba(192,112,63,.6); color:var(--fg)}
+    aside .foot{display:none}
+    main{padding:34px 0 90px}
+    .mast{margin-bottom:40px}
+    .mast h1{font-size:28px}
+    body{font-size:16px; line-height:1.9}
+    h2{font-size:19.5px; margin:52px 0 16px; padding-top:22px}
+    h3{font-size:16px; margin:30px 0 10px}
+    table{font-size:13.5px}
+    th,td{padding:9px 12px 9px 0}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .mast,h2,h3,p,table,blockquote{opacity:0; transform:translateY(6px); animation:in .5s ease forwards}
+    @keyframes in{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="brand">EVANS<b>项目与 App 说明</b></div>
+    <nav id="toc"><a href="#0-一页速览"><span>01</span>0. 一页速览</a>
+<a href="#1-1-问题-ai-已经够强-关系却留不下来"><span>02</span>1.1 问题：AI 已经够强，关系却留不下来</a>
+<a href="#1-2-理论-三维框架与-得体卸载"><span>03</span>1.2 理论：三维框架与「得体卸载」</a>
+<a href="#1-3-调研-8-位深访与五个设计机会"><span>04</span>1.3 调研：8 位深访与五个设计机会</a>
+<a href="#1-4-系统-三层嵌套-七层链路"><span>05</span>1.4 系统：三层嵌套 × 七层链路</a>
+<a href="#1-5-三大机制"><span>06</span>1.5 三大机制</a>
+<a href="#1-6-关系维度-分寸感引擎"><span>07</span>1.6 关系维度：分寸感引擎</a>
+<a href="#1-7-多设备调度-doa"><span>08</span>1.7 多设备调度：DOA</a>
+<a href="#1-8-原型与概念验证"><span>09</span>1.8 原型与概念验证</a>
+<a href="#1-9-技术实现"><span>10</span>1.9 技术实现</a>
+<a href="#1-10-贡献-局限-后续"><span>11</span>1.10 贡献、局限、后续</a>
+<a href="#1-11-关键数字速查"><span>12</span>1.11 关键数字速查</a>
+<a href="#2-1-定位-不是功能大全-是三件事的可见面"><span>13</span>2.1 定位：不是功能大全，是三件事的可见面</a>
+<a href="#2-2-五条设计原则"><span>14</span>2.2 五条设计原则</a>
+<a href="#2-3-四个-tab-18-屏总表"><span>15</span>2.3 四个 tab · 18 屏总表</a>
+<a href="#2-4-十八屏逐屏"><span>16</span>2.4 十八屏逐屏</a>
+<a href="#2-5-四条主循环"><span>17</span>2.5 四条主循环</a>
+<a href="#2-6-逻辑架构-三层-四个引擎"><span>18</span>2.6 逻辑架构：三层 × 四个引擎</a>
+<a href="#2-7-视觉语言-可直接给设计师执行的规范"><span>19</span>2.7 视觉语言（可直接给设计师执行的规范）</a>
+<a href="#2-8-app-与论文机制的对应-答辩用"><span>20</span>2.8 App 与论文机制的对应（答辩用）</a>
+<a href="#2-9-第-5-页怎么排"><span>21</span>2.9 第 5 页怎么排</a>
+<a href="#2-10-可能的质疑与回答"><span>22</span>2.10 可能的质疑与回答</a>
+<a href="#附-三句话版本"><span>23</span>附 · 三句话版本</a></nav>
+    <div class="foot">张一文 · 清华美院 艺术与科技<br>2026 · 指导教师 付志勇</div>
+  </aside>
+  <main>
+    <div class="mast">
+      <div class="kicker">Graduation Project · 2026</div>
+      <h1>Evans · 项目与 App 完整说明</h1>
+      <div class="meta">
+        <em>张一文</em> · 清华大学美术学院 艺术与科技 · 指导教师 <em>付志勇</em><br>
+        全文两部分：毕设项目整体 ／ 手机端 App 全部 18 屏
+      </div>
+    </div>
+    <article id="doc"><h1>Evans · 项目与 App 完整说明</h1>
+<blockquote>
+<p>张一文 · 清华大学美术学院 艺术与科技 · 毕业设计 · 指导教师 付志勇
+文档版本 2026-12-05 · 覆盖「毕设项目整体」与「手机端 App 全部 18 屏」</p>
+</blockquote>
+<hr>
+<h2 id="0-一页速览">0. 一页速览</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目名</td>
+<td>Evans（个人 AI 大脑 / Personal AI Brain）</td>
+</tr>
+<tr>
+<td>形态</td>
+<td>可穿戴小型 AI 设备（胸针 / 项链双形态，主体 &lt; 25 g）+ 双屏交互原型 + 手机端 App</td>
+</tr>
+<tr>
+<td>对象</td>
+<td>独居老人为主，同时覆盖互联网青年与家庭关系场景</td>
+</tr>
+<tr>
+<td>核心命题</td>
+<td>陪伴型 AI 的价值不在「能回答」，而在能否长期陪：<strong>记住、克制、把生活交出去还能收回</strong></td>
+</tr>
+<tr>
+<td>理论工具</td>
+<td>延展心智 / 认知卸载 / 叙事认同 / 智能代理 / 沉静技术</td>
+</tr>
+<tr>
+<td>原创概念</td>
+<td><strong>得体卸载</strong>（Tactful Offloading）——AI 卸载的不是任务，而是「要不要介入」这个判断</td>
+</tr>
+<tr>
+<td>系统骨架</td>
+<td>三层嵌套 × 七层认知链路；三层记忆；8 维共生人格；分寸感引擎；DOA 多设备调度</td>
+</tr>
+<tr>
+<td>验证方式</td>
+<td>15 场景 × 多 query × 双屏思维可视化 × 实体原型机，3—5 分钟完整体验</td>
+</tr>
+<tr>
+<td>App</td>
+<td>4 个 tab / 18 屏 / 四条主循环，覆盖「陪伴 · 做事 · 记忆与我」三件事</td>
+</tr>
+<tr>
+<td>成果</td>
+<td>论文 5 章（12 篇文献）+ 硬件原型 + 双屏装置 + 18 屏手机界面 + 8 页作品集</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>第一部分 · 项目整体</h1>
+<h2 id="1-1-问题-ai-已经够强-关系却留不下来">1.1 问题：AI 已经够强，关系却留不下来</h2>
+<p>2022 年底之后，多模态从附加功能变成原生输入，长上下文与上下文工程支撑起更长时间尺度的状态维持，工具调用与规划走向产品化——AI 从一次性问答系统，变成可以持续运转的行动系统。</p>
+<p>但这一波技术跃迁同时暴露了一个更深的局限：<strong>很多系统在能力上已经足够强，却难以在跨月乃至跨年的互动中形成稳定、可治理、可迁移的「关系沉淀」。</strong></p>
+<p>需要先承认一个前提：受限于当前基础模型的训练范式，任何「个人化的 AI」都只能靠在模型之外构建<strong>外置记忆与上下文机制</strong>来实现——这一点对当前主流产品和 Evans 同样成立。真正的差别不在「有没有记忆」，而在<strong>外置记忆被如何组织</strong>。</p>
+<p>当前 AI 产品的体验结构仍延续工具范式：</p>
+<ul>
+<li>记忆服务于单次任务，任务结束记忆就失去意义；</li>
+<li>个性化停留在偏好条目（喜欢什么风格、什么口味）；</li>
+<li>代理能力作为可选插件挂载，主动性由开关控制。</li>
+</ul>
+<p>这些能力之间更像功能的叠加，而不是围绕「长期关系」被组织起来的治理结构。于是出现三个具体病症：<strong>记不住、爱打扰、不敢把生活交出去</strong>。</p>
+<h3>与老龄化进程的交叉</h3>
+<p>截至 2024 年末，全国 60 周岁及以上老年人口 <strong>31031 万人，占总人口 22.0%</strong>（民政部、全国老龄办《2024 年度国家老龄事业发展公报》）。</p>
+<p>独居老人的孤独、慢病管理的琐碎、代际沟通的疏离、防诈骗的迫切、临终关怀的欠缺——这些问题集中显现，构成了对「长期陪伴型 AI」最具体、最可验证、也最需要伦理克制的需求场景。技术议题由此与生命意义、人际关怀、代际传承接上了线。</p>
+<h2 id="1-2-理论-三维框架与-得体卸载">1.2 理论：三维框架与「得体卸载」</h2>
+<p>三组研究资源构成了 Evans 的设计底座：</p>
+<ul>
+<li><strong>认知</strong>：Clark &amp; Chalmers 的延展心智、Hutchins 的分布式认知、Risko &amp; Gilbert 的认知卸载综述。风险侧的证据同样重要——Sparrow 等的「谷歌效应」表明，当人预期信息可被外部再次访问时，对信息本身的记忆会下降。所以关键不是「记住更多」，而是判断<strong>哪些内容适合外置、哪些认知活动必须由用户保留</strong>。</li>
+<li><strong>叙事</strong>：Ricoeur 的叙事认同、McAdams &amp; McLean 的生命故事、Conway &amp; Pleydell-Pearce 的「自我—记忆系统」。人通过讲述与重构经历来维持自我同一性。反面提醒来自 Turkle：技术性陪伴既可能缓解孤独，也可能替代真实关系。</li>
+<li><strong>关系</strong>：Weiser &amp; Brown 的沉静技术（成熟技术应退入背景，需要时才浮现）、Zuboff 对监控资本主义的批判（持续采集与预测容易转化为商业化控制）。</li>
+</ul>
+<p>三组资源被整合为<strong>三维设计分析框架</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>理论支点</th>
+<th>对应 Evans 能力</th>
+<th>设计追问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>认知维度</td>
+<td>延展心智、分布式认知、认知卸载</td>
+<td>感知、记忆、分析、追溯</td>
+<td>AI 如何成为用户认知的延伸</td>
+</tr>
+<tr>
+<td>叙事维度</td>
+<td>叙事认同、生命故事、共生人格</td>
+<td>长期演化、千人千面、人生整合</td>
+<td>AI 如何参与用户自我的建构</td>
+</tr>
+<tr>
+<td>关系维度</td>
+<td>智能代理、沉静技术、共生范式</td>
+<td>决策、调度、主动介入、分寸感</td>
+<td>AI 与人的协作如何被组织</td>
+</tr>
+</tbody>
+</table>
+<h3>核心设计命题</h3>
+<p>在三维交叉点上，Evans 提出：<strong>陪伴型 AI 的价值，在于降低用户长期生活中的四种结构性成本</strong>——</p>
+<ol>
+<li>反复解释自己的成本；</li>
+<li>维护记忆的成本；</li>
+<li>被打扰的成本；</li>
+<li>独自整理人生的成本。</li>
+</ol>
+<p>目标是让用户、AI 与周围设备共同构成一个<strong>更低摩擦的协作系统</strong>：AI 承担消耗资源却不构成自我核心的事务，用户保留叙事主权与关键判断权。</p>
+<p>由此引出四个设计取向，也是全项目所有判断的裁判规则：</p>
+<blockquote>
+<p><strong>整体优化优于局部能力 · 支撑优于替代 · 克制优于主动 · 主权归用户</strong></p>
+</blockquote>
+<h3>原创概念：得体卸载</h3>
+<p>传统认知卸载研究（Risko &amp; Gilbert）卸载的对象是<strong>任务</strong>——把计算、记忆、决策移出大脑。</p>
+<p>Evans 提出了一个新的卸载对象：<strong>「是否应该卸载、是否应该介入」这个判断本身。</strong></p>
+<p>它有三个特殊性质：</p>
+<ul>
+<li><strong>反向性</strong>：它的目的不是让 AI 多做事，而是让 AI 在该沉默时保持沉默；</li>
+<li><strong>不可见性</strong>：用户不需要知道「AI 今天忍了几次」，只需要不被打扰；</li>
+<li><strong>可治理性</strong>：默认状态是不介入，介入是经主动判断之后的<strong>例外</strong>。</li>
+</ul>
+<p>这把「沉默」从一种被动失败状态，升格为一种主动的克制选择——也是本项目认为真正成熟的代理 AI 应以「选择不做什么」作为更高一阶的能力衡量。</p>
+<h2 id="1-3-调研-8-位深访与五个设计机会">1.3 调研：8 位深访与五个设计机会</h2>
+<p><strong>同类产品梳理</strong>把与 Evans 形态或目标相近的产品（含消费级与概念性）归纳为若干类，逐一比对它们在记忆时长、主动性、多人关系、设备调度、伦理克制上的取舍。</p>
+<p><strong>用户深度访谈</strong>招募 8 位受访者，每人一次线上半结构化访谈，覆盖日常孤独、与现有 AI 的关系、对长期记忆 AI 的态度、伦理边界四个模块：</p>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th>人数</th>
+<th>构成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>老年组 E1—E3</td>
+<td>3</td>
+<td>68 岁退休工人（独居，丧偶 5 年，独子在深圳，北京）；71 岁退休小学语文教师（半独居，与女儿同城不同住，广州）；73 岁退休农民（与老伴同住，子女每周回来，西安）</td>
+</tr>
+<tr>
+<td>互联网从业 Y1—Y3</td>
+<td>3</td>
+<td>25—35 岁互联网从业者</td>
+</tr>
+<tr>
+<td>独居青年 Y4—Y5</td>
+<td>2</td>
+<td>有独居经历的非互联网青年</td>
+</tr>
+</tbody>
+</table>
+<p>访谈里最典型的三段情境，直接长成了后来的设计：</p>
+<ul>
+<li>园艺独处——<strong>陪伴但不评论</strong>：老人在阳台侍弄花草时需要的不是建议，是有人在场；</li>
+<li>公园下棋——<strong>关系图谱与社交分寸</strong>：身边有谁、关系多近，决定它能不能开口；</li>
+<li>深夜——<strong>主动不介入</strong>：情绪低落时的一句「你还好吗」，可能是安慰，也可能是压垮。</li>
+</ul>
+<p>五个设计机会由此确定：</p>
+<ol>
+<li>跨长时间尺度的<strong>记忆型 AI</strong>；</li>
+<li><strong>主动性与克制性并重</strong>的代理设计；</li>
+<li><strong>千人千面</strong>的群体差异化；</li>
+<li><strong>叙事化</strong>的代际关怀；</li>
+<li>尊重用户主权的<strong>伦理克制</strong>设计。</li>
+</ol>
+<h2 id="1-4-系统-三层嵌套-七层链路">1.4 系统：三层嵌套 × 七层链路</h2>
+<p>Evans 在产品形态上是一枚可胸针、可项链佩戴的小型设备（主体 &lt; 25 g），但它的主体是一个<strong>由七层架构组成的个人认知系统</strong>——可以在硬件迭代与数据迁移的前提下长期连续运转，与用户的生命阶段共时延续。</p>
+<p>从系统角度看，Evans = 可穿戴设备 + 对话界面 + 个人数据与记忆系统 + 认知决策层 + 外部设备协同网络。</p>
+<p><strong>三层嵌套：</strong></p>
+<ol>
+<li><strong>入口层（硬件）</strong>：保证贴近日常场景，以低打扰方式获得情境信号；</li>
+<li><strong>认知层（核心）</strong>：长期记忆、用户画像、共生人格、心智理论引擎、分寸感引擎——「了解用户」的能力都在这一层；</li>
+<li><strong>协同层（外延）</strong>：把判断转化为跨设备的实际行动。</li>
+</ol>
+<p>硬件提供入口，认知层提供理解，设备网络提供行动能力，而用户始终保留确认、修改、删除与关闭的最终权利。</p>
+<p><strong>七层认知架构（一条完整闭环）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>核心模块</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 感知层</td>
+<td>Vision / Audio / Sensor</td>
+<td>原始信号采集</td>
+</tr>
+<tr>
+<td>2 融合层</td>
+<td>MultimodalFusion / TemporalAlign</td>
+<td>多模态时空对齐</td>
+</tr>
+<tr>
+<td>3 记忆层</td>
+<td>Episodic / Semantic / Persona Memory</td>
+<td>三层记忆存储与检索</td>
+</tr>
+<tr>
+<td>4 认知层</td>
+<td>IntentAnalyzer / ContextReasoner / WorldModel</td>
+<td>意图识别与情境推理</td>
+</tr>
+<tr>
+<td>5 决策层</td>
+<td>ToMEngine / TactEngine / TaskPlanner</td>
+<td>心智推理 + 分寸感判断</td>
+</tr>
+<tr>
+<td>6 调度层</td>
+<td>TaskScheduler / DeviceOrchestrator</td>
+<td>任务编排与设备协同</td>
+</tr>
+<tr>
+<td>7 执行层</td>
+<td>DeviceController / ActionExecutor / FeedbackCollector</td>
+<td>执行动作并回收反馈</td>
+</tr>
+</tbody>
+</table>
+<p>运行逻辑可概括为 <strong>感知 → 理解 → 记忆 → 判断 → 行动/沉默</strong> 的闭环：先从身体状态、环境变化、设备状态取得多模态输入；融合层做置信度评估与情境整合，形成「此刻发生了什么」；记忆层与画像把当前情境放进长期关系里解释；决策层再根据任务必要性、关系分寸与用户主权选择——直接对话、静默记录、延后提醒、调用外部设备，<strong>或者明确选择不介入</strong>。</p>
+<h2 id="1-5-三大机制">1.5 三大机制</h2>
+<h3>（1）三层记忆：像睡眠一样巩固</h3>
+<p>传感器阵列（六轴 IMU、麦克风阵列、心率、温度、视觉）持续采集；融合层采用<strong>置信度加权融合</strong>，视觉/音频/生理/设备状态依各自实时置信度动态调权，保证各种现实条件下感知稳定。</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>内容</th>
+<th>保留周期</th>
+<th>设计意图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>情景记忆</td>
+<td>原始对话、事件细节、日常活动流水</td>
+<td>15 天滚动</td>
+<td>支持当下决策</td>
+</tr>
+<tr>
+<td>语义记忆</td>
+<td>提取的偏好、习惯、关系模式</td>
+<td>永久</td>
+<td>支持千人千面</td>
+</tr>
+<tr>
+<td>人格记忆</td>
+<td>性格画像、价值观、人生关键事件</td>
+<td>永久（加密）</td>
+<td>用户认知系统的延伸</td>
+</tr>
+</tbody>
+</table>
+<p>关键在<strong>记忆巩固机制</strong>：情景记忆通过重要度评估被提炼为语义记忆或人格记忆，模拟人类睡眠期间的记忆固化——既避免记忆膨胀失控，又确保关键信息长期保留。</p>
+<p>追溯靠多模态语义检索：可用自然语言、情绪状态、关系网络触发。Evans 在后台持续整理候选的人生节点与高光时刻，<strong>但默认不主动定期推送过去的记忆</strong>——记忆入口只在用户追问、或主动开启纪念日/时间胶囊订阅时才打开。</p>
+<h3>（2）共生人格：被养成的那一个</h3>
+<p>用户画像是动态档案，三阶段演化：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冷启动</td>
+<td>0—30 天</td>
+<td>群体模板初始化 + 主动询问</td>
+</tr>
+<tr>
+<td>观察学习</td>
+<td>30 天—1 年</td>
+<td>持续画像更新 + 共生人格反向演化</td>
+</tr>
+<tr>
+<td>共生稳定</td>
+<td>1 年以上</td>
+<td>人格成型 + 主动预测 + 无言默契</td>
+</tr>
+</tbody>
+</table>
+<p>Evans 维持一个 <strong>8 维交互人格向量</strong>：主动性、节奏、话语密度、结构性、温暖度、共情深度、正式度、俏皮度。每一维都由用户的显式反馈与长期行为信号反向更新——</p>
+<blockquote>
+<p>内向用户的 Evans 会更安静；焦虑用户的 Evans 节奏更舒缓；孤独用户的 Evans 共情深度更高、温暖度更强。</p>
+</blockquote>
+<p>多年后更换硬件时，用户迁移的是数据，以及一个被自己「养成」的、独一无二的 AI 人格。<strong>每一台 Evans 都因为陪伴的人不同而不同。</strong></p>
+<h3>（3）叙事：人生回忆录与叙事补全</h3>
+<p>人生回忆录是叙事层最具表现力的功能。与「从零书写」不同，Evans 借助长期积累的多模态数据，在后台自动识别候选人生节点（童年、初恋、职业转折、子女成长、高光与低谷），沉淀为结构化「人生章节」，据此生成可读的传记草稿。某个节点信息不足时，用低打扰的对话补齐动机、感受与影响。</p>
+<p>对于「没有 Evans 的那些时光」（早年成长、设备启用前的转折），机制是<strong>叙事补全</strong>：以照片、旧物、通讯记录、相关对话为触发材料，循序渐进引导用户回忆、确认与修订。</p>
+<p>这把叙事生产从「用户持续输入」转为「<strong>系统持续建档 + 用户按需确认</strong>」，显著降低叙述负担——也带来新的张力：AI 会不会「比用户更懂用户的人生」？答案被明确否定，叙事主权始终留在用户手中。</p>
+<h2 id="1-6-关系维度-分寸感引擎">1.6 关系维度：分寸感引擎</h2>
+<p>随着大模型与代理框架成熟，AI 的「主动性」已经不是技术难题；问题是这种主动性正在成为智能产品最被诟病的特征——音箱在错误时机响起、推荐系统不分场合推送、助手过度热心地评论一切。</p>
+<p>分寸感引擎的唯一职责是判断：<strong>在当前情境下，Evans 应该介入，还是保持沉默。</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评估内容</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景维度</td>
+<td>工作 / 睡眠 / 约会 / 争吵 / 独处？私密度与紧张度？</td>
+<td>视觉 + 音频 + 设备状态 + 日程</td>
+</tr>
+<tr>
+<td>情绪维度</td>
+<td>情绪基线如何？是否处于波动？此刻适合被打扰吗？</td>
+<td>表情 + 语音情绪 + 生理信号</td>
+</tr>
+<tr>
+<td>关系维度</td>
+<td>身边是谁？关系性质？当前互动密度？</td>
+<td>关系图谱 + 人物识别 + 互动历史</td>
+</tr>
+</tbody>
+</table>
+<p>「关系维度」的输入由并行运行的<strong>心智理论引擎</strong>提供：持续推断身边他者的注意状态、情绪与潜在意图，反向喂给分寸感引擎。</p>
+<p>三维加权融合得到一个<strong>介入分数</strong>，再结合用户预设偏好（保守 / 平衡 / 积极）做动态阈值判断。</p>
+<blockquote>
+<p>最关键的一条：<strong>默认状态为不介入，介入是经主动判断之后的例外。</strong></p>
+</blockquote>
+<p>对应的产品约束：打扰预算每天 ≤ 3 次；不介入的每一次都写进「沉默记录」，用户可以在 App 里看到「这周它选择不打扰你 14 次」。</p>
+<h2 id="1-7-多设备调度-doa">1.7 多设备调度：DOA</h2>
+<p>Evans 通过 <strong>DOA 抽象协议（Device Orchestration Abstraction）</strong>把智能家居、机器人、软硬件设备抽象为可统一调度的资源池。</p>
+<p>两个典型链路：</p>
+<ul>
+<li><strong>「递一杯水」</strong>= 移动底盘 + 机械臂协同，Evans 向用户反馈进度与异常；</li>
+<li><strong>「准备出门」</strong>= 空调 + 门锁 + 车辆 + 导航联动，把意图翻译为可执行指令序列。</li>
+</ul>
+<p>调度层核心是<strong>任务编排器</strong>：接收决策层的高层意图（「用户想喝水」）→ 分解为子任务 → 为每个子任务寻找合适设备 → 处理依赖与冲突仲裁 → 生成可执行的设备协作序列。</p>
+<p>Evans 在这里扮演的是<strong>协调者与翻译者</strong>：把用户模糊的意图翻译成对具体设备的精确指令，把不同设备的能力整合为统一的服务响应。这也是「整体优化优于局部能力」的落地。</p>
+<h2 id="1-8-原型与概念验证">1.8 原型与概念验证</h2>
+<p>最终成果由三部分构成：<strong>可穿戴硬件原型</strong>（陪伴入口的物理形态）、<strong>双屏交互界面</strong>（展示感知—记忆—推理—决策—调度过程）、<strong>场景化体验脚本</strong>（把长期陪伴、得体卸载、千人千面、多设备协同翻译成可直观看懂的片段）。</p>
+<ul>
+<li><strong>硬件</strong>：圆角小体量外壳，摄像头、麦克风、状态灯与佩戴结构整合在正面可识别的造型中；胸针与项链两种佩戴方式切换；强调贴近身体、快速取用、低存在感。电路板原型验证多模态传感器接入、端侧推理、电源管理与无线通信，构成硬件层最小验证闭环。</li>
+<li><strong>界面</strong>：屏幕 1 展示<strong>内部思考</strong>（场景识别 → 用户状态判断 → 记忆调用 → 分寸感评估 → 是否介入的依据），屏幕 2 展示<strong>外部回应与行动</strong>（对话、设备调度、以及明确选择「不介入」的结果）。目的是把原本黑箱的代理判断变成可被旁观、可被讨论的内容。</li>
+<li><strong>装置</strong>：场景选择端（电脑）+ 思维可视化屏（屏幕 1）+ 对话与调度屏（屏幕 2）+ 实体原型机 + 愿景片小屏。</li>
+</ul>
+<p><strong>五分钟动线：</strong></p>
+<ol>
+<li>愿景片建立感性认知；</li>
+<li>在电脑端从 <strong>15 个核心场景</strong>中选一个（独居老人独处、互联网青年加班、家人来访……），点一条预置 query；</li>
+<li>屏幕 1 实时展开思考过程；</li>
+<li>屏幕 2 接力呈现对话、设备调度与结果——部分场景下显式给出「此刻不介入」及理由；</li>
+<li>面向实体 Evans 做一次简短语音互动，建立「它真的存在」的在场感。</li>
+</ol>
+<p>装置围绕三条主线组织体验：<strong>得体卸载</strong>（沉默被看见）、<strong>分布式认知</strong>（人—Evans—设备作为整体协作系统）、<strong>千人千面</strong>（相近输入在不同情境下引发不同过程与决策）。</p>
+<h2 id="1-9-技术实现">1.9 技术实现</h2>
+<ul>
+<li><strong>前端</strong>：React 19 + three.js / React Three Fiber。为场景搭建可切换的三维居家、办公、公园与通勤空间，思维链节点与对话面板叠加在同一套视觉系统里。</li>
+<li><strong>后端</strong>：Python 服务层——记忆管理、调度器、设备抽象与模拟设备；接入多模态大模型，实时抽帧完成「分析—推理—决策」并回传执行结果。</li>
+<li><strong>硬件</strong>：结构件与电路板原型，验证感知、端侧推理、供电与通信。</li>
+</ul>
+<h2 id="1-10-贡献-局限-后续">1.10 贡献、局限、后续</h2>
+<p><strong>三点贡献：</strong></p>
+<ol>
+<li>提出陪伴型 AI 的<strong>三维设计分析框架</strong>（认知 / 叙事 / 关系），整合延展心智与认知卸载、叙事认同、智能代理三组资源，并给出四个设计取向；</li>
+<li>完成 <strong>Evans 系统建构</strong>：三层记忆、共生人格演化、分寸感引擎、多设备调度，并把「得体卸载」落地为可被讨论与批判的核心原创概念；</li>
+<li>以<strong>交互式概念验证装置</strong>完成从框架到体验的验证，让「沉默」成为可被观察、可被追问的设计输出。</li>
+</ol>
+<p><strong>坦诚的局限：</strong></p>
+<ul>
+<li>长期陪伴的价值无法在短期体验中验证——「记忆退化」这类命题需要纵向研究；认知卸载的特征恰恰是不自觉性，不能靠「用户可以选择不依赖」回避；</li>
+<li>访谈 8 位，结论用于<strong>发现机会</strong>，不作统计推断；</li>
+<li>部分机制仍停留在设计与初步实现阶段；</li>
+<li>商业模式与监管框架只能提出方向性设想。</li>
+</ul>
+<p><strong>后续方向：</strong>长期纵向用户研究、共生人格演化的可观测与可控性、AI 决策透明度与人机信任，以及把核心机制从老年场景拓展到更多生命阶段。</p>
+<h2 id="1-11-关键数字速查">1.11 关键数字速查</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60 岁以上人口</td>
+<td>31031 万，占总人口 22.0%（2024 年末）</td>
+</tr>
+<tr>
+<td>硬件主体重量</td>
+<td>&lt; 25 g，胸针 / 项链双形态</td>
+</tr>
+<tr>
+<td>传感器</td>
+<td>六轴 IMU、麦克风阵列、心率、温度、视觉</td>
+</tr>
+<tr>
+<td>架构</td>
+<td>7 层链路 / 3 层嵌套 / 3 层记忆</td>
+</tr>
+<tr>
+<td>记忆保留</td>
+<td>情景 15 天滚动；语义与人格永久（人格加密）</td>
+</tr>
+<tr>
+<td>人格向量</td>
+<td>8 维，三阶段演化（30 天 / 1 年）</td>
+</tr>
+<tr>
+<td>介入预算</td>
+<td>每天 ≤ 3 次主动打扰；默认不介入</td>
+</tr>
+<tr>
+<td>原型场景</td>
+<td>15 个核心场景 × 多条 query</td>
+</tr>
+<tr>
+<td>访谈</td>
+<td>8 位，四模块半结构化</td>
+</tr>
+<tr>
+<td>论文</td>
+<td>5 章，12 篇参考文献</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>第二部分 · App（手机端）</h1>
+<h2 id="2-1-定位-不是功能大全-是三件事的可见面">2.1 定位：不是功能大全，是三件事的可见面</h2>
+<p>手机端不做功能罗列。它是 Evans 三件事的<strong>可见面</strong>：</p>
+<ol>
+<li><strong>它看见听见了什么</strong>（陪伴）；</li>
+<li><strong>它让家里和机器人做了什么</strong>（做事）；</li>
+<li><strong>它记得你什么、被你养成了什么样</strong>（记忆与我）。</li>
+</ol>
+<p><strong>18 个画面 = 三件事 × 一天。</strong></p>
+<p>一天里只主动叫他 3 次（08:15 / 12:30 / 21:00），其余时间屏幕是安静的。</p>
+<h2 id="2-2-五条设计原则">2.2 五条设计原则</h2>
+<ol>
+<li><strong>不逛菜单</strong>：老人不翻页面。四个 tab，一眼看到今天。</li>
+<li><strong>一天只叫三次</strong>：所有提醒共用一份打扰预算；不打扰也要被记录、被看见。</li>
+<li><strong>删就是删</strong>：记忆收件箱里点「不用记」，那条记忆就不存在，不留副本、不进训练。</li>
+<li><strong>一屏一件事</strong>：一屏 = 一句话 + 一个数字（或一个序列）+ 一个动作；信息块 ≤ 7，留白 30—40%。</li>
+<li><strong>随时能停</strong>：跨设备任务进行中，右下角永远有一个「中止」。</li>
+</ol>
+<h2 id="2-3-四个-tab-18-屏总表">2.3 四个 tab · 18 屏总表</h2>
+<table>
+<thead>
+<tr>
+<th>tab</th>
+<th>屏数</th>
+<th>屏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Today 今天</strong></td>
+<td>7</td>
+<td>01 今天 · 02 三件事 · 03 一句话就办了 · 04 正在做 · 05 服药 · 06 纪要 · 10 回看今天</td>
+</tr>
+<tr>
+<td><strong>Memory 记忆</strong></td>
+<td>4</td>
+<td>07 记忆收件箱 · 08 自传 · 09 一篇记忆 · 13 它来问你</td>
+</tr>
+<tr>
+<td><strong>Family 家人</strong></td>
+<td>2</td>
+<td>14 关系图谱 · 15 一个人</td>
+</tr>
+<tr>
+<td><strong>Me 我</strong></td>
+<td>3</td>
+<td>11 家里 · 12 十五个场景 · 16 它与我的分寸</td>
+</tr>
+<tr>
+<td>全屏态</td>
+<td>2</td>
+<td>17 说话（语音）· 18 第一次见面（配对）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>「做事」为什么不单独开 tab：</strong>老人不逛菜单。03 / 04 从 Today 一句话进去；家里、场景、分寸这类配置放 Me。第五个 tab 会挤，也会破坏已经定下来的那屏。</p>
+<h2 id="2-4-十八屏逐屏">2.4 十八屏逐屏</h2>
+<h3>Today · 一天的十一个时刻</h3>
+<p><strong>01 · 06:40 · 今天</strong>
+问候 + 三个数字 + 一周条 + 一张「陈先生来过电话」。点卡片回听 / 回拨，其余只读。
+<em>主角：一行标题 + 一张提醒卡 + 周条；四成留白。</em></p>
+<p><strong>02 · 08:15 · 今天只有三件事（红方块）</strong>
+起床·已记录 / 12:30 服药·还有 2 小时 / 15:00 社区医生上门。
+<strong>没有「添加日程」</strong>——老人不排程，Evans 替他排。
+<em>主角：三条玻璃行，时间轴左对齐，只有当前行是暖的。</em></p>
+<p><strong>03 · 10:05 · 一句话就办了</strong>
+大字「想喝杯水。」+ 一行「说一句，或者挑一件」+ 三个胶囊：递杯水 / 准备出门 / 睡前关灯。
+说一句 → 进 04。这是 18 屏里唯一以「命令」为主的页面——但它不是语音助手命令台：三件事都是它替你想到的。
+<em>主角：琥珀光球 + 刻度环；气泡右对齐。</em></p>
+<p><strong>04 · 10:06 · 正在做 · 递一杯水</strong>
+三段编排序列（底盘移动·客厅 → 机械臂抓取·厨房 → 递到你手边），当前步高亮，一行「还有 40 秒」，右下小字「中止」。完成后原地变成「已递到 · 10:07」。
+核心：让老人看见机器人在干什么，并且<strong>随时能停</strong>——这就是 DOA 在手机端的样子。
+<em>主角：环形进度 + 当前设备小卡；中心仪表盘，四周设备点。</em></p>
+<p><strong>05 · 12:30 · 服药 · 一次确认</strong>
+药名 + 两粒 +「到点了」+ 实心赭色「吃了」+ 小字「没吃，叫我女儿」。
+20 分钟没回应再来一次，3 次后通知家属。
+<em>主角：大号服药时刻 + 半圆刻度；胶囊按钮。</em></p>
+<p><strong>06 · 13:45 · 纪要 · 刚挂的那通电话（红方块）</strong>
+三句要点（周末回来吃饭 / 周三体检空腹 / 外孙钢琴比赛 12.14）+ 三条原话。
+点要点进 02 日程；长按某句存进记忆。
+<em>主角：会话纪要卡 + 声纹波形条；双栏引用 + 折角。</em></p>
+<p><strong>10 · 21:00 · 回看今天 · 一天一条线（红方块）</strong>
+竖线 + 五个时刻（起床·卧室 心率 68 / 下楼 1,860 步·遇到王叔 / 午睡·客厅 / 和女儿视频 12 分钟 / 关灯·卧室）。
+点一个时刻，看当时的画面或原声。
+<em>主角：一天的弧线时间轴（全宽图表），唯一的数据可视化屏。</em></p>
+<h3>Memory · 记忆怎么长出来</h3>
+<p><strong>07 · 16:00 · 记忆收件箱</strong>
+一句被摘出来的原话 + 来源（10.28 · 客厅）+ 两个动作：<strong>留住 / 不用记</strong>。一次一条，删就是删。
+<em>主角：收件箱堆叠卡，扇形叠三张，可左滑。</em></p>
+<p><strong>08 · 17:30 · 自传 · 第 5 章在写</strong>
+「六十年，写下 41 篇」+ 五章（童年·保定 12 / 求学·清华 9 / 教书·三十年 14 / 退休·现在 6 / 还在讲的·未命名）+ 一行「昨晚整理了 3 段 1978 年的录音，等你确认」。
+<em>主角：书本 / 章节页 + 章节刻度尺；此屏允许衬线破例。</em></p>
+<p><strong>09 · 18:40 · 一篇记忆 · 1978</strong>
+日期地点一行 + 他的一句话当标题 + 照片铺底 + 三行正文 + <strong>一个待补的空</strong>（「这段是哪一年？」）。每篇只留一个空。
+<em>主角：一张旧照片全出血 + 文字压底；唯一允许照片入卡。</em></p>
+<p><strong>13 · 它来问你 · 叙事补全</strong>
+拿一张旧照片 / 一件旧物当引子：「这张是在保定拍的？那年你多大。」+ 两个胶囊「说一句 / 跳过」。
+这是自传真正的入口——<strong>不让他写作，只让他回答</strong>。一次只问一个，问完就走。
+<em>主角：旧照片 + 一句提问 + 两个胶囊；单问单答。</em></p>
+<h3>Family · 人和人之间</h3>
+<p><strong>14 · 家人 · 关系图谱</strong>
+「11 个人，三层，谁最近来过都在」+ 同心三层（家人 3 / 亲友 5 / 熟人 3）+ 最近（女儿 2 天前 · 王叔 昨天）。点一个人 → 半屏卡片。
+<em>主角：三层同心圆关系图。</em></p>
+<p><strong>15 · 一个人 · 女儿李明</strong>
+半屏 / 整屏一页：每周 3 次通话 · 最近 2 天前 + 共同记忆 128 条 + 三颗胶囊（打给她 / 看她能看什么 / 一起回忆）。
+下面一行「她能看到：风险 / 设备 / 纪要 / 位置」——<strong>家属可见范围就在这里改，不单独做设置页</strong>。
+<em>主角：人像 + 语音气泡。</em></p>
+<h3>Me · 它和我之间</h3>
+<p><strong>11 · 22:30 · 家里 · 二十台都在</strong>
+「20 台在线，0 台离线」+ 四组（随身 68% / 手表 42% / 家居 客厅灯 22.4℃ / 医疗 血压计今晨同步）+ 右上角「守护」开关（近 7 天没有异常）。点一组展开成房间视图。
+<em>主角：家 · 平面图 + 房间光点，空间图而非列表。</em></p>
+<p><strong>12 · 十五个场景</strong>
+论文里 15 个核心场景做成 <strong>5×3 清单</strong>，不用卡片墙：访客到访 / 一个人吃饭 / 睡前 / 出门前 / 争吵后 / 独处 / 工作被打断……
+选一个 → 它按这套分寸调整（<strong>不执行，只改它在场的方式</strong>）。
+<em>主角：5×3 场景点阵，无卡片。</em></p>
+<p><strong>16 · 它与我的分寸</strong>
+8 维人格向量，用 <strong>8 条细横线</strong>而不是雷达图；下面一行「这周它选择不打扰你 14 次」「你纠正过它 2 次」。
+核心：让「千人千面」这件事看得见、可调，并且能感到它<strong>克制</strong>。
+<em>主角：8 条横向滑轨。</em></p>
+<h3>全屏态</h3>
+<p><strong>17 · 说话 · 语音态</strong>
+全屏：一条柔光波形 + 它正在说的一句（最多两行）+ 底部一颗胶囊「打断」。没有历史列表，没有键盘。
+<strong>语音态必须全屏</strong>——老人对着它说话时，屏幕上不该出现任何别的东西。</p>
+<p><strong>18 · 第一次见面 · 配对</strong>
+一台 Evans 放在桌上，手机碰一下就配对。三步：戴上 / 说一句话（采声纹）/ 把家人拉进来（发一条邀请给女儿）。三步同屏，三个小圆点表示进度。
+这是唯一一页允许出现说明文字，因为只出现一次。</p>
+<h2 id="2-5-四条主循环">2.5 四条主循环</h2>
+<p><strong>A · 一天（低打扰）</strong>
+06:40 看今天 → 08:15 三件事 → 12:30 服药 → 21:00 回看。一天只主动叫他 3 次。</p>
+<p><strong>B · 它开口（分寸感引擎）</strong>
+佩戴端听见 / 看见 → 云端三维判断（场景 / 情绪 / 身边是谁）→「该不该说」→ 该说才推一张卡 → 他二选一 → 写回记忆。
+不该说就记进「沉默记录」，在 16 里能看到「这周它忍住了 14 次」。</p>
+<p><strong>C · 让它做事（DOA 调度）</strong>
+一句话（03）→ 任务编排器拆子任务 → 每步找设备（底盘 / 机械臂 / 空调 / 门锁 / 车）→ 04 显示进度与当前设备 → 可中止 → 完成写回 10 的时间线。</p>
+<p><strong>D · 记忆生长（叙事主权）</strong>
+听见一句 → 07 收件箱（他决定留不留）→ 留下进 09 一篇 → 缺的年份 → 13 它来问你补一个空 → 攒够进 08 一章。他随时能删，删就是删。</p>
+<h2 id="2-6-逻辑架构-三层-四个引擎">2.6 逻辑架构：三层 × 四个引擎</h2>
+<p><strong>佩戴端 · 看见与听见</strong>
+麦克风 / 加速度 / 在场 / 电量。<strong>只上报事件，不上报原始音视频</strong>——隐私在这一层掐掉。</p>
+<p><strong>云端 · 看懂、记住、调度</strong></p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>数据形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>记忆原子</td>
+<td>时间 + 地点 + 谁 + 原话 + 置信度</td>
+</tr>
+<tr>
+<td>关系图</td>
+<td>人 + 亲疏层 + 最近联系</td>
+</tr>
+<tr>
+<td>分寸感引擎</td>
+<td>场景 + 情绪 + 关系 → 介入 / 沉默，带理由与打扰预算（每天 ≤ 3）</td>
+</tr>
+<tr>
+<td>任务编排器</td>
+<td>意图 → 子任务 → 设备 → 依赖与冲突仲裁</td>
+</tr>
+<tr>
+<td>守护规则</td>
+<td>未归 / 未服药 / 异常 → 本人 → 老伴 → 女儿</td>
+</tr>
+<tr>
+<td>人格向量</td>
+<td>8 维，每维由显式反馈与行为反向更新</td>
+</tr>
+</tbody>
+</table>
+<p><strong>手机端 · 让人看懂并一键决定</strong>
+只做四件事：<strong>看见、确认、让它做事、连回人</strong>。不做设置迷宫，不做数据面板。</p>
+<h2 id="2-7-视觉语言-可直接给设计师执行的规范">2.7 视觉语言（可直接给设计师执行的规范）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底色</td>
+<td>深暖近黑 <code>#0C0B0A</code> / <code>#08080A</code></td>
+</tr>
+<tr>
+<td>光</td>
+<td>一整片极柔和暖光（sepia / dusty rose），低饱和，底部渐黑</td>
+</tr>
+<tr>
+<td>材质</td>
+<td>真实照片全屏铺底 + 重度虚化（≈82%）；半透明磨砂玻璃 <code>rgba(255,255,255,0.045)</code>，顶边一道 1px 内高光，圆角 ≈16px</td>
+</tr>
+<tr>
+<td>禁止</td>
+<td>外投影、厚卡片、玻璃高光 streaks、霓虹描边、彩色渐变图标、emoji、紫 / 青</td>
+</tr>
+<tr>
+<td>字体</td>
+<td>中性几何无衬线（SF 类），四级字号 26 / 14 / 10.5，字距 -2%，行高 1.45，正文 55—65% 灰</td>
+</tr>
+<tr>
+<td>强调色</td>
+<td><strong>只有一个</strong>：暖赭 / 琥珀 <code>#C0703F</code>。当前需要注意的那一条用赭色圆点 + 略暖玻璃 + 赭色时间跳出来</td>
+</tr>
+<tr>
+<td>玻璃面</td>
+<td>每屏 2—4 块，尺寸形状必须不同（宽卡 / 窄胶囊 / 圆钮 / 气泡），不许多块等大卡片堆叠</td>
+</tr>
+<tr>
+<td>可点区域</td>
+<td>≥ 56px；一屏信息块 ≤ 7</td>
+</tr>
+<tr>
+<td>文案</td>
+<td>人话：「今天只有三件事」「想喝杯水。」；小字不全大写、不拉字距</td>
+</tr>
+<tr>
+<td>手机比例</td>
+<td>机身 <strong>620 × 1350 ≈ 2.18 : 1</strong>，只占画布宽 ≈60%，两侧平涂背景。<strong>绝不纵向拉伸</strong>——超过 4% 肉眼就能看出圆变椭圆</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-8-app-与论文机制的对应-答辩用">2.8 App 与论文机制的对应（答辩用）</h2>
+<table>
+<thead>
+<tr>
+<th>App 里的东西</th>
+<th>论文里的机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 / 02 今天</td>
+<td>打扰预算、低打扰循环 A</td>
+</tr>
+<tr>
+<td>03 / 04 一句话 · 正在做</td>
+<td>DOA、任务编排器、七个层级中的调度 + 执行</td>
+</tr>
+<tr>
+<td>05 服药</td>
+<td>守护规则、分级通知（本人 → 家人）</td>
+</tr>
+<tr>
+<td>06 纪要</td>
+<td>感知 → 记忆的自动沉淀、情景记忆</td>
+</tr>
+<tr>
+<td>07 记忆收件箱</td>
+<td>得体卸载的<strong>用户侧</strong>：由人决定什么值得被记住</td>
+</tr>
+<tr>
+<td>08 自传 / 09 一篇 / 13 它来问你</td>
+<td>人生回忆录、叙事补全、叙事主权</td>
+</tr>
+<tr>
+<td>10 回看今天</td>
+<td>多模态语义检索、可追溯</td>
+</tr>
+<tr>
+<td>11 家里</td>
+<td>设备协同层、20 台设备、守护开关</td>
+</tr>
+<tr>
+<td>12 十五个场景</td>
+<td>论文 15 个核心场景的产品化出口</td>
+</tr>
+<tr>
+<td>14 / 15 家人</td>
+<td>关系图谱、心智理论引擎、家属可见范围</td>
+</tr>
+<tr>
+<td>16 它与我的分寸</td>
+<td>8 维共生人格向量 + 沉默记录</td>
+</tr>
+<tr>
+<td>17 说话</td>
+<td>语音入口、端侧感知</td>
+</tr>
+<tr>
+<td>18 第一次见面</td>
+<td>冷启动阶段（0—30 天）的起点</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-9-第-5-页怎么排">2.9 第 5 页怎么排</h2>
+<p>11 块主尺寸沿一条斜轴展开，对应一天 <strong>06:40 → 22:30</strong>，其中 <strong>08:15 / 13:45 / 21:00</strong> 三个时刻用红方块标出；另外 7 块副尺寸放在右下做小阶梯。<strong>18 块全部上页</strong>，一块不落。</p>
+<h2 id="2-10-可能的质疑与回答">2.10 可能的质疑与回答</h2>
+<p><strong>「老人真的会用吗？」</strong>
+老人不排程、不逛菜单、不学新范式。App 里没有「添加日程」，没有设置迷宫，一屏一件事，语音是全屏态。真正需要他做的动作只有两种：<strong>二选一</strong>和<strong>说一句</strong>。</p>
+<p><strong>「和智能音箱有什么不同？」</strong>
+音箱是「你问它答」；Evans 是「它判断该不该说」。差别不在能力，在默认值：音箱默认响应，Evans 默认沉默。而且它记住的是关系与人生，不是天气和歌单。</p>
+<p><strong>「AI 记太多，人会不会退化？」</strong>
+这是项目自己最重视的风险。回应不是「你可以不用」，而是三条硬约束：辅助记忆而非替代记忆；回忆录由用户自己讲述与编辑；情感时刻只在用户主动追溯时调取。</p>
+<p><strong>「隐私怎么办？」</strong>
+端侧只上报事件，不上报原始音视频；人格记忆加密存储；删除即删除；家属可见范围逐项可关。分寸感引擎的理由对用户可解释——但对外只给结论，不给推断链。</p>
+<p><strong>「为什么不做一个完整的商业产品？」</strong>
+因为要验证的不是商业模型，是一个设计命题：<strong>长期陪伴型 AI 应当把「选择不做什么」当作能力。</strong>这需要可被观察、可被追问的原型，而不是一个已经能卖的东西。</p>
+<hr>
+<h2 id="附-三句话版本">附 · 三句话版本</h2>
+<ul>
+<li><strong>项目</strong>：Evans 是一个「个人 AI 大脑」——可穿戴入口 + 三层记忆 + 8 维共生人格 + 分寸感引擎 + 多设备调度，让 AI 从「能回答」走向「能长期陪，并且懂得不打扰」。</li>
+<li><strong>App</strong>：手机端是它的可见面，4 个 tab、18 屏、四条循环，把「看见 / 确认 / 让它做事 / 连回人」四件事做到一屏一件事。</li>
+<li><strong>理论</strong>：核心原创概念是「得体卸载」——AI 卸载的不是任务，而是「要不要介入」这个判断，让沉默成为一种被设计过的输出。</li>
+</ul></article>
+  </main>
+</div>
+<script>
+  // 去掉重复的首个 H1 与 meta 引用块（改由页头呈现）
+  (function(){
+    var doc=document.getElementById('doc');
+    var h1=doc.querySelector('h1'); if(h1) h1.remove();
+    var bq=doc.querySelector('blockquote'); if(bq) bq.remove();
+    // 表格包一层横向滚动
+    doc.querySelectorAll('table').forEach(function(t){
+      if(t.parentElement.classList.contains('tbl')) return;
+      var w=document.createElement('div'); w.className='tbl';
+      t.parentNode.insertBefore(w,t); w.appendChild(t);
+    });
+    // 滚动高亮
+    var links=[].slice.call(document.querySelectorAll('#toc a'));
+    var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var i=heads.indexOf(e.target);
+        if(i<0) return;
+        links.forEach(function(l){l.classList.remove('on')});
+        links[i].classList.add('on');
+      });
+    },{rootMargin:'-15% 0px -75% 0px'});
+    heads.forEach(function(h){if(h) obs.observe(h);});
+  })();
+</script>
+</body>
+</html>

@@ -22,4 +22,8 @@ CRAFT RULES (this is what makes it feel designed):
 SCREEN {N} — ENGLISH copy, short and human, spelled correctly:
 {CONTENT}
 
+(The last attached image is a flat schematic: the device drawn at exactly the right size and place. Treat it as a hard geometric template — the device silhouette must sit on those exact pixels: 620 px wide from x=202 to x=822, 1350 px tall from y=93 to y=1443, 60 px corner radius. Design inside that silhouette; do not change its size or position.)
+
+FINAL CHECK, before you stop drawing: measure your device. Its width must be 60–62% of the canvas width (about 620 of 1024 px) and its height at least 87% of the canvas height. If it came out wider, erase and redraw it narrower — never squeeze the interface, never widen the device.
+
 Left aligned product typography, no lorem ipsum, no extra invented text, no duplicated lines.
