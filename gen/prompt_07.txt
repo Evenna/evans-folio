@@ -1,0 +1,36 @@
+Design ONE iPhone app screen as a real, art-directed product UI — the quality of an Apple Design Award winner. A real iPhone 15 Pro, straight-on, fully visible on a flat #EFEDE8 canvas.
+Screen 07 of one product, "Evans" (an AI companion for an elderly person). The FIRST attached reference is the approved home screen of the same app: keep ONLY its palette, its background photograph treatment, its typeface and its bottom tab bar. Everything else about composition must be designed fresh for this screen.
+The LAST TWO references are the art direction to aim for: a dark health app with a huge semicircular gauge, tick marks, metric cards with icons and big numbers with tiny deltas; and a pastel advisor app with a glowing organic orb, a row of circular metric tiles, a spotlight card with a radial ring, chat bubbles, and floating circular glass buttons. That is the level of craft: real components, real data display, asymmetric composition, one hero visual.
+
+GEOMETRY (these four numbers are the design — copy them literally): canvas 1024 × 1536. The titanium device outline is a rectangle from x = 202 to x = 822, and from y = 93 to y = 1443. That is 620 px wide and 1350 px tall — 1350 ÷ 620 = 2.18, height more than twice the width. Everything outside those four edges is flat #EFEDE8. Its two side edges are perfectly vertical and parallel; its width never grows, whatever has to fit inside. Compare it to a remote control or a boarding pass, never to a tablet or a wallet. If the proportion is not exact, ERR TALLER, never wider: a device that is too tall is simply cropped, a device that is too wide is a reject. Never cropped, no tilt, no shadow. Thin titanium bezel, 60 px screen radius, Dynamic Island, iOS status bar "9:41", home indicator.
+
+MATERIAL:
+1. BACKGROUND PHOTO of a sunlit room fills the screen, blurred ~82% and darkened; sepia / dusty-rose glow in the upper third, falling to #08080A at the bottom.
+2. GLASS: several sizes of frosted surface, rgba(255,255,255,0.05), backdrop blur, one 8% white hairline on the top edge only. No borders, no glow rims, no drop shadows. Glass is a brightness lift, never a white card.
+3. One accent only: warm amber #C98A4B, used at ONE place as the live/highlight colour (a gauge fill, an orb, a line, a dot). Everything else is off-white on grey.
+
+CRAFT RULES (this is what makes it feel designed):
+- ONE hero visual per screen, big and confident: a semicircular gauge with fine tick marks and a thin needle, or a glowing orb, or a radial ring, or a large number with an arc — as described below.
+- 2–4 glass surfaces of DIFFERENT sizes and shapes (a wide card, a narrow chip, a circle button, a bubble). Never a page of identical stacked rows.
+- Real product atoms are allowed and wanted: 44 px circular glass icon buttons at the corners, 12 px grey "View all" / "Edit" text links, small pill buttons, thin sparklines with a soft fill, 22 px numbers with an 11 px grey caption and a tiny delta arrow, chat bubbles, 1.5 px line icons.
+- Type: neutral geometric grotesque (SF/Inter-like). Levels 30 / 22 / 16 / 14 / 11. Headlines semibold, -2% tracking, tight leading. Small labels sentence case, no uppercase, no letter-spacing. Body text 55–65% grey.
+- Asymmetry and breathing room: do not centre everything in an identical column; let the hero visual and the cards sit on different axes. Keep 30–40% empty space.
+- No section dividers, no dense list of tiny print, no emoji, no coloured gradient icons, no neon outline, no purple/cyan, no stock photos inside cards.
+- Bottom tab bar always: four 1.5 px line icons with 11 px labels — Today / Memory / Family / Me; active off-white, others 40% grey, no bar behind.
+- Status bar always "9:41".
+
+The LAST attached image is a flat schematic: a canvas with the device drawn at exactly the right size and place. Treat it as a hard geometric template — your device silhouette must sit on those exact same pixels (620 px wide from x=202 to x=822, 1350 px tall from y=93 to y=1443, 60 px corner radius). Design the interface inside that silhouette; do not change its size or position.
+
+SCREEN 07 — ENGLISH copy, short and human, spelled correctly:
+This screen is the memory inbox: one sentence Evans overheard, pulled out of the day, and the person decides whether to keep it. The hero is a FAN OF STACKED CARDS — three frosted cards in a shallow fan, the top one tilted a few degrees, the two behind it peeking out at the edges. It must not look like a list.
+1. Status bar: 9:41. Under it, one 44 px circular glass button with a thin back chevron at the left, "Memory" in 12 px grey centred, one 44 px circular glass button with a thin "three dots" glyph at the right.
+2. Left aligned, high: "Something I heard today." at 28 px near-white semibold, and under it one 11 px grey line: 16:04 · three waiting.
+3. HERO — the card fan, centred a little right of the axis, occupying the middle 45% of the screen height. THREE cards of the same size (about 78% of the screen width, 260 px tall, 22 px radius), stacked with vertical offsets of 14 px and rotations of about −4°, 0° and +5°, the back two dimmed to 45% and 30% opacity so only their tilted top edges show. On the front card only: a small quotation mark glyph at the top left in 30 px at 25% white; then the sentence itself in 22 px near-white, two or three lines, tight leading: “The boat was never mine. I just kept her.”; then, 26 px below, one 11 px grey source line: 28 October · living room; and at the card's bottom right corner, 11 px at 40% grey: 1 of 3. Nothing else on the cards — no photo, no avatar, no tags, no timestamps row.
+4. Directly under the fan, two actions side by side, not a card: a filled amber #C98A4B capsule, 48 px tall, 11 px label in near-black "Keep it" — this is the ONE amber element on the screen; and to its right a plain text action, 14 px at 60% grey: Not this one. Keep them on different axes: the amber capsule starts at the left margin, the text action sits well to its right.
+5. One 11 px line at 40% grey, left aligned under the actions: Swipe left to let it go.
+6. Bottom tab bar: Today / Memory / Family / Me, Memory active.
+Do not add photos, a search field, a list of past memories, a second amber element, or a fourth card.
+
+Left aligned product typography, no lorem ipsum, no extra invented text, no duplicated lines.
+
+FINAL CHECK, before you stop drawing: measure your device. Its width must be 60–62% of the canvas width (about 620 of 1024 px) and its height at least 87% of the canvas height (about 1350 of 1536 px). If your device came out wider than that, erase it and redraw it narrower — never squeeze the interface, never widen the device. A narrow device with a little extra empty space at the bottom is correct.
